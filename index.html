@@ -203,6 +203,47 @@ section { margin-top: 34px; min-width: 0; }
   .tp-row { font-size: 12.5px; }
   .tp-best { font-size: 11px; }
 }
+.tp-price b.consult { font-size: 17px; color: #ff8d92; letter-spacing: 0; }
+
+/* ── 부가서비스 · 보험 조건 토글 (기본 가입 조건 · 미가입 시 추가금) ── */
+.cond-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 980px) { .cond-grid { grid-template-columns: repeat(3, 1fr); } }
+.cond-card {
+  background: linear-gradient(180deg, #232327 0%, var(--panel) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+}
+.cond-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 10px; border-bottom: 1px solid var(--line-soft); }
+.cond-state { font-size: 11.5px; font-weight: 800; color: var(--gold-soft); background: rgba(201,162,77,.12); border: 1px solid rgba(201,162,77,.35); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.cond-state.is-off { color: #ffd0d2; background: rgba(217,31,38,.2); border-color: rgba(217,31,38,.45); }
+.cond-body { padding: 10px 14px 14px; display: grid; gap: 8px; }
+.cond-note { color: var(--gold-soft); font-weight: 600; }
+.tog-list { display: grid; gap: 8px; margin-top: 10px; }
+
+.tog { display: block; width: 100%; text-align: left; padding: 10px 12px; min-height: 56px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink); }
+.tog:active { transform: translateY(1px); }
+.tog-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tog-kind { font-size: 11px; font-weight: 800; letter-spacing: .02em; color: var(--ink-mute); }
+.tog-sw { position: relative; width: 38px; height: 22px; flex: 0 0 38px; border-radius: 999px; background: #3c3c46; border: 1px solid var(--line); transition: background .15s ease; }
+.tog-sw i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #9d998f; transition: transform .15s ease, background .15s ease; }
+.tog.on { border-color: rgba(201,162,77,.55); background: rgba(201,162,77,.08); }
+.tog.on .tog-sw { background: var(--gold); border-color: var(--gold); }
+.tog.on .tog-sw i { transform: translateX(16px); background: var(--gold-ink); }
+.tog.off { border-color: rgba(217,31,38,.42); }
+.tog.off .tog-sw i { background: #cfcbc2; }
+.tog-name { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.tog-name em { font-style: normal; font-weight: 800; color: var(--gold-soft); font-size: 12.5px; margin-left: 3px; }
+.tog.off .tog-name em { color: #ff9ea2; }
+.tog-sub { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--ink-mute); line-height: 1.45; word-break: keep-all; }
+.tog:disabled { opacity: .48; cursor: default; }
+.tog:disabled:active { transform: none; }
+.tog:disabled .tog-name em { color: var(--ink-mute); }
+.rc-sheet .tog { background: var(--rc-raise); border-color: var(--rc-line); }
+.rc-sheet .tog.on { border-color: rgba(201,162,77,.6); background: rgba(201,162,77,.12); }
+.rc-sheet .tog-name { color: var(--rc-ink); }
+.rc-sheet .tog-name em { color: var(--rc-gold-soft); }
+.rc-sheet .tog-kind, .rc-sheet .tog-sub { color: var(--rc-mute); }
+.rc-sheet .tog.off .tog-name em { color: #ff9ea2; }
 
 /* ── 한정 현금특판 ── */
 .cs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -429,6 +470,31 @@ body.cs-open { overflow: hidden; }
 .foot-info { margin-top: 14px; font-size: 12px; color: var(--ink-mute); display: grid; gap: 3px; }
 .foot-info b { color: var(--ink-soft); font-weight: 700; }
 
+/* ── 개통 기준 요금제 안내 (하단 고지) ── */
+.plan-basis { border: 1px solid rgba(201,162,77,.45); background: rgba(201,162,77,.07); border-radius: 14px; padding: 12px 14px; margin: 0 0 16px; }
+.plan-basis .pb-title { font-size: 13px; font-weight: 800; color: var(--gold-soft); letter-spacing: -.01em; }
+.plan-basis .pb-title span { font-size: 11px; font-weight: 700; color: var(--ink-mute); margin-left: 6px; }
+.plan-basis ul { margin: 8px 0 6px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.plan-basis li { font-size: 12.5px; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.plan-basis li b { color: var(--gold-soft); font-weight: 800; }
+.plan-basis p { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.55; word-break: keep-all; }
+
+/* ── 오시는 길 약도 ── */
+.map-card { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .map-card { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+.map-fig { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #141414; }
+.map-fig img { display: block; width: 100%; height: auto; }
+.map-info { background: linear-gradient(180deg, #232327 0%, var(--panel) 100%); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 8px; align-content: start; }
+.map-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px; }
+.map-k { font-size: 11.5px; font-weight: 800; color: var(--gold); padding-top: 2px; }
+.map-v { color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+.map-v b { color: var(--ink); font-weight: 800; }
+.map-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.map-cta a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 10px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; }
+.map-cta a.km { background: #fee500; color: #191600; grid-column: 1 / -1; }
+.map-cta a.nm { background: #03c75a; color: #fff; }
+.map-cta a.tel { background: var(--red); color: #fff; }
+
 /* ── 하단 고정 독 ── */
 .dock {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -567,6 +633,31 @@ body.calc-open { overflow: hidden; }
 }
 .rc-addon-svc { margin-top: 6px; font-size: 12px; color: var(--rc-soft); line-height: 1.5; word-break: keep-all; }
 .rc-addon-svc b { color: var(--rc-gold-soft); font-weight: 800; }
+.rc-lock { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 12px; border-radius: 12px; background: var(--rc-raise); border: 1.5px solid rgba(201,162,77,.55); }
+.rc-lock b { font-size: 13.5px; font-weight: 800; color: var(--rc-gold-soft); letter-spacing: -.01em; word-break: keep-all; }
+.rc-lock span { font-size: 11.5px; font-weight: 700; color: var(--rc-mute); }
+.rc-consult-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 8px; padding: 0 12px; border-radius: 10px; background: rgba(201,162,77,.12); border: 1px solid rgba(201,162,77,.45); color: var(--rc-gold-soft); font-size: 12.5px; font-weight: 800; text-decoration: none; }
+.rc-wf-out { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.rc-wf-out div { padding: 9px 10px; border-radius: 10px; background: var(--rc-panel); border: 1px solid var(--rc-line2); }
+.rc-wf-out span { display: block; font-size: 11px; font-weight: 700; color: var(--rc-mute); }
+.rc-wf-out b { display: block; margin-top: 2px; font-size: 15px; font-weight: 800; color: var(--rc-gold-soft); font-variant-numeric: tabular-nums; }
+.rc-det { margin-top: 10px; border: 1px solid var(--rc-line2); border-radius: 10px; background: var(--rc-panel); }
+.rc-det summary { padding: 10px 12px; font-size: 12.5px; font-weight: 800; color: var(--rc-gold-soft); cursor: pointer; }
+.rc-det[open] summary { border-bottom: 1px solid var(--rc-line2); }
+.rc-det > ul { margin: 8px 0 4px; padding-left: 26px; padding-right: 12px; }
+.rc-det li { font-size: 11.5px; line-height: 1.55; color: var(--rc-soft); word-break: keep-all; margin: 4px 0; }
+.rc-det-item { padding: 10px 12px; border-top: 1px solid var(--rc-line2); }
+.rc-det-item:first-of-type { border-top: 0; }
+.rc-det-name { font-size: 13px; font-weight: 800; color: var(--rc-ink); }
+.rc-det-name small { font-size: 10.5px; font-weight: 700; color: var(--rc-mute); margin-left: 4px; }
+.rc-det-sum { margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--rc-soft); word-break: keep-all; }
+.rc-det-item ul { margin: 6px 0; padding-left: 18px; }
+.rc-tbl-wrap { margin-top: 6px; overflow-x: auto; }
+.rc-tbl { width: 100%; border-collapse: collapse; font-size: 11px; color: var(--rc-soft); }
+.rc-tbl th { text-align: left; padding: 5px 6px; background: var(--rc-raise); color: var(--rc-mute); font-weight: 800; border: 1px solid var(--rc-line2); }
+.rc-tbl td { padding: 5px 6px; border: 1px solid var(--rc-line2); white-space: nowrap; }
+.rc-src { margin-top: 6px; font-size: 10.5px; color: var(--rc-mute); word-break: break-all; line-height: 1.5; }
+.rc-src a { color: var(--rc-gold-soft); }
 .addon-note { color: var(--gold-soft); font-weight: 600; }
 
 /* 넓은 화면에서 여백·타이포 확대 */
@@ -578,6 +669,11 @@ body.calc-open { overflow: hidden; }
   .gallery { margin-top: 0; grid-template-columns: 1fr; }
   .gallery img { aspect-ratio: 16 / 10; }
   .store-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+}
+/* 매장 외관은 세로 풀샷(간판·유리문·매장 전면)이 잘리지 않도록 contains 로 표시 */
+.gallery figure.gal-ext img { aspect-ratio: 3 / 4; object-fit: contain; background: #101012; }
+@media (min-width: 900px) {
+  .gallery figure.gal-ext img { aspect-ratio: auto; height: 420px; }
 }
 </style>
 
@@ -637,8 +733,8 @@ body.calc-open { overflow: hidden; }
       </div>
       <div class="hero-gallery">
         <div class="gallery">
-          <figure>
-            <img src="store-exterior.jpg" alt="메카폰 인천갈산점 매장 외관" loading="lazy" />
+          <figure class="gal-ext">
+            <img src="store-exterior.jpg" alt="메카폰 인천갈산점 매장 외관 — 메카폰 간판과 kt · LG U+ 유리문이 보이는 매장 전면" loading="lazy" width="760" height="1088" />
             <figcaption>메카폰 인천갈산점 외관 · kt · LG U+ · 보험상담</figcaption>
           </figure>
           <figure>
@@ -657,6 +753,16 @@ body.calc-open { overflow: hidden; }
       </div>
       <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · SKT · KT · LG U+ <b>번호이동 · 기기변경</b> 각각 혜택 상위 3종 · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인</p>
       <div class="picks" id="picks"></div>
+    </div>
+  </section>
+
+  <section id="addon-cond">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>부가서비스 · 보험 조건 <small>가입 조건 기준</small></h2>
+      </div>
+      <p class="sec-sub"><b>기본은 가입 조건 기준 가격</b>이에요. 가입하지 않을 항목을 누르면 <b>미가입 시 추가금</b>이 오늘의 특가 · 전체 시세표 · 요금 계산기에 바로 반영됩니다. (버튼을 다시 누르면 원래 가격으로 돌아와요)</p>
+      <div class="cond-grid" id="condGrid"></div>
     </div>
   </section>
 
@@ -717,10 +823,47 @@ body.calc-open { overflow: hidden; }
     </div>
   </section>
 
+  <section id="store-map">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>오시는 길 <small>갈산역 2번 출구 도보 7분</small></h2>
+      </div>
+      <p class="sec-sub"><b>인천 부평구 주부토로 223 금강프라자 1층 105호</b> · 갈산역 2번 출구에서 도보 7분(약 465m) · 무료 주차 가능</p>
+      <div class="map-card">
+        <figure class="map-fig">
+          <img src="map-galsan.png" alt="메카폰 인천갈산점 오시는 길 약도 — 갈산역 2번 출구에서 도보 7분, 인천 부평구 주부토로 223 금강프라자 1층 105호" loading="lazy" width="760" height="497" />
+        </figure>
+        <div class="map-info">
+          <div class="map-row"><span class="map-k">매장명</span><span class="map-v"><b>메카폰 인천갈산점</b> (보통생활)</span></div>
+          <div class="map-row"><span class="map-k">주소</span><span class="map-v">인천 부평구 주부토로 223 금강프라자 1층 105호</span></div>
+          <div class="map-row"><span class="map-k">길 안내</span><span class="map-v">갈산역 2번 출구에서 도보 7분 · 약 465m</span></div>
+          <div class="map-row"><span class="map-k">영업시간</span><span class="map-v">월~토 10:30~20:00 / 일 11:00~17:00 / 공휴일 휴무</span></div>
+          <div class="map-row"><span class="map-k">주차</span><span class="map-v">무료 주차 가능</span></div>
+          <div class="map-cta">
+            <a class="km" href="https://place.map.kakao.com/795777258" target="_blank" rel="noopener">카카오맵 길찾기</a>
+            <a class="nm" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EC%A3%BC%EB%B6%80%ED%86%A0%EB%A1%9C%20223%20%EA%B8%88%EA%B0%95%ED%94%84%EB%9D%BC%EC%9E%90" target="_blank" rel="noopener">네이버지도 길찾기</a>
+            <a class="tel" href="tel:01081774544">전화 010-8177-4544</a>
+          </div>
+        </div>
+      </div>
+      <p class="mnote">※ 약도는 실제 좌표 기준 개략도이며, 도보 시간·거리는 카카오맵 등록 정보 기준입니다. 지도 데이터 © OpenStreetMap contributors</p>
+    </div>
+  </section>
+
   <section class="compliance" id="compliance">
     <div class="wrap">
       <h2>필수 고지 · 사전승낙서</h2>
       <p class="lead">휴대폰 기기 판매 시 고지해야 하는 항목을 모두 안내합니다.</p>
+
+      <div class="plan-basis" id="planBasis">
+        <div class="pb-title">개통 기준 요금제 <span>공통지원금(공시) 개통 기준 · 1~6차월 유지 · 요금제 유지 D+187일</span></div>
+        <ul>
+          <li><b>SKT</b> 월 <b>109,000</b>원 · 1~6차월 유지 (D+187일)</li>
+          <li><b>KT</b> 번호이동 월 <b>120,000</b>원 · 기기변경 월 <b>110,000</b>원 · 1~6차월 유지 (D+187일)</li>
+          <li><b>LG U+</b> 월 <b>115,000</b>원 · 1~6차월 유지 (D+187일)</li>
+        </ul>
+        <p>※ 표 금액은 각 통신사 개통 기준 요금제(1~6차월 유지 조건) 기준입니다. 더 낮은 요금제로 처음부터 개통하면 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요. 요금 계산기의 1~6차월 요금제는 기준 요금제로 고정되어 있으며, 7차월~ 변경 요금제는 자유롭게 선택할 수 있습니다.</p>
+      </div>
 
       <div class="preconsent" id="preconsent">
         <div class="pc-label">사전승낙서 전자게시판 URL</div>
@@ -753,7 +896,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 필수 부가서비스·보험은 <b>SKT</b> 필수 부가 마이스마트콜 · 보험 T 올케어플러스(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L · 보험 365폰케어(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험(모델별 상이 · D+95일 유지)입니다. 화면의 <b>부가서비스 · 보험 조건</b> 버튼에서 항목을 끄면 미가입 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 · T 올케어플러스 각 <b>+20,000</b>원, KT 필수팩 L <b>+40,000</b>원 · 365폰케어 <b>+20,000</b>원, LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 각 <b>+20,000</b>원). 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -813,12 +956,145 @@ body.calc-open { overflow: hidden; }
      이 시세표의 금액은 부가서비스 포함(유치) 조건 기준입니다. */
   var ADDON_NOTE = "부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인";
   var ADDON_POLICY = {
-    SK: { services: "마이스마트콜 3 / T 올케어+6", keep: "당월 유지", keepLabel: "1차월" },
-    KT: { services: "필수팩 L / 보험(365 폰케어 서비스형)", keep: "M+3개월 유지", keepLabel: "1~4차월" },
-    LG: { services: "교보SAM+구글 원 / 폰교체 슬림·패스 / 폰안심 패스 / V컬러링플러스+벨링", keep: "D+95일 유지", keepLabel: "1~4차월" }
+    SK: { services: "필수 부가 마이스마트콜 · 보험 T 올케어플러스 · 모델별 상이", keep: "당월 유지", keepLabel: "1차월",
+      items: [
+        { id: "svc", kind: "부가서비스", name: "마이스마트콜", surcharge: 20000 },
+        { id: "ins", kind: "보험", name: "T 올케어플러스", surcharge: 20000 }
+      ] },
+    KT: { services: "필수 부가 필수팩 L · 보험 365폰케어 · 모델별 상이", keep: "M+3개월 유지", keepLabel: "1~4차월",
+      items: [
+        { id: "svc", kind: "부가서비스", name: "필수팩 L", surcharge: 40000 },
+        { id: "ins", kind: "보험", name: "365폰케어", surcharge: 20000 }
+      ] },
+    LG: { services: "필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험 · 모델별 상이", keep: "D+95일 유지", keepLabel: "1~4차월",
+      items: [
+        { id: "svc", kind: "부가서비스", name: "V컬러링 + 벨링콘텐츠팩", surcharge: 20000 },
+        { id: "ins", kind: "보험", name: "휴대폰 보험", surcharge: 20000 }
+      ] }
   };
   function addonPolicyOf(cid) {
-    return ADDON_POLICY[cid] || { services: "", keep: "", keepLabel: "" };
+    return ADDON_POLICY[cid] || { services: "", keep: "", keepLabel: "", items: [] };
+  }
+
+  /* ── 부가서비스 · 보험 · 워치 동시 개통 조건 (화면 안에서만 쓰는 선택 상태) ──
+     기본값: 부가서비스·보험 = 가입(ON) / 워치 동시 개통 = OFF
+     미가입 시 추가금은 12/29 17:30 통합 단가표의 항목별 금액을 기준으로 산정(표 금액 × 2):
+       SKT 마이스마트콜 · T 올케어플러스 = 각 10,000 → 각 20,000
+       KT 필수팩 L = 20,000 → 40,000 / 365폰케어 = 10,000 → 20,000
+       LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 = 각 10,000 → 각 20,000 */
+  var WATCH_SUPPORT = 100000;
+  var WATCH_NOTE = "KT·LG U+ 갤럭시 플래그십 고가요금제 기준 · 상세 조건 상담 확인";
+  var WATCH_MODELS = {
+    "galaxy-s26-ultra": 1, "galaxy-s26-plus": 1, "galaxy-s26": 1,
+    "galaxy-z-fold8-ultra": 1, "galaxy-z-fold8": 1, "galaxy-z-flip8": 1,
+    "galaxy-s25-ultra": 1, "galaxy-s25-edge": 1, "galaxy-s25": 1
+  };
+  var cond = {
+    addon: { SK: { svc: true, ins: true }, KT: { svc: true, ins: true }, LG: { svc: true, ins: true } },
+    watch: { KT: false, LG: false }
+  };
+  function addonItemsOf(cid) {
+    var p = ADDON_POLICY[cid];
+    return (p && p.items) ? p.items : [];
+  }
+  function addonItemOn(cid, itemId) {
+    return !cond.addon[cid] || cond.addon[cid][itemId] !== false;
+  }
+  function addonSurchargeOf(cid) {
+    var s = 0;
+    addonItemsOf(cid).forEach(function (it) {
+      if (!addonItemOn(cid, it.id)) s += it.surcharge;
+    });
+    return s;
+  }
+  function addonOffNames(cid) {
+    var out = [];
+    addonItemsOf(cid).forEach(function (it) {
+      if (!addonItemOn(cid, it.id)) out.push(it.name);
+    });
+    return out.join(" · ");
+  }
+  function watchEligible(slug, cid) {
+    return (cid === "KT" || cid === "LG") && !!WATCH_MODELS[slug];
+  }
+  function watchOn(cid) {
+    return (cid === "KT" || cid === "LG") && !!cond.watch[cid];
+  }
+  function watchCutOf(cid, slug) {
+    return (watchOn(cid) && watchEligible(slug, cid)) ? WATCH_SUPPORT : 0;
+  }
+  function adjustPrice(cid, base, slug) {
+    if (base === null || base === undefined) return null;
+    var p = base + addonSurchargeOf(cid) - watchCutOf(cid, slug);
+    return p > 0 ? p : null;   // 0 이하 금액은 노출하지 않고 상담 문의로 처리
+  }
+  function togBtnHtml(cid, it) {
+    var on = addonItemOn(cid, it.id);
+    return '<button type="button" class="tog' + (on ? ' on' : ' off') + '" data-tog="addon" data-car="' + cid + '" data-item="' + it.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="tog-top"><span class="tog-kind">' + it.kind + ' · ' + (on ? '가입' : '미가입') + '</span><span class="tog-sw" aria-hidden="true"><i></i></span></span>' +
+      '<span class="tog-name">' + it.name + ' <em>(미가입 시 +' + ease(it.surcharge) + '원)</em></span>' +
+      '<span class="tog-sub">' + (on ? it.kind + ' 가입 조건 기준 가격에 반영되어 있어요' : '지금 가격에 +' + ease(it.surcharge) + '원이 반영되어 있어요') + '</span>' +
+      '</button>';
+  }
+  function watchTogHtml(cid, slug) {
+    var carrierOk = (cid === "KT" || cid === "LG");
+    var modelOk = (slug === undefined) ? true : watchEligible(slug, cid);
+    var usable = carrierOk && modelOk;
+    var on = usable && watchOn(cid);
+    var sub = !carrierOk
+      ? "KT·LG U+ 갤럭시 플래그십 모델 전용"
+      : (!modelOk ? "이 모델은 워치 동시 개통 대상이 아니에요 · KT·LG U+ 갤럭시 플래그십 전용" : WATCH_NOTE);
+    return '<button type="button" class="tog watch' + (on ? ' on' : ' off') + '" data-tog="watch" data-car="' + cid + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (usable ? '' : ' disabled') + '>' +
+      '<span class="tog-top"><span class="tog-kind">워치 · ' + (on ? 'ON' : 'OFF') + '</span><span class="tog-sw" aria-hidden="true"><i></i></span></span>' +
+      '<span class="tog-name">워치 동시 개통 (-' + ease(WATCH_SUPPORT) + '원)</span>' +
+      '<span class="tog-sub">' + sub + '</span>' +
+      '</button>';
+  }
+  function condStateHtml(cid) {
+    var sur = addonSurchargeOf(cid);
+    var cut = watchOn(cid) ? WATCH_SUPPORT : 0;
+    if (!sur && !cut) return '<span class="cond-state">가입 조건 기준</span>';
+    var parts = [];
+    if (sur) parts.push('미가입 +' + ease(sur) + '원');
+    if (cut) parts.push('워치 -' + ease(cut) + '원');
+    return '<span class="cond-state is-off">' + parts.join(' · ') + '</span>';
+  }
+  function renderCond() {
+    var box = document.getElementById("condGrid");
+    if (!box) return;
+    var html = "";
+    CARRIERS.forEach(function (c) {
+      html += '<article class="cond-card" data-car="' + c.id + '">';
+      html += '<div class="cond-top"><span class="car-pill ' + c.id + '">' + c.name + '</span>' + condStateHtml(c.id) + '</div>';
+      html += '<div class="cond-body">';
+      addonItemsOf(c.id).forEach(function (it) { html += togBtnHtml(c.id, it); });
+      html += watchTogHtml(c.id);
+      html += '</div></article>';
+    });
+    box.innerHTML = html;
+  }
+  function refreshAfterCond() {
+    renderCond();
+    renderPicks();
+    renderModels();
+    if (calc.open) renderCalc();
+  }
+  function toggleCond(el) {
+    if (!el || !el.getAttribute) return;
+    var kind = el.getAttribute("data-tog");
+    var cid = el.getAttribute("data-car");
+    if (!kind || !cid) return;
+    if (kind === "addon") {
+      var itemId = el.getAttribute("data-item");
+      if (!cond.addon[cid]) cond.addon[cid] = {};
+      cond.addon[cid][itemId] = (cond.addon[cid][itemId] === false);
+    } else if (kind === "watch") {
+      if (cid !== "KT" && cid !== "LG") return;
+      cond.watch[cid] = !cond.watch[cid];
+    } else {
+      return;
+    }
+    refreshAfterCond();
   }
   var ease = function (n) {
     n = Math.round(Number(n) || 0);
@@ -846,26 +1122,36 @@ body.calc-open { overflow: hidden; }
   }
 
   /* ── 오늘의 특가 (통신사별 · 번호이동 / 기기변경 각각 상위 3종) ── */
-  function pickGroupHtml(tk, list) {
+  function pickGroupHtml(tk, list, cid) {
     if (!list || !list.length) return "";
     var main = list[0], rest = list.slice(1);
+    var mainP = adjustPrice(cid, main.price, main.slug);
+    var maxSave = 0;
+    list.forEach(function (x) {
+      var p = adjustPrice(cid, x.price, x.slug);
+      if (p !== null) { var d = x.msrp - p; if (d > maxSave) maxSave = d; }
+    });
     var html = '<section class="tp-group" data-type="' + tk + '">';
     html += '<div class="tp-head"><span class="tp-type ' + tk + '">' + TYPE_LABEL[tk] + '</span>' +
-            '<span class="tp-best">최대 <b class="num">' + ease(main.discount) + '원</b> 혜택</span></div>';
-    html += '<button type="button" class="tp-main" data-jump="' + main.slug + '" aria-label="' + main.name + ' ' + main.label + ' ' + TYPE_LABEL[tk] + ' ' + ease(main.price) + '원">' +
+            (maxSave > 0 ? '<span class="tp-best">최대 <b class="num">' + ease(maxSave) + '원</b> 혜택</span>' : '') + '</div>';
+    html += '<button type="button" class="tp-main" data-jump="' + main.slug + '" aria-label="' + main.name + ' ' + main.label + ' ' + TYPE_LABEL[tk] + ' ' + (mainP !== null ? ease(mainP) + '원' : '상담 문의') + '">' +
             '<span class="tp-img"><img loading="lazy" src="' + main.image + '" alt="' + main.name + ' ' + main.label + '"></span>' +
             '<span class="tp-info">' +
               '<span class="tp-name">' + main.name + ' <small>' + main.label + '</small></span>' +
               '<span class="tp-was">출고가 <s>' + ease(main.msrp) + '원</s></span>' +
-              '<span class="tp-price"><b class="num">' + ease(main.price) + '</b><span>원</span></span>' +
-              '<span class="tp-save">출고가 대비 ' + ease(main.discount) + '원 혜택</span>' +
+              (mainP !== null
+                ? '<span class="tp-price"><b class="num">' + ease(mainP) + '</b><span>원</span></span>' +
+                  '<span class="tp-save">출고가 대비 ' + ease(main.msrp - mainP) + '원 혜택</span>'
+                : '<span class="tp-price"><b class="consult">상담 문의</b></span>' +
+                  '<span class="tp-save">선택한 조건 기준으로는 상담이 필요해요</span>') +
             '</span></button>';
     if (rest.length) {
       html += '<div class="tp-more">';
       rest.forEach(function (r) {
-        html += '<button type="button" class="tp-row" data-jump="' + r.slug + '" aria-label="' + r.name + ' ' + r.label + ' ' + TYPE_LABEL[tk] + ' ' + ease(r.price) + '원">' +
+        var rp = adjustPrice(cid, r.price, r.slug);
+        html += '<button type="button" class="tp-row" data-jump="' + r.slug + '" aria-label="' + r.name + ' ' + r.label + ' ' + TYPE_LABEL[tk] + ' ' + (rp !== null ? ease(rp) + '원' : '상담 문의') + '">' +
                 '<span class="nm">' + r.name + '<small>' + r.label + '</small></span>' +
-                '<span class="pr num">' + ease(r.price) + '원</span></button>';
+                '<span class="pr num">' + (rp !== null ? ease(rp) + '원' : '상담 문의') + '</span></button>';
       });
       html += '</div>';
     }
@@ -885,8 +1171,8 @@ body.calc-open { overflow: hidden; }
       html += '<article class="pick" data-car="' + c.id + '">';
       html += '<div class="pick-top"><span class="car-pill ' + c.id + '">' + c.name + '</span>' +
               '<span class="tp-scope">번호이동 · 기기변경</span></div>';
-      html += pickGroupHtml("MNP", mnp);
-      html += pickGroupHtml("CHG", chg);
+      html += pickGroupHtml("MNP", mnp, c.id);
+      html += pickGroupHtml("CHG", chg, c.id);
       html += '<div class="pick-foot">오늘 매장 기준 참고가 · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 정확한 최종 조건은 1:1 상담 확인</div>';
       html += '</article>';
     });
@@ -1143,17 +1429,19 @@ body.calc-open { overflow: hidden; }
     });
     html += '</dl>';
 
-    // 가격표
+    // 가격표 (부가서비스·보험 조건 토글과 워치 동시 개통이 바로 반영된다)
     html += '<div class="pgrid">' +
             '<div class="pg-head"><span>' + st.label + '</span><span>번호이동</span><span>기기변경</span></div>';
     CARRIERS.forEach(function (c) {
-      var pM = st.prices[c.id].MNP, pC = st.prices[c.id].CHG;
+      var pM = adjustPrice(c.id, st.prices[c.id].MNP, m.slug);
+      var pC = adjustPrice(c.id, st.prices[c.id].CHG, m.slug);
       var bestType = null;
       if (pM !== null && pC !== null) bestType = (pM <= pC) ? "MNP" : "CHG";
       html += '<div class="pg-row"><span class="car ' + c.id + '"><i></i>' + c.name + '</span>';
       ["MNP", "CHG"].forEach(function (tk) {
-        var p = st.prices[c.id][tk];
-        if (p === null || p === undefined) {
+        var raw = st.prices[c.id][tk];
+        var p = adjustPrice(c.id, raw, m.slug);
+        if (raw === null || raw === undefined || p === null) {
           html += '<span class="pg-cell dim">상담 문의</span>';
         } else {
           html += '<span class="pg-cell num' + (bestType === tk ? " best" : "") + '">' + ease(p) + '원</span>';
@@ -1162,6 +1450,17 @@ body.calc-open { overflow: hidden; }
       html += '</div>';
     });
     html += '</div>';
+    var condNotes = [];
+    CARRIERS.forEach(function (c) {
+      var sur = addonSurchargeOf(c.id), cut = watchCutOf(c.id, m.slug);
+      if (sur || cut) {
+        var bits = [];
+        if (sur) bits.push("미가입 +" + ease(sur) + "원");
+        if (cut) bits.push("워치 동시 개통 -" + ease(cut) + "원");
+        condNotes.push(c.name + " " + bits.join(" · "));
+      }
+    });
+    if (condNotes.length) html += '<div class="mnote cond-note"><b>선택 조건 반영</b> ' + condNotes.join(" / ") + '</div>';
     html += '<div class="mnote addon-note"><b>' + ADDON_NOTE + '</b></div>';
 
     // 메모 / 안내
@@ -1274,19 +1573,234 @@ body.calc-open { overflow: hidden; }
     KT: { MNP: 120000, CHG: 110000 },
     LG: { MNP: 115000, CHG: 115000 }
   };
-  var PLAN1_CHIPS = [55000, 69000, 89000, 109000, 110000, 115000, 120000];
   var PLAN2_CHIPS = [33000, 45000, 55000, 69000, 89000];
-  var WELFARE_CHIPS = [0, 11000, 12100, 22000];
-  var BUNDLE_CHIPS = [0, 5500, 11000, 22000];
   var PLAN2_DEFAULT = 55000;
   var calcRoot = document.getElementById("calcRoot");
+
+  /* ── 복지할인 (공식 확인 2026-12-30 · 부가세 포함) ──
+     출처: 스마트초이스 취약계층 요금감면 · SKT/KT/LG U+ 공식 복지할인 안내 */
+  var WELFARE_CATS = [
+    { id: "none", n: "없음" },
+    { id: "basic", n: "기초생활수급자 (생계·의료)", kind: "two", base: 28600, rate: 0.5, cap: 36850 },
+    { id: "housing", n: "기초생활수급자 (주거·교육)", kind: "two", base: 12100, rate: 0.35, cap: 23650 },
+    { id: "near", n: "차상위계층", kind: "two", base: 12100, rate: 0.35, cap: 23650 },
+    { id: "pension", n: "기초연금 수급자", kind: "after", rate: 0.5, cap: 12100 },
+    { id: "disabled", n: "장애인·국가유공자", kind: "after", rate: 0.35, cap: 0 },
+    { id: "manual", n: "직접 입력", kind: "manual" }
+  ];
+  var WELFARE_NOTES = [
+    "복지 자격이 2개 이상이어도 1개만 선택해 적용됩니다 (복지할인 간 중복 불가).",
+    "개인당 1회선(타 통신사 포함) 원칙, 주거·교육·차상위는 가구당 4회선까지.",
+    "실제 감면액은 추가 통화료·부가서비스·할부금을 제외한 요금 기준 계산이며, 신청·자격 확인은 114 / 정부24·복지로(ARS 1523)에서 해주세요."
+  ];
+  var WELFARE_SOURCES = [
+    { n: "스마트초이스 · 취약계층 요금감면", url: "https://www.smartchoice.or.kr/smc/service/vulnerable.do" },
+    { n: "SK T world · 복지고객할인", url: "https://www.tworld.co.kr/poc/html/product/ATS3.3.1T.15.html" },
+    { n: "KT닷컴 · 복지할인", url: "https://product.kt.com/benefit/membership/web/welfare_sale.html" },
+    { n: "LG U+ · 복지할인", url: "https://www.lguplus.com/benefit-uplus/price-discount/B400000008" }
+  ];
+  var WELFARE_CHECKED = "2026-12-30";
+
+  /* ── 결합할인 (통신사 공식 자료 · 2026-12-30 확인 · 부가세 포함) ── */
+  var COMBINE = {
+    checked: "2026-12-30",
+    SK: [
+      { id: "sk_yojeum", name: "요즘가족결합", cur: true,
+        summary: "휴대폰 회선 수(최대 5회선)와 인터넷/IPTV 결합에 따라 월정액 할인 (부가세 포함)",
+        conditions: [
+          "휴대폰만 결합: 휴대폰 2회선 이상(명의가 모두 달라야 함) / 휴대폰+인터넷: 같은 명의 휴대폰 1회선+인터넷 1회선 이상",
+          "휴대폰 최대 5회선, 인터넷 최대 2회선, IPTV 최대 2회선 (상품별 명의당 1회선)",
+          "가족 범위: 본인·배우자의 직계 존·비속, 형제·자매, 직계 비속의 배우자 (동일 거주지 조건 없음)",
+          "인터넷은 1년 이상 신규 약정 + 개통일 포함 30일 이내 결합 시 할인 (1년 25% / 2년 50% / 3년 100%)",
+          "다른 무선/유무선 결합상품과 중복 가입 불가, T끼리 PLUS할인 중복 불가"
+        ],
+        tiers: [
+          { label: "휴대폰만 결합 · 2인", amount: 6000 },
+          { label: "휴대폰만 결합 · 3인", amount: 15000 },
+          { label: "휴대폰만 결합 · 4인", amount: 20000 },
+          { label: "휴대폰만 결합 · 5인", amount: 24000 },
+          { label: "휴대폰+인터넷 · 2인", amount: 7000 },
+          { label: "휴대폰+인터넷 · 3인", amount: 18000 },
+          { label: "휴대폰+인터넷 · 4인", amount: 24000 },
+          { label: "휴대폰+인터넷 · 5인", amount: 24000 }
+        ],
+        table: { head: ["구분", "2인", "3인", "4인", "5인"],
+          rows: [["휴대폰만 결합", 6000, 15000, 20000, 24000], ["휴대폰+인터넷 (휴대폰 할인)", 7000, 18000, 24000, 24000]] },
+        table2: { head: ["인터넷", "3년 약정 할인", "IPTV 추가"],
+          rows: [["광랜 (100M)", 4400, 1100], ["기가라이트 (500M)", 11000, 1100], ["기가인터넷 (1G)", 13200, 1100]] },
+        notes: [
+          "광랜인터넷 결합 시 휴대폰 할인은 최대 " + ease(18000) + "원",
+          "휴대폰 할인 " + ease(7000) + "원(2인) 등은 2026-07-01 개편 기준 (휴대폰만 결합 허용)"
+        ],
+        url: "https://m.tworld.co.kr/product/callplan?prod_id=NH00000157" },
+      { id: "sk_ongajok", name: "T끼리 온가족할인 (가입 종료·기존 유지)", cur: false,
+        summary: "합산 가입 연수에 따라 월정액 할인 — 2026-07-31까지만 신규 가입 가능, 이후 신규 가입 중단(기존 가입자 혜택 유지)",
+        conditions: ["가입 가능 기간: 2026-07-31까지 (이후 신규 가입 불가)", "합산 가입 연수 기준: 10년 미만 10% / 10~20년 20% / 20~30년 30% (요금할인 반영 요금제 10%) / 30년 이상 50% (요금할인 반영 30%)"],
+        tiers: [],
+        table: { head: ["합산 가입 연수", "요금할인 미반영 요금제", "요금할인 반영 요금제"],
+          rows: [["10년 미만", "10%", "-"], ["10~20년", "20%", "-"], ["20~30년", "30%", "10%"], ["30년 이상", "50%", "30%"]] },
+        notes: ["신규 결합은 요즘가족결합을 기준으로 안내", "공식 FAQ 기준 확인 (신규 가입 종료 안내 포함)"],
+        url: "https://m.tworld.co.kr/customer/faq/view?faq_Id=1000054060" }
+    ],
+    KT: [
+      { id: "kt_premium", name: "프리미엄 가족결합", cur: true,
+        summary: "인터넷 + 월정액 " + ease(77000) + "원 이상 모바일 2회선 이상 결합 시, 2~10번째 회선에 월정액의 25% 할인",
+        conditions: [
+          "인터넷 1회선 + 월정액 " + ease(77000) + "원 이상 5G/LTE 요금제 2회선 이상 (최대 10회선)",
+          "베이스 회선(1회선)은 총액 결합할인(예: 인터넷 베이직 기준 " + ease(11000) + "원) 적용",
+          "만 18세 이하 청소년 자녀가 8만원 이상 5G 요금제 사용 시 월 " + ease(5500) + "원 추가 할인",
+          "총액 결합할인과 중복 선택 불가 (할인 옵션 선택)"
+        ],
+        tiers: [ { label: "2~10번째 회선 · 월정액 25%", pct: 0.25 } ],
+        table: { head: ["요금제", "2~10번째 회선 25% 할인", "베이스 회선 총액결합(참고)"],
+          rows: [["초이스 더블 (120,000)", 30000, 22110], ["초이스130 (130,000)", 32500, 22110], ["초이스110 (110,000)", 27500, 22110], ["베이직100 (100,000)", 25000, 11000], ["초이스90 (90,000)", 22500, 11000], ["베이직80 (80,000)", 20000, 11000]] },
+        notes: ["2~10번째 회선 할인은 요금제 월정액의 25%", "베이스 회선 총액결합 금액은 인터넷 베이직+모바일 결합 기준"],
+        url: "https://product.kt.com/wDic/productDetail.do?ItemCode=1193" },
+      { id: "kt_total", name: "총액 결합할인", cur: true,
+        summary: "인터넷 + 모바일 월정액 총액 구간에 따라 할인 (인터넷 베이직·가구 기준 최대 월 " + ease(33110) + "원)",
+        conditions: [
+          "인터넷과 모바일 요금제를 함께 결합",
+          "월정액 " + ease(77000) + "원 이상 회선은 프리미엄 가족결합 또는 총액 결합 지정회선 할인 선택",
+          "상세 구간·금액은 KT닷컴 공식 표에서 확인"
+        ],
+        tiers: [],
+        table: { head: ["항목", "내용"],
+          rows: [["최대 할인", "월 " + ease(33110) + "원 (인터넷 베이직, 가구 기준)"], ["요금제별 세부 구간", "확인 필요 (KT닷컴 총액 결합할인 공식 표)"]] },
+        notes: ["요금제·회선별 세부 할인액은 공식 표 확인 필요", "프리미엄 가족결합과 중복 선택 불가"],
+        url: "https://product.kt.com/wDic/productDetail.do?ItemCode=1133" }
+    ],
+    LG: [
+      { id: "lg_easy", name: "참 쉬운 가족 결합", cur: true,
+        summary: "가족이 모이면 할인 — U+ 휴대폰 수별 요금할인 + 인터넷 할인 + 가족사랑 데이터",
+        conditions: [
+          "U+ 휴대폰 최대 10대, 인터넷 최대 3대 결합",
+          "U+ 휴대폰 1대 이상 + (가족 U+ 휴대폰·U+ 인터넷·알뜰폰 중 1개 이상) 결합",
+          "휴대폰 요금할인은 약정할인 적용 후 월정액 기준",
+          "인터넷 할인은 3년 약정 기준 (2년 50% · 1년 25%)",
+          "가족사랑 데이터: 결합한 휴대폰 수 × 1,000MB (매월 1일 가족대표에게 지급)"
+        ],
+        tiers: [
+          { label: "U+ 휴대폰 2개 · 월정액 " + ease(88000) + "원 이상", amount: 4400 },
+          { label: "3개 · 월정액 " + ease(88000) + "원 이상", amount: 6600 },
+          { label: "4~10개 · 월정액 " + ease(88000) + "원 이상", amount: 8800 }
+        ],
+        table: { head: ["U+ 휴대폰 수", "월정액 " + ease(69000) + "원 미만", ease(69000) + "원 이상", ease(88000) + "원 이상"],
+          rows: [["2개", 2200, 3300, 4400], ["3개", 3300, 5500, 6600], ["4~10개", 4400, 6600, 8800]] },
+        table2: { head: ["인터넷 (3년 약정)", "100/200Mbps", "500Mbps", "1Gbps"],
+          rows: [["할인", 5500, 9900, 13200]] },
+        notes: [
+          "다른 결합할인·제휴할인과 중복 불가",
+          "U+ 자회사 알뜰폰은 U+ 휴대폰과 결합 불가 (인터넷 결합만 가능)",
+          "알뜰폰 결합 시 U+ 휴대폰에 " + ease(440) + "원 추가 할인"
+        ],
+        url: "https://www.lguplus.com/benefit-uplus/combined-discount/B200000016" },
+      { id: "lg_together", name: "U+투게더 결합", cur: true,
+        summary: "무제한 요금제를 쓰는 가족·지인이 모이면 인당 할인 (최대 5회선) + 500Mbps 이상 인터넷 결합 할인",
+        conditions: [
+          "무제한 요금제(5G 스마트/프리미엄/스페셜, 데이터플랜MAX, 플러스플랜95/105/115/125/130 등) 휴대폰 2대 이상 (최대 5대)",
+          "가족 결합 또는 지인 결합(대표자 일괄 납부) 선택",
+          "500Mbps 이상 인터넷 최대 5대 결합 시 회선당 " + ease(11000) + "원 할인 (3년 약정 기준)",
+          "알뜰폰은 결합 불가"
+        ],
+        tiers: [
+          { label: "2개 (인당)", amount: 10000 },
+          { label: "3개 (인당)", amount: 14000 },
+          { label: "4~5개 (인당)", amount: 20000 }
+        ],
+        table: { head: ["결합한 U+ 휴대폰 수", "휴대폰 요금 할인 (인당)", "500Mbps 이상 인터넷"],
+          rows: [["2개", 10000, 11000], ["3개", 14000, 11000], ["4~5개", 20000, 11000]] },
+        notes: ["무제한 요금제를 쓰는 휴대폰끼리만 결합 가능", "다른 결합할인·제휴할인과 중복 불가"],
+        url: "https://www.lguplus.com/mobile/combined/together" }
+    ]
+  };
 
   var calc = {
     open: false, slug: null, gb: null,
     carrier: "SK", type: "MNP", support: "PUB",
     plan1: 109000, plan2: PLAN2_DEFAULT,
-    welfare: 0, bundle: 0, pay: "INSTALL"
+    welfareCat: "none", welfareManual: 0, bundle: 0, bundleOpt: "", pay: "INSTALL"
   };
+  function baselinePlan1(cid, type) { return planDefaultFor(cid, type); }
+  function welfareCatOf(id) {
+    for (var i = 0; i < WELFARE_CATS.length; i++) if (WELFARE_CATS[i].id === id) return WELFARE_CATS[i];
+    return WELFARE_CATS[0];
+  }
+  function welfareRuleText(cat) {
+    if (!cat || cat.id === "none") return "";
+    if (cat.id === "basic") return "월정액 최대 " + ease(28600) + "원 감면 + 초과분 50% 감면 (최대 " + ease(36850) + "원)";
+    if (cat.id === "housing") return "월정액 최대 " + ease(12100) + "원 감면 + 초과분 35% 감면 (최대 " + ease(23650) + "원)";
+    if (cat.id === "near") return "기초생활수급자 (주거·교육)와 동일: 월정액 " + ease(12100) + "원 + 초과분 35% 감면 (최대 " + ease(23650) + "원)";
+    if (cat.id === "pension") return "선택약정·결합할인 후 남은 금액의 50% 감면 (월 최대 " + ease(12100) + "원)";
+    if (cat.id === "disabled") return "결합할인 후 남은 금액의 35% 감면 (한도 없음)";
+    if (cat.id === "manual") return "월 복지할인 금액을 직접 입력해 주세요";
+    return "";
+  }
+  function welfareForPlan(plan, seon, bundle) {
+    var cat = welfareCatOf(calc.welfareCat);
+    if (!cat || cat.id === "none" || !cat.kind) return 0;
+    if (cat.kind === "manual") return Math.min(plan, Math.max(0, Math.round(Number(calc.welfareManual) || 0)));
+    if (cat.kind === "two") {
+      var d0 = Math.min(plan, cat.base) + Math.round(Math.max(0, plan - cat.base) * cat.rate);
+      if (cat.cap) d0 = Math.min(d0, cat.cap);
+      return Math.max(0, Math.min(plan, d0));
+    }
+    var base = seon ? Math.round(plan * 0.75) : plan;
+    var remain = Math.max(0, base - bundle);
+    var d = Math.round(remain * cat.rate);
+    if (cat.cap) d = Math.min(d, cat.cap);
+    return Math.min(remain, d);
+  }
+  function combineOf(cid) { return COMBINE[cid] || []; }
+  function combineTiersOf(cid) {
+    var out = [];
+    combineOf(cid).forEach(function (p) {
+      (p.tiers || []).forEach(function (t) {
+        out.push({ label: p.name + " · " + t.label, amount: t.amount || 0, pct: t.pct || 0 });
+      });
+    });
+    return out;
+  }
+  function combineTierAmount(t, plan1) {
+    if (!t) return 0;
+    if (t.pct) return Math.round(plan1 * t.pct);
+    return t.amount || 0;
+  }
+  function combineTableHtml(tb) {
+    var html = '<div class="rc-tbl-wrap"><table class="rc-tbl"><thead><tr>';
+    tb.head.forEach(function (h) { html += '<th>' + h + '</th>'; });
+    html += '</tr></thead><tbody>';
+    tb.rows.forEach(function (row) {
+      html += '<tr>';
+      row.forEach(function (cell) {
+        if (typeof cell === "number") html += '<td>' + (cell < 0 ? '-' : '-') + ease(Math.abs(cell)) + '원</td>';
+        else html += '<td>' + cell + '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+  function combineDetailsHtml(cid) {
+    var html = '';
+    combineOf(cid).forEach(function (p) {
+      html += '<div class="rc-det-item">';
+      html += '<div class="rc-det-name">' + p.name + (p.cur === false ? ' <small>신규 가입 종료 · 기존 가입자 유지</small>' : '') + '</div>';
+      html += '<div class="rc-det-sum">' + p.summary + '</div>';
+      if (p.conditions && p.conditions.length) html += '<ul>' + p.conditions.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>';
+      if (p.table) html += combineTableHtml(p.table);
+      if (p.table2) html += combineTableHtml(p.table2);
+      if (p.notes && p.notes.length) html += '<div class="rc-fine">' + p.notes.join(' · ') + '</div>';
+      html += '<div class="rc-src">출처 <a href="' + p.url + '" target="_blank" rel="noopener">' + p.url + '</a> · 확인 ' + COMBINE.checked + '</div>';
+      html += '</div>';
+    });
+    return html;
+  }
+  function syncBundleFromOpt() {
+    if (calc.bundleOpt === "" || calc.bundleOpt === null || calc.bundleOpt === undefined) return;
+    var t = combineTiersOf(calc.carrier)[Number(calc.bundleOpt)];
+    if (!t) { calc.bundleOpt = ""; return; }
+    calc.bundle = combineTierAmount(t, baselinePlan1(calc.carrier, calc.type));
+  }
 
   function won(n, zeroLabel) {
     n = Math.round(Number(n) || 0);
@@ -1343,8 +1857,10 @@ body.calc-open { overflow: hidden; }
     calc.support = "PUB";
     calc.plan1 = planDefaultFor(calc.carrier, calc.type);
     calc.plan2 = PLAN2_DEFAULT;
-    calc.welfare = 0;
+    calc.welfareCat = "none";
+    calc.welfareManual = 0;
     calc.bundle = 0;
+    calc.bundleOpt = "";
     calc.pay = "INSTALL";
     calc.open = true;
     renderCalc();
@@ -1362,26 +1878,37 @@ body.calc-open { overflow: hidden; }
     var opts = calcOptions(m, calc.gb);
     var offer = opts.offers[calc.carrier][calc.type];
     var seon = calc.support === "SEON";
-    var pubPrice = offer.ok ? offer.price : null;
+    var basePrice = offer.ok ? offer.price : null;
+    var surcharge = addonSurchargeOf(calc.carrier);
+    var watchCut = watchCutOf(calc.carrier, m.slug);
+    var adjPrice = (basePrice !== null) ? (basePrice + surcharge - watchCut) : null;
+    var consult = (adjPrice !== null && adjPrice <= 0);
+    var pubPrice = (adjPrice !== null && !consult) ? adjPrice : null;
     var principal = seon ? opts.msrp : (pubPrice !== null ? pubPrice : opts.msrp);
-    var fallback = (!seon && pubPrice === null);
+    var fallback = (!seon && pubPrice === null && !consult);
     var instAll = Math.round(principal / 24);
     var monthlyInst = (calc.pay === "CASH") ? 0 : instAll;
     var initial = (calc.pay === "CASH") ? principal : 0;
-    var discount = calc.welfare + calc.bundle;
-    function comm(plan) {
+    var plan1 = baselinePlan1(calc.carrier, calc.type);
+    var plan2 = Math.max(0, Number(calc.plan2) || 0);
+    var bundle = Math.max(0, Number(calc.bundle) || 0);
+    var wf1 = welfareForPlan(plan1, seon, bundle);
+    var wf2 = welfareForPlan(plan2, seon, bundle);
+    function comm(plan, wf) {
       var base = seon ? plan * 0.75 : plan;
-      return Math.max(0, Math.round(base - discount));
+      return Math.max(0, Math.round(base - wf - bundle));
     }
-    var comm1 = comm(calc.plan1), comm2 = comm(calc.plan2);
+    var comm1 = comm(plan1, wf1), comm2 = comm(plan2, wf2);
     var pay1 = monthlyInst + comm1, pay2 = monthlyInst + comm2;
     var sum1 = pay1 * 6, sum2 = pay2 * 18, total24 = sum1 + sum2;
-    var seonSave24 = Math.round(calc.plan1 * 0.25) * 6 + Math.round(calc.plan2 * 0.25) * 18;
+    var seonSave24 = Math.round(plan1 * 0.25) * 6 + Math.round(plan2 * 0.25) * 18;
     var pubBenefit = (pubPrice !== null) ? Math.max(0, opts.msrp - pubPrice) : 0;
     return {
       model: m, opts: opts, offer: offer, seon: seon,
+      basePrice: basePrice, surcharge: surcharge, watchCut: watchCut, adjPrice: adjPrice, consult: consult,
       pubPrice: pubPrice, fallback: fallback,
       principal: principal, instAll: instAll, monthlyInst: monthlyInst, initial: initial,
+      plan1: plan1, plan2: plan2, bundle: bundle, wf1: wf1, wf2: wf2,
       comm1: comm1, comm2: comm2, pay1: pay1, pay2: pay2,
       sum1: sum1, sum2: sum2, total24: total24, totalWithInitial: total24 + initial,
       seonSave24: seonSave24, pubBenefit: pubBenefit,
@@ -1389,30 +1916,31 @@ body.calc-open { overflow: hidden; }
     };
   }
 
-  function calcFeeText(plan, seon, discount) {
+  function calcFeeText(plan, seon, wf, bundle) {
     var s = seon
       ? ("요금 " + ease(plan) + " × 75% = " + ease(Math.round(plan * 0.75)))
       : ("요금 " + ease(plan));
-    if (discount > 0) s += " − 할인 " + ease(discount);
+    if (wf > 0) s += " − 복지 " + ease(wf);
+    if (bundle > 0) s += " − 결합 " + ease(bundle);
     return s;
   }
 
   function calcSummaryHtml() {
     var c = calcCompute();
     if (!c) return "";
-    var discount = calc.welfare + calc.bundle;
     var html = "";
 
-    if (c.offer.ok) {
+    if (c.offer.ok && c.pubPrice !== null) {
       html += '<div class="rc-cmp">공시 기준 할인 참고액 <b>' + won(c.pubBenefit) + '</b> (출고가 ' + won(c.opts.msrp) + ' − 구매가 ' + won(c.pubPrice) + ')<br>' +
-              '선약 24개월 할인 참고액 <b>' + won(c.seonSave24) + '</b> (요금제 월 ' + ease(calc.plan1) + ' · ' + ease(calc.plan2) + ' 기준)</div>';
+              '선약 24개월 할인 참고액 <b>' + won(c.seonSave24) + '</b> (요금제 월 ' + ease(c.plan1) + ' · ' + ease(c.plan2) + ' 기준)</div>';
       if (c.seonBetter) html += '<div class="rc-note gold">선약이 더 유리할 수 있어요 — 상담 시 확인</div>';
     }
+    if (c.consult) html += '<div class="rc-note">선택한 조건 기준으로는 상담 시 안내됩니다 — 아래 금액은 출고가 기준 참고 계산입니다</div>';
     if (c.seon) html += '<div class="rc-note">선약 선택 시 단말기 추가 혜택은 상담 시 최종 안내</div>';
     if (c.fallback) html += '<div class="rc-note">이 저장용량의 공시 구매가 정보가 없어 출고가 기준 참고 계산입니다 · 정확한 조건은 상담 시 확인</div>';
 
     html += '<div class="rc-sum">';
-    html += '<div class="rc-sum-top">예상 납부액' + (c.seon ? '<span class="rc-sum-badge">선약 25% 적용</span>' : '') + '<span class="rc-sum-badge">부가서비스 포함 조건</span></div>';
+    html += '<div class="rc-sum-top">예상 납부액' + (c.seon ? '<span class="rc-sum-badge">선약 25% 적용</span>' : '') + '<span class="rc-sum-badge">' + (c.surcharge === 0 ? '부가서비스 포함 조건' : '부가서비스 미가입 반영') + '</span></div>';
     html += '<div class="rc-sum-row">' +
               '<div class="rc-sum-lbl">1~6차월 월 예상 납부액</div>' +
               '<div class="rc-sum-val">' + won(c.pay1) + '</div>' +
@@ -1439,10 +1967,15 @@ body.calc-open { overflow: hidden; }
     html += '<div class="rc-detail">';
     html += '<div><span>' + baseLabel + '</span><b>' + won(c.principal) + '</b></div>';
     html += '<div><span>단말기 월 할부 (24개월)</span><b>' + (calc.pay === "CASH" ? '없음 (현금완납)' : won(c.instAll)) + '</b></div>';
-    html += '<div><span>1~6차월 통신요금 (' + calcFeeText(calc.plan1, c.seon, discount) + ')</span><b>' + won(c.comm1) + '</b></div>';
-    html += '<div><span>7차월~ 통신요금 (' + calcFeeText(calc.plan2, c.seon, discount) + ')</span><b>' + won(c.comm2) + '</b></div>';
+    html += '<div><span>1~6차월 통신요금 (' + calcFeeText(c.plan1, c.seon, c.wf1, c.bundle) + ')</span><b>' + won(c.comm1) + '</b></div>';
+    html += '<div><span>7차월~ 통신요금 (' + calcFeeText(c.plan2, c.seon, c.wf2, c.bundle) + ')</span><b>' + won(c.comm2) + '</b></div>';
     var pol = addonPolicyOf(calc.carrier);
-    html += '<div><span>부가서비스 (포함 조건 · ' + pol.keep + ' ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
+    var condLabel = (c.surcharge === 0) ? '포함 조건' : '미가입 반영';
+    html += '<div><span>부가서비스 (' + condLabel + ' · ' + pol.keep + ' ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
+    if (c.surcharge > 0) html += '<div><span>부가서비스 미가입 추가금 (' + addonOffNames(calc.carrier) + ')</span><b>+' + ease(c.surcharge) + '원</b></div>';
+    if (c.watchCut > 0) html += '<div><span>워치 동시 개통</span><b>-' + ease(c.watchCut) + '원</b></div>';
+    html += '<div><span>복지할인 (' + welfareCatOf(calc.welfareCat).n + ')</span><b>' + ((c.wf1 + c.wf2 > 0) ? ('1~6차월 -' + ease(c.wf1) + '원 · 7차월~ -' + ease(c.wf2) + '원') : '없음') + '</b></div>';
+    html += '<div><span>결합할인</span><b>' + (c.bundle > 0 ? ('월 -' + ease(c.bundle) + '원') : '없음') + '</b></div>';
     html += '</div>';
     html += '<p class="rc-fine">※ 참고용 예상 계산이며, 할부이자(연 5.9%)·부가서비스 월 요금·약정 조건·실제 복지/결합 감면액은 1:1 상담 시 확정됩니다. 금액은 부가서비스 포함 조건 기준(부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경)입니다.</p>';
     html += '</div>';
@@ -1480,8 +2013,16 @@ body.calc-open { overflow: hidden; }
               (o.ok ? '' : ' disabled') + '>' + pair[1] + (o.ok ? '' : ' <small>상담</small>') + '</button>';
     });
     html += '</div>';
-    if (offer.ok) {
-      html += '<div class="rc-price-line">오늘 공시 구매가 <b>' + won(offer.price) + '</b> <span>· 출고가 ' + won(opts.msrp) + '</span></div>';
+    if (offer.ok && !c.consult) {
+      html += '<div class="rc-price-line">오늘 공시 구매가 <b>' + won(c.pubPrice) + '</b> <span>· 출고가 ' + won(opts.msrp) + '</span></div>';
+      if (c.surcharge > 0 || c.watchCut > 0) {
+        var bd = [];
+        if (c.surcharge > 0) bd.push('미가입 추가금 +' + ease(c.surcharge) + '원');
+        if (c.watchCut > 0) bd.push('워치 동시 개통 -' + ease(c.watchCut) + '원');
+        html += '<div class="rc-note gold">선택 조건 반영 · ' + bd.join(' · ') + '</div>';
+      }
+    } else if (offer.ok && c.consult) {
+      html += '<div class="rc-note">선택한 조건 기준으로는 상담이 필요해요 — 조건에 따른 금액은 상담 시 안내됩니다.</div>';
     } else {
       html += '<div class="rc-note">' + calcCarrierName(calc.carrier) + ' ' + TYPE_LABEL[calc.type] + ' 조건은 오늘 공시 정보가 없어 상담 시 안내됩니다' +
               (offer.note ? ' (' + offer.note + ')' : '') + '.</div>';
@@ -1491,47 +2032,72 @@ body.calc-open { overflow: hidden; }
     // 2. 지원 방식
     html += '<div class="rc-sec"><div class="rc-lbl">지원 방식</div><div class="rc-two">';
     html += '<button type="button" class="rc-opt' + (!c.seon ? ' on' : '') + '" data-kc-set="support" data-v="PUB">' +
-            '<b>공통(공시)지원금</b><span>' + (offer.ok ? '단말기 구매가 ' + won(offer.price) : '공시 구매가 상담 문의') + '</span></button>';
+            '<b>공통(공시)지원금</b><span>' + (offer.ok ? (c.consult ? '선택 조건 상담 문의' : '단말기 구매가 ' + won(c.pubPrice)) : '공시 구매가 상담 문의') + '</span></button>';
     html += '<button type="button" class="rc-opt' + (c.seon ? ' on' : '') + '" data-kc-set="support" data-v="SEON">' +
             '<b>선택약정 <em>선약 25%</em></b><span>요금 25% 할인 · 단말기 기준가 출고가</span></button>';
     html += '</div></div>';
 
-    // 2-2. 부가서비스 포함 조건 (고객 화면은 항상 포함(유치) 조건)
+    // 2-2. 부가서비스 · 보험 · 워치 동시 개통 조건 토글 (기본 가입 조건)
     var pol = addonPolicyOf(calc.carrier);
-    html += '<div class="rc-sec"><div class="rc-lbl">부가서비스 조건 <span class="rc-chk">포함 조건 기준</span></div>';
+    var allAddonOn = addonSurchargeOf(calc.carrier) === 0;
+    html += '<div class="rc-sec"><div class="rc-lbl">부가서비스 조건 <span class="rc-chk">' + (allAddonOn ? '포함 조건 기준' : '미가입 반영') + '</span></div>';
     html += '<div class="rc-note gold">' + ADDON_NOTE + '</div>';
     html += '<div class="rc-addon-svc"><b>' + calcCarrierName(calc.carrier) + '</b> · ' + pol.services + ' · ' + pol.keep + ' (' + pol.keepLabel + ')</div>';
-    html += '<p class="rc-fine">부가서비스 월 요금은 상품 구성에 따라 달라지며 상담 시 안내합니다. 미가입(미유치) 시 제시 조건이 변경됩니다.</p></div>';
+    html += '<div class="tog-list">';
+    addonItemsOf(calc.carrier).forEach(function (it) { html += togBtnHtml(calc.carrier, it); });
+    html += watchTogHtml(calc.carrier, m.slug);
+    html += '</div>';
+    html += '<p class="rc-fine">부가서비스 월 요금은 상품 구성에 따라 달라지며 상담 시 안내합니다. 가입하지 않은 항목은 미가입 추가금이 가격에 반영됩니다.</p></div>';
 
-    // 3. 1~6차월 유지 요금제
+    // 3. 1~6차월 유지 요금제 — 통신사 정책 기준 요금제로 고정 (임의 하향 불가)
+    html += '<div class="rc-sec"><div class="rc-lbl">1~6차월 유지 요금제 <span class="rc-chk">기준 요금제 고정</span></div>';
+    html += '<div class="rc-lock"><b>기준 요금제 고정 · 월 ' + ease(c.plan1) + '원 (1~6차월 유지 조건)</b><span>' + calcCarrierName(calc.carrier) + ' ' + TYPE_LABEL[calc.type] + ' 개통 기준 · D+187일 유지</span></div>';
+    html += '<p class="rc-fine">더 낮은 요금제로 처음부터 개통 시 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요.</p>';
+    html += '<a class="rc-consult-link" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">하위 요금제 상담</a></div>';
+
+    // 4. 7차월~ 변경 요금제 — 유지기간 후에는 자유롭게 선택
     function planSection(key, title, chips, val) {
       var s = '<div class="rc-sec"><div class="rc-lbl">' + title + ' <small>월</small></div><div class="rc-chips">';
       chips.forEach(function (v) {
         s += '<button type="button" class="rc-chip' + (val === v ? ' on' : '') + '" data-kc-set="' + key + '" data-v="' + v + '">' + ease(v) + '원</button>';
       });
-      s += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="' + key + '" value="' + val + '" aria-label="' + title + ' 월 요금" /><span>원</span></div></div>';
+      s += '<button type="button" class="rc-chip' + (chips.indexOf(val) < 0 ? ' on' : '') + '" data-kc-act="plan2-direct">직접 입력</button>';
+      s += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="' + key + '" value="' + val + '" aria-label="' + title + ' 월 요금" /><span>원</span></div>';
+      s += '<p class="rc-fine">1~6차월 유지기간 이후에는 요금제를 자유롭게 바꿀 수 있어요 (변경 요금제는 단말기 구매가에 영향 없음)</p></div>';
       return s;
     }
-    html += planSection("plan1", "1~6차월 유지 요금제", PLAN1_CHIPS, calc.plan1);
     html += planSection("plan2", "7차월~ 변경 요금제", PLAN2_CHIPS, calc.plan2);
 
-    // 5-1. 복지할인
-    html += '<div class="rc-sec"><div class="rc-lbl">복지할인 <small>월 · 선택</small></div><div class="rc-chips">';
-    WELFARE_CHIPS.forEach(function (v) {
-      html += '<button type="button" class="rc-chip' + (calc.welfare === v ? ' on' : '') + '" data-kc-set="welfare" data-v="' + v + '">' +
-              (v === 0 ? '없음' : ease(v) + '원') + '</button>';
+    // 5-1. 복지할인 — 공식 기준 자동 계산 (1~6차월 · 7차월~ 각각)
+    html += '<div class="rc-sec"><div class="rc-lbl">복지할인 <span class="rc-chk">자동 계산</span></div><div class="rc-chips">';
+    WELFARE_CATS.forEach(function (cat) {
+      html += '<button type="button" class="rc-chip' + (calc.welfareCat === cat.id ? ' on' : '') + '" data-kc-set="welfareCat" data-v="' + cat.id + '">' + cat.n + '</button>';
     });
-    html += '<button type="button" class="rc-chip' + (WELFARE_CHIPS.indexOf(calc.welfare) < 0 ? ' on' : '') + '" data-kc-act="welfare-direct">직접 입력</button>';
-    html += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="welfare" value="' + calc.welfare + '" aria-label="복지할인 월 금액" /><span>원</span></div>';
-    html += '<p class="rc-fine">대상·등급·통신사별 실제 감면액과 한도는 개통 시 확인</p></div>';
+    html += '</div>';
+    if (calc.welfareCat === "manual") {
+      html += '<div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="welfareManual" value="' + calc.welfareManual + '" aria-label="복지할인 월 금액" /><span>원</span></div>';
+    }
+    html += '<div class="rc-wf-out"><div><span>1~6차월 월 감면</span><b id="wfOut1">' + (c.wf1 > 0 ? '-' + ease(c.wf1) + '원' : '없음') + '</b></div>' +
+            '<div><span>7차월~ 월 감면</span><b id="wfOut2">' + (c.wf2 > 0 ? '-' + ease(c.wf2) + '원' : '없음') + '</b></div></div>';
+    var wr = welfareRuleText(welfareCatOf(calc.welfareCat));
+    if (wr) html += '<p class="rc-fine">' + wr + '</p>';
+    html += '<details class="rc-det"><summary>복지할인 기준 보기</summary>';
+    html += '<ul>' + WELFARE_NOTES.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>';
+    html += '<div class="rc-src">출처 ' + WELFARE_SOURCES.map(function (s) { return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.n + '</a>'; }).join(' · ') + ' · 확인 ' + WELFARE_CHECKED + '</div>';
+    html += '</details></div>';
 
-    // 5-2. 결합할인
-    html += '<div class="rc-sec"><div class="rc-lbl">결합할인 <small>월 · 가족·인터넷 결합 등</small></div><div class="rc-chips">';
-    BUNDLE_CHIPS.forEach(function (v) {
-      html += '<button type="button" class="rc-chip' + (calc.bundle === v ? ' on' : '') + '" data-kc-set="bundle" data-v="' + v + '">' +
-              (v === 0 ? '없음' : ease(v) + '원') + '</button>';
+    // 5-2. 결합할인 — 통신사 공식 결합 상품 + 결합 조건 보기
+    html += '<div class="rc-sec"><div class="rc-lbl">결합할인 <small>' + calcCarrierName(calc.carrier) + ' 공식 결합 상품</small></div><div class="rc-chips">';
+    html += '<button type="button" class="rc-chip' + (calc.bundleOpt === "" && !(calc.bundle > 0) ? ' on' : '') + '" data-kc-set="bundleOpt" data-v="">없음</button>';
+    combineTiersOf(calc.carrier).forEach(function (t, i) {
+      var amt = combineTierAmount(t, c.plan1);
+      html += '<button type="button" class="rc-chip' + (calc.bundleOpt === String(i) ? ' on' : '') + '" data-kc-set="bundleOpt" data-v="' + i + '">' +
+              t.label + ' (-' + ease(amt) + '원)</button>';
     });
-    html += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="bundle" value="' + calc.bundle + '" aria-label="결합할인 월 금액" /><span>원</span></div></div>';
+    html += '</div>';
+    html += '<div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="bundle" value="' + calc.bundle + '" aria-label="결합할인 월 금액" /><span>원</span></div>';
+    html += '<p class="rc-fine">결합 상품·회선 수에 따라 월 할인액이 달라집니다. 직접 입력도 가능해요.</p>';
+    html += '<details class="rc-det"><summary>결합 조건 보기</summary>' + combineDetailsHtml(calc.carrier) + '</details></div>';
 
     // 6. 단말기 납부 방식
     html += '<div class="rc-sec"><div class="rc-lbl">단말기 납부 방식</div><div class="rc-two">';
@@ -1567,6 +2133,12 @@ body.calc-open { overflow: hidden; }
     if (!calcRoot || !calcRoot.querySelector) return;
     var sum = calcRoot.querySelector("#calcSummary");
     if (sum) sum.innerHTML = calcSummaryHtml();
+    var c = calcCompute();
+    if (!c) return;
+    var a = calcRoot.querySelector("#wfOut1");
+    if (a) a.textContent = (c.wf1 > 0 ? '-' + ease(c.wf1) + '원' : '없음');
+    var b = calcRoot.querySelector("#wfOut2");
+    if (b) b.textContent = (c.wf2 > 0 ? '-' + ease(c.wf2) + '원' : '없음');
   }
 
   function calcApplySet(k, v) {
@@ -1582,6 +2154,7 @@ body.calc-open { overflow: hidden; }
       calc.carrier = best.carrier;
       calc.type = best.type;
       if (changed) calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      syncBundleFromOpt();
       renderCalc();
       return;
     }
@@ -1594,6 +2167,8 @@ body.calc-open { overflow: hidden; }
       }
       calc.carrier = v;
       calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      calc.bundleOpt = "";
+      calc.bundle = 0;
       renderCalc();
       return;
     }
@@ -1603,13 +2178,28 @@ body.calc-open { overflow: hidden; }
       if (v === calc.type) return;
       calc.type = v;
       calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      syncBundleFromOpt();
       renderCalc();
       return;
     }
     if (k === "support") { calc.support = (v === "SEON") ? "SEON" : "PUB"; renderCalc(); return; }
     if (k === "pay") { calc.pay = (v === "CASH") ? "CASH" : "INSTALL"; renderCalc(); return; }
-    if (k === "plan1" || k === "plan2" || k === "welfare" || k === "bundle") {
+    if (k === "plan1") { calc.plan1 = baselinePlan1(calc.carrier, calc.type); renderCalc(); return; }  // 1~6차월 유지 요금제는 기준 요금제로 고정 — 변경 불가
+    if (k === "welfareCat") { calc.welfareCat = v || "none"; renderCalc(); return; }
+    if (k === "bundleOpt") {
+      if (v === "" || v === null || v === undefined) { calc.bundleOpt = ""; calc.bundle = 0; }
+      else {
+        var t = combineTiersOf(calc.carrier)[Number(v)];
+        if (!t) return;
+        calc.bundleOpt = String(v);
+        calc.bundle = combineTierAmount(t, baselinePlan1(calc.carrier, calc.type));
+      }
+      renderCalc();
+      return;
+    }
+    if (k === "plan2" || k === "bundle" || k === "welfareManual") {
       calc[k] = Math.max(0, Number(v) || 0);
+      if (k === "bundle") calc.bundleOpt = "";
       renderCalc();
       return;
     }
@@ -1622,32 +2212,46 @@ body.calc-open { overflow: hidden; }
 
   if (calcRoot) {
     calcRoot.addEventListener("click", function (ev) {
-      var el = ev.target, setEl = null, actEl = null;
+      var el = ev.target, setEl = null, actEl = null, togEl = null;
       while (el && el !== calcRoot) {
         if (el.getAttribute) {
           if (!setEl && el.getAttribute("data-kc-set") !== null) setEl = el;
           if (!actEl && el.getAttribute("data-kc-act") !== null) actEl = el;
+          if (!togEl && el.getAttribute("data-tog") !== null) togEl = el;
         }
         el = el.parentNode;
       }
+      if (togEl) { toggleCond(togEl); return; }
       if (setEl) { calcApplySet(setEl.getAttribute("data-kc-set"), setEl.getAttribute("data-v")); return; }
       if (actEl) {
         var act = actEl.getAttribute("data-kc-act");
         if (act === "close" || act === "close-bg") closeCalc();
         else if (act === "welfare-direct") calcFocusInput("welfare");
+        else if (act === "plan2-direct") calcFocusInput("plan2");
       }
     });
     calcRoot.addEventListener("input", function (ev) {
       var el = ev.target;
       if (!el || !el.getAttribute) return;
       var key = el.getAttribute("data-kc-in");
-      if (!key) return;
+      if (!key || key === "plan1") return;   // 1~6차월 유지 요금제는 기준 요금제 고정 — 입력 불가
       var raw = String(el.value).replace(/[^0-9]/g, "");
       var num = raw === "" ? 0 : Number(raw);
       if (!isFinite(num)) num = 0;
-      var max = (key === "plan1" || key === "plan2") ? 2000000 : 1000000;
+      var max = (key === "plan2") ? 2000000 : 1000000;
       calc[key] = Math.max(0, Math.min(max, Math.round(num)));
+      if (key === "bundle") calc.bundleOpt = "";
       calcRefreshOutputs();
+    });
+  }
+  var condGrid = document.getElementById("condGrid");
+  if (condGrid) {
+    condGrid.addEventListener("click", function (ev) {
+      var el = ev.target;
+      while (el && el !== condGrid) {
+        if (el.getAttribute && el.getAttribute("data-tog") !== null) { toggleCond(el); return; }
+        el = el.parentNode;
+      }
     });
   }
   document.addEventListener("keydown", function (ev) {
@@ -1677,7 +2281,30 @@ body.calc-open { overflow: hidden; }
     },
     sheetHtml: calcSheetHtml,
     summaryHtml: calcSummaryHtml,
-    options: calcOptions
+    options: calcOptions,
+    applySet: calcApplySet,
+    adjustPrice: adjustPrice,
+    addonSurcharge: addonSurchargeOf,
+    watchCut: watchCutOf,
+    welfareForPlan: welfareForPlan,
+    baselinePlan1: baselinePlan1,
+    getCond: function () { return cond; },
+    setCond: function (patch) {
+      if (patch && patch.addon) {
+        for (var cid in patch.addon) {
+          if (!Object.prototype.hasOwnProperty.call(patch.addon, cid)) continue;
+          if (!cond.addon[cid]) cond.addon[cid] = {};
+          for (var id in patch.addon[cid]) {
+            if (Object.prototype.hasOwnProperty.call(patch.addon[cid], id)) cond.addon[cid][id] = !!patch.addon[cid][id];
+          }
+        }
+      }
+      if (patch && patch.watch) {
+        for (var c2 in patch.watch) if (Object.prototype.hasOwnProperty.call(patch.watch, c2)) cond.watch[c2] = !!patch.watch[c2];
+      }
+      refreshAfterCond();
+    },
+    toggle: toggleCond
   };
 
   /* ── 초기화 ── */
@@ -1685,6 +2312,7 @@ body.calc-open { overflow: hidden; }
     ui.search = e.target.value || "";
     renderModels();
   });
+  renderCond();
   renderSpecials();
   renderPicks();
   renderChips();
