@@ -239,6 +239,17 @@ section { margin-top: 34px; min-width: 0; }
 .cs-actions .cs-detail { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); }
 .cs-actions .cs-kk { background: #fee500; color: #191600; }
 .cs-foot { font-size: 11px; color: var(--ink-mute); padding: 0 14px 12px; word-break: keep-all; }
+.cs-terms { margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid rgba(201,162,77,.28); display: grid; gap: 7px; }
+.cs-term { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: start; }
+.cs-tk { display: inline-flex; align-items: center; justify-content: center; min-height: 19px; padding: 1px 4px; border-radius: 5px; background: rgba(201,162,77,.15); border: 1px solid rgba(201,162,77,.34); color: var(--gold-soft); font-size: 10.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; white-space: nowrap; }
+.cs-tv { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.cs-term.is-key .cs-tv { color: var(--gold-soft); }
+.cs-term.is-etc .cs-tv { color: var(--ink-soft); font-weight: 600; }
+@media (max-width: 379px) {
+  .cs-terms { margin: 0 10px 10px; padding: 9px 10px; gap: 6px; }
+  .cs-term { grid-template-columns: 54px minmax(0, 1fr); gap: 6px; }
+  .cs-tv { font-size: 11.5px; }
+}
 body.cs-open { overflow: hidden; }
 /* 현금특판 상세 시트 */
 .cs-colors { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -634,7 +645,7 @@ body.calc-open { overflow: hidden; }
       <div class="sec-head">
         <h2><span class="bar"></span>오늘의 특가</h2>
       </div>
-      <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · 부가서비스 포함 조건 기준 · 미가입 시 조건 변경, 상담 시 확인</p>
+      <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인</p>
       <div class="picks" id="picks"></div>
     </div>
   </section>
@@ -646,7 +657,7 @@ body.calc-open { overflow: hidden; }
       </div>
       <p class="sec-sub"><b>SKT 기기변경 · 현금개통 조건</b> · 한정 재고 각 5대 선착순 · 사전 소진 시 종료</p>
       <div class="cs-grid" id="cashSpecials"></div>
-      <p class="mnote">※ 현금특판 정책 확인 2026-12-30 · 부가서비스 포함 조건 · 정확한 최종 조건은 1:1 상담 확인</p>
+      <p class="mnote">※ 현금특판 정책 확인 2026-12-30 · 부가서비스 포함 조건 기준 · 정확한 최종 조건은 1:1 상담 확인</p>
     </div>
   </section>
 
@@ -655,7 +666,7 @@ body.calc-open { overflow: hidden; }
       <div class="sec-head">
         <h2><span class="bar"></span>전체 시세표 <small>22종</small></h2>
       </div>
-      <p class="sec-sub">모델을 고르고 <b>저장용량</b>을 누르면 SKT · KT · LG U+ <b>번호이동 / 기기변경</b> 최종 구매가가 나옵니다. 표시 금액은 <b>부가서비스 포함 조건 기준</b>(미가입 시 조건 변경, 상담 시 확인)이며, 모델 카드를 누르면 <b>1~6차월 / 7차월~ 요금 계산기</b>가 열려요.</p>
+      <p class="sec-sub">모델을 고르고 <b>저장용량</b>을 누르면 SKT · KT · LG U+ <b>번호이동 / 기기변경</b> 최종 구매가가 나옵니다. 표시 금액은 <b>부가서비스 포함 조건 기준</b>(부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인)이며, 모델 카드를 누르면 <b>1~6차월 / 7차월~ 요금 계산기</b>가 열려요.</p>
       <div class="tools">
         <div class="chips" id="chips" role="tablist" aria-label="모델 분류"></div>
         <label class="search">
@@ -732,7 +743,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가서비스에 가입하지 않으면(미유치) 제시된 조건이 변경됩니다. 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -790,7 +801,7 @@ body.calc-open { overflow: hidden; }
 
   /* ── 부가서비스 포함 조건 (2026-12-29 단가표 기준 · 고객 안내용) ──
      이 시세표의 금액은 부가서비스 포함(유치) 조건 기준입니다. */
-  var ADDON_NOTE = "부가서비스 포함 조건 기준 · 미가입 시 조건 변경, 상담 시 확인";
+  var ADDON_NOTE = "부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인";
   var ADDON_POLICY = {
     SK: { services: "마이스마트콜 3 / T 올케어+6", keep: "당월 유지", keepLabel: "1차월" },
     KT: { services: "필수팩 L / 보험(365 폰케어 서비스형)", keep: "M+3개월 유지", keepLabel: "1~4차월" },
@@ -851,7 +862,7 @@ body.calc-open { overflow: hidden; }
         });
         html += '</div>';
       }
-      html += '<div class="pick-foot">오늘 매장 기준 참고가 · 부가서비스 포함 조건 기준 · 정확한 최종 조건은 1:1 상담 확인</div>';
+      html += '<div class="pick-foot">오늘 매장 기준 참고가 · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 정확한 최종 조건은 1:1 상담 확인</div>';
       html += '</article>';
     });
     box.innerHTML = html;
@@ -914,10 +925,19 @@ body.calc-open { overflow: hidden; }
     html += '<div class="cs-price"><div class="was">출고가 <s>' + ease(s.msrp) + '원</s></div>' +
             '<div class="now"><span>현금특판가</span><b class="num">' + ease(s.price) + '</b><em>원</em></div>' +
             '<div class="save">출고가 대비 ' + ease(s.discount) + '원 혜택</div></div>';
+    var terms = (D.specials && D.specials.front_terms) || [];
+    if (terms.length) {
+      html += '<div class="cs-terms" aria-label="현금특판 주요 조건">';
+      terms.forEach(function (t) {
+        html += '<div class="cs-term' + (t.tone ? ' is-' + t.tone : '') + '">' +
+                '<span class="cs-tk">' + t.k + '</span><span class="cs-tv">' + t.v + '</span></div>';
+      });
+      html += '</div>';
+    }
     html += '<div class="cs-actions">' +
             '<button type="button" class="cs-detail" data-cs-open="' + s.slug + '">자세히 보기</button>' +
             '<a class="cs-kk" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">문의하기</a></div>';
-    html += '<div class="cs-foot">한정 재고 각 5대 선착순 · 사전 소진 시 종료 · 부가서비스 포함 조건</div>';
+    html += '<div class="cs-foot">사전 소진 시 종료 · 정확한 최종 조건은 1:1 상담 확인</div>';
     html += '</article>';
     return html;
   }
@@ -1399,7 +1419,7 @@ body.calc-open { overflow: hidden; }
     var pol = addonPolicyOf(calc.carrier);
     html += '<div><span>부가서비스 (포함 조건 · ' + pol.keep + ' ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
     html += '</div>';
-    html += '<p class="rc-fine">※ 참고용 예상 계산이며, 할부이자(연 5.9%)·부가서비스 월 요금·약정 조건·실제 복지/결합 감면액은 1:1 상담 시 확정됩니다. 금액은 부가서비스 포함 조건 기준(미가입 시 조건 변경)입니다.</p>';
+    html += '<p class="rc-fine">※ 참고용 예상 계산이며, 할부이자(연 5.9%)·부가서비스 월 요금·약정 조건·실제 복지/결합 감면액은 1:1 상담 시 확정됩니다. 금액은 부가서비스 포함 조건 기준(부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경)입니다.</p>';
     html += '</div>';
     return html;
   }
