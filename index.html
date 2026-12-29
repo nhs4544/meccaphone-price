@@ -194,6 +194,60 @@ section { margin-top: 34px; min-width: 0; }
 .pick-more .row .r { font-weight: 800; color: var(--ink); white-space: nowrap; }
 .pick-foot { font-size: 11px; color: var(--ink-mute); padding: 0 14px 12px; }
 
+/* ── 한정 현금특판 ── */
+.cs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 860px) { .cs-grid { grid-template-columns: 1fr 1fr; } }
+.cs-card {
+  position: relative;
+  background: linear-gradient(180deg, #2b2420 0%, var(--panel) 58%);
+  border: 1.5px solid rgba(201,162,77,.55);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(217,31,38,.18) inset;
+}
+.cs-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 10px; border-bottom: 1px solid var(--line-soft); }
+.cs-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+  color: #fff; background: var(--red); padding: 5px 11px; border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(217,31,38,.35);
+}
+.cs-period { font-size: 12px; font-weight: 800; color: var(--gold-soft); border: 1px solid rgba(201,162,77,.4); background: rgba(201,162,77,.1); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.cs-main { display: flex; gap: 14px; padding: 14px; align-items: center; }
+.cs-img { width: 118px; height: 118px; flex: 0 0 118px; border-radius: 14px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid #e6e6e6; }
+.cs-img img { width: 94%; height: 94%; object-fit: contain; }
+.cs-info { min-width: 0; flex: 1; }
+.cs-info h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
+.cs-info h3 small { font-size: 13px; font-weight: 800; color: var(--gold-soft); margin-left: 4px; }
+.cs-cond { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; color: #ff8d92; background: var(--red-soft); border: 1px solid rgba(217,31,38,.35); padding: 3px 8px; border-radius: 6px; }
+.cs-meta { margin-top: 7px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; word-break: keep-all; }
+.cs-meta b { color: var(--gold-soft); font-weight: 700; }
+.cs-price { padding: 10px 14px 12px; border-top: 1px dashed var(--line); margin-top: auto; }
+.cs-price .was { font-size: 12.5px; color: var(--ink-mute); }
+.cs-price .was s { text-decoration-thickness: 1px; }
+.cs-price .now { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.cs-price .now span { font-size: 12.5px; font-weight: 800; color: var(--gold); }
+.cs-price .now b { font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--gold-soft); }
+.cs-price .now em { font-style: normal; font-size: 15px; font-weight: 800; color: var(--gold-soft); }
+.cs-price .save { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-top: 2px; }
+.cs-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 12px; }
+.cs-actions button, .cs-actions a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px;
+  font-size: 14px; font-weight: 800; text-decoration: none; border: 0;
+}
+.cs-actions .cs-detail { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); }
+.cs-actions .cs-kk { background: #fee500; color: #191600; }
+.cs-foot { font-size: 11px; color: var(--ink-mute); padding: 0 14px 12px; word-break: keep-all; }
+body.cs-open { overflow: hidden; }
+/* 현금특판 상세 시트 */
+.cs-colors { display: flex; gap: 8px; flex-wrap: wrap; }
+.cs-colors span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: #25252b; border: 1px solid #35353d; font-size: 12.5px; font-weight: 700; color: #d3cfc6; }
+.cs-colors i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 0 0 1px rgba(0,0,0,.4); display: inline-block; }
+.cs-conds { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.cs-conds li { position: relative; padding-left: 16px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #d3cfc6; word-break: keep-all; }
+.cs-conds li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
 /* ── 필터 ── */
 .tools { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
@@ -585,6 +639,17 @@ body.calc-open { overflow: hidden; }
     </div>
   </section>
 
+  <section id="cash-special">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>한정 현금특판 <small>12/26~12/31</small></h2>
+      </div>
+      <p class="sec-sub"><b>SKT 기기변경 · 현금개통 조건</b> · 한정 재고 각 5대 선착순 · 사전 소진 시 종료</p>
+      <div class="cs-grid" id="cashSpecials"></div>
+      <p class="mnote">※ 현금특판 정책 확인 2026-12-30 · 부가서비스 포함 조건 · 정확한 최종 조건은 1:1 상담 확인</p>
+    </div>
+  </section>
+
   <section id="catalog">
     <div class="wrap">
       <div class="sec-head">
@@ -667,7 +732,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가서비스에 가입하지 않으면(미유치) 제시된 조건이 변경됩니다. 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가서비스에 가입하지 않으면(미유치) 제시된 조건이 변경됩니다. 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -685,7 +750,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>주의사항</b>
-            <span>2026-12-29 17:30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 조건이 달라질 수 있습니다. 제휴카드·가족결합·인터넷 결합 등 조건부 혜택은 적용 조건과 함께 상담 시 안내합니다.</span>
+            <span>2026-12-29 17:30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 조건이 달라질 수 있습니다. 현금특판은 12/26~12/31 정책 기준(2026-12-30 확인)으로 한정 재고(각 5대) 소진 시 종료됩니다. 제휴카드·가족결합·인터넷 결합 등 조건부 혜택은 적용 조건과 함께 상담 시 안내합니다.</span>
           </div>
         </li>
       </ol>
@@ -711,6 +776,7 @@ body.calc-open { overflow: hidden; }
 </div>
 
 <div id="calcRoot" class="rc-root" hidden></div>
+<div id="csRoot" class="rc-root" hidden></div>
 
 <script src="data.js"></script>
 <script>
@@ -806,6 +872,147 @@ body.calc-open { overflow: hidden; }
       });
     });
   }
+
+  /* ── 한정 현금특판 (12/26~12/31) ── */
+  var SPECIALS = (D.specials && D.specials.items) ? D.specials.items : [];
+  var csRoot = document.getElementById("csRoot");
+  var cs = { open: false, slug: null };
+
+  function specialBySlug(slug) {
+    for (var i = 0; i < SPECIALS.length; i++) if (SPECIALS[i].slug === slug) return SPECIALS[i];
+    return null;
+  }
+
+  function specialSpecRows(s) {
+    var x = s.specs || {};
+    var rows = [];
+    function push(label, val, suffix) {
+      if (val === null || val === undefined || val === "") return;
+      rows.push({ label: label, text: String(val) + (suffix || "") });
+    }
+    push("모델번호", s.model_code + " · " + s.storage);
+    push("칩셋", x.chip);
+    push("RAM", x.ram_gb, "GB");
+    push("화면", x.display);
+    push("카메라", x.camera);
+    push("배터리", x.battery_mah, "mAh");
+    push("무게", x.weight_g, "g");
+    push("크기", x.size_mm, "mm");
+    push("방수", x.water_resistance);
+    push("OS", x.os);
+    return rows;
+  }
+
+  function specialCardHtml(s) {
+    var colors = (s.colors || []).map(function (c) { return c.name; }).join(" · ");
+    var html = '<article class="cs-card" data-cs="' + s.slug + '">';
+    html += '<div class="cs-top"><span class="cs-badge">현금특판</span><span class="cs-period">' + (D.specials.period || "12/26~12/31") + '</span></div>';
+    html += '<div class="cs-main"><div class="cs-img"><img loading="lazy" src="' + s.image + '" alt="' + s.name + ' ' + s.storage + '"></div>' +
+            '<div class="cs-info"><h3>' + s.name + ' <small>' + s.storage + '</small></h3>' +
+            '<div class="cs-cond">SKT · 기기변경 · 현금개통 조건</div>' +
+            '<div class="cs-meta"><b>제공 색상</b> ' + colors + '<br><b>주요 스펙</b> ' + s.headline_specs + '</div></div></div>';
+    html += '<div class="cs-price"><div class="was">출고가 <s>' + ease(s.msrp) + '원</s></div>' +
+            '<div class="now"><span>현금특판가</span><b class="num">' + ease(s.price) + '</b><em>원</em></div>' +
+            '<div class="save">출고가 대비 ' + ease(s.discount) + '원 혜택</div></div>';
+    html += '<div class="cs-actions">' +
+            '<button type="button" class="cs-detail" data-cs-open="' + s.slug + '">자세히 보기</button>' +
+            '<a class="cs-kk" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">문의하기</a></div>';
+    html += '<div class="cs-foot">한정 재고 각 5대 선착순 · 사전 소진 시 종료 · 부가서비스 포함 조건</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function renderSpecials() {
+    var box = document.getElementById("cashSpecials");
+    if (!box) return;
+    box.innerHTML = SPECIALS.map(specialCardHtml).join("");
+  }
+
+  function specialSheetHtml(s) {
+    var html = "";
+    html += '<div class="rc-backdrop" data-cs-act="close-bg"></div>';
+    html += '<section class="rc-sheet" role="dialog" aria-modal="true" aria-label="현금특판 상세">';
+    html += '<div class="rc-head"><div><div class="rc-kicker">한정 현금특판 · ' + (D.specials.period || "12/26~12/31") + '</div>' +
+            '<h3>' + s.name + ' <small>' + s.storage + '</small></h3></div>' +
+            '<button type="button" class="rc-close" data-cs-act="close" aria-label="닫기">✕</button></div>';
+
+    html += '<div class="rc-sec first">';
+    html += '<div class="rc-sum">' +
+            '<div class="rc-sum-top">현금특판가<span class="rc-sum-badge">SKT · 기기변경 · 현금개통 조건</span></div>' +
+            '<div class="rc-sum-row total" style="border-top:0;padding-top:0">' +
+              '<div class="rc-sum-lbl">출고가 대비 ' + ease(s.discount) + '원 혜택</div>' +
+              '<div class="rc-sum-val">' + ease(s.price) + '원</div>' +
+              '<div class="rc-sum-sub">출고가 <b>' + ease(s.msrp) + '원</b> · ' + s.model_code + ' · ' + s.storage + '</div>' +
+            '</div></div>';
+    html += '</div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">제공 색상</div><div class="cs-colors">';
+    (s.colors || []).forEach(function (c) {
+      html += '<span><i style="--c:' + c.hex + '"></i>' + c.name + '</span>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">주요 스펙</div><dl class="specs" style="margin-top:0">';
+    specialSpecRows(s).forEach(function (r) {
+      html += '<div><dt>' + r.label + '</dt><dd>' + r.text + '</dd></div>';
+    });
+    html += '</dl></div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">개통 조건 <span class="rc-chk">현금특판</span></div><ul class="cs-conds">';
+    (s.conditions || []).forEach(function (c) { html += '<li>' + c + '</li>'; });
+    html += '</ul>';
+    if (s.note) html += '<div class="rc-note">' + s.note + '</div>';
+    html += '<p class="rc-fine">※ 본 현금특판은 SKT 기기변경 · 현금개통 조건이며, 33요금제 미만 · 선택약정 12개월 미만 · 부가서비스 미가입 시 조건이 변경되거나 개통이 제한될 수 있습니다. 한정 재고(각 5대) 소진 시 사전 예고 없이 종료될 수 있습니다. 정확한 조건은 상담 시 확인해 주세요. (정책 확인 ' + (D.specials.policy_date || "2026-12-30") + ' · 기간 ' + (D.specials.period || "12/26~12/31") + ')</p></div>';
+
+    html += '<div class="rc-actions"><a class="tel" href="tel:01081774544">전화 문의</a>' +
+            '<a class="kk" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">현금특판 문의하기</a></div>';
+    html += '</section>';
+    return html;
+  }
+
+  function openSpecial(slug) {
+    var s = specialBySlug(slug);
+    if (!s || !csRoot) return;
+    cs.slug = slug;
+    cs.open = true;
+    csRoot.hidden = false;
+    csRoot.innerHTML = specialSheetHtml(s);
+    if (document.body && document.body.classList) document.body.classList.add("cs-open");
+  }
+  function closeSpecial() {
+    cs.open = false;
+    cs.slug = null;
+    if (csRoot) { csRoot.hidden = true; csRoot.innerHTML = ""; }
+    if (document.body && document.body.classList) document.body.classList.remove("cs-open");
+  }
+
+  if (csRoot) {
+    csRoot.addEventListener("click", function (ev) {
+      var el = ev.target, actEl = null;
+      while (el && el !== csRoot) {
+        if (el.getAttribute && el.getAttribute("data-cs-act") !== null) { actEl = el; break; }
+        el = el.parentNode;
+      }
+      if (actEl) {
+        var act = actEl.getAttribute("data-cs-act");
+        if (act === "close" || act === "close-bg") closeSpecial();
+      }
+    });
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && cs.open) closeSpecial();
+  });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var openBtn = t.closest("[data-cs-open]");
+    if (openBtn) { openSpecial(openBtn.getAttribute("data-cs-open")); return; }
+    if (t.closest("a, button, input, textarea, select, summary, label, details")) return;
+    var card = t.closest(".cs-card");
+    if (card) openSpecial(card.getAttribute("data-cs"));
+  });
+
+  window.__MEKA_SPECIALS__ = { open: openSpecial, close: closeSpecial, list: SPECIALS, sheetHtml: specialSheetHtml };
 
   /* ── 필터 칩 ── */
   var FILTERS = [
@@ -1433,6 +1640,7 @@ body.calc-open { overflow: hidden; }
     ui.search = e.target.value || "";
     renderModels();
   });
+  renderSpecials();
   renderPicks();
   renderChips();
   renderModels();
