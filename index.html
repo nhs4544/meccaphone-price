@@ -310,6 +310,61 @@ body.cs-open { overflow: hidden; }
 .cs-conds li { position: relative; padding-left: 16px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: #d3cfc6; word-break: keep-all; }
 .cs-conds li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
+/* ── 한정 특판 공통 (현금특판 + DP 개봉 특판) ── */
+.special-block { margin-top: 6px; }
+.special-block + .special-block { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line-soft); }
+.sb-head { margin-bottom: 10px; }
+.sb-head h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
+.sb-head h3 small { font-size: 12.5px; font-weight: 800; color: var(--gold-soft); border: 1px solid rgba(201,162,77,.4); background: rgba(201,162,77,.1); padding: 3px 9px; border-radius: 999px; }
+.sb-head .sec-sub { margin: 0; }
+
+/* ── DP 개봉 특판 ── */
+.dp-title-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 16px; font-weight: 800; letter-spacing: -.01em;
+  color: #1b1608; background: linear-gradient(135deg, #f0dfb4 0%, #c9a24d 100%);
+  padding: 4px 12px; border-radius: 10px; box-shadow: 0 4px 14px rgba(201,162,77,.28);
+}
+.dp-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+  color: #1b1608; background: linear-gradient(135deg, #f0dfb4 0%, #c9a24d 100%);
+  padding: 5px 11px; border-radius: 999px; box-shadow: 0 4px 14px rgba(201,162,77,.3);
+}
+.dp-grade { font-size: 12px; font-weight: 800; color: var(--gold-soft); border: 1px solid rgba(201,162,77,.4); background: rgba(201,162,77,.1); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.dp-card { border-color: rgba(201,162,77,.45); }
+.dp-card .cs-cond.dp-cond { color: #ffd9a0; background: rgba(201,162,77,.12); border-color: rgba(201,162,77,.4); white-space: normal; line-height: 1.45; }
+.dp-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.dp-legend span { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); background: #232327; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.dp-legend span.dp-lg-k { background: transparent; border: 1px dashed var(--line); color: var(--ink-mute); }
+.dp-legend span.dp-warn { color: #ff8d92; background: var(--red-soft); border-color: rgba(217,31,38,.35); }
+.dp-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 14px 12px; }
+.dp-off { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 10px; background: #232327; border: 1px solid var(--line); min-width: 0; }
+.dp-off span { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.dp-off b { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; white-space: nowrap; }
+.dp-off.best { border-color: rgba(201,162,77,.55); background: rgba(201,162,77,.12); }
+.dp-off.best b { color: var(--gold-soft); }
+.dp-off.consult b { color: var(--ink-mute); font-weight: 700; font-size: 12.5px; }
+.dp-terms { margin-top: 0; }
+.dp-state { display: grid; gap: 6px; margin: 4px 0 8px; }
+.dp-state div { font-size: 12.5px; font-weight: 600; color: #d3cfc6; line-height: 1.5; word-break: keep-all; }
+.dp-state b { display: inline-block; min-width: 44px; color: var(--rc-gold); font-weight: 800; margin-right: 6px; }
+.dp-sheet-offers { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 4px; }
+.dp-so { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #25252b; border: 1px solid #35353d; }
+.dp-so span { font-size: 12.5px; font-weight: 700; color: #d3cfc6; }
+.dp-so b { font-size: 16px; font-weight: 800; color: var(--rc-ink, #f6f4ef); }
+.dp-so.consult b { color: var(--rc-mute, #9d998f); font-size: 13px; }
+@media (max-width: 380px) {
+  .dp-offers { grid-template-columns: 1fr; }
+  .sb-head h3 { font-size: 18px; }
+}
+
+/* ── 색상별 사진 전환 (개별 이미지 · 미니앱 스프라이트 공용) ── */
+.mimg .spr { width: 94%; height: 94%; background-repeat: no-repeat; background-color: #fff; border-radius: 6px; }
+.mimg img.spr-img { animation: mimgFade .18s ease; }
+@keyframes mimgFade { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mimg img.spr-img { animation: none; } }
+
 /* ── 필터 ── */
 .tools { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
@@ -769,11 +824,34 @@ body.calc-open { overflow: hidden; }
   <section id="cash-special">
     <div class="wrap">
       <div class="sec-head">
-        <h2><span class="bar"></span>한정 현금특판 <small>12/26~12/31</small></h2>
+        <h2><span class="bar"></span>한정 특판 <small>현금특판 2종 · DP 개봉 특판 5종</small></h2>
       </div>
-      <p class="sec-sub"><b>SKT 기기변경 · 현금개통 조건</b> · 한정 재고 각 5대 선착순 · 사전 소진 시 종료</p>
-      <div class="cs-grid" id="cashSpecials"></div>
-      <p class="mnote">※ 현금특판 정책 확인 2026-12-30 · 부가서비스 포함 조건 기준 · 정확한 최종 조건은 1:1 상담 확인</p>
+
+      <div class="special-block" id="cash-block">
+        <div class="sb-head">
+          <h3>한정 현금특판 <small>12/26~12/31</small></h3>
+          <p class="sec-sub"><b>SKT 기기변경 · 현금개통 조건</b> · 한정 재고 각 5대 선착순 · 사전 소진 시 종료</p>
+        </div>
+        <div class="cs-grid" id="cashSpecials"></div>
+        <p class="mnote">※ 현금특판 정책 확인 2026-12-30 · 부가서비스 포함 조건 기준 · 정확한 최종 조건은 1:1 상담 확인</p>
+      </div>
+
+      <div class="special-block dp-block" id="dp-special">
+        <div class="sb-head">
+          <h3><span class="dp-title-badge">DP 개봉 특판</span> <small>5종 · 재고 소진 시 종료</small></h3>
+          <p class="sec-sub"><b>전시·개봉 단말기</b> 한정 수량 · <b>단순변심 교환·반품·개통철회 불가 · 보증/외관 상태 1:1 확인 후 출고</b></p>
+        </div>
+        <div class="dp-legend" aria-label="DP 개봉 특판 등급 안내">
+          <span class="dp-lg-k">단말기 상태</span>
+          <span>전시·개봉 단말기</span>
+          <span>A급 초기필름 부착</span>
+          <span>B·C급 초기필름 없음</span>
+          <span>등급 미표기</span>
+          <span class="dp-warn">단순변심 교환·반품·개통철회 불가 · 보증/외관 상태 1:1 확인 후 출고</span>
+        </div>
+        <div class="cs-grid dp-grid" id="dpSpecials"></div>
+        <p class="mnote">※ 추가 DP 재고 1:1 상담 · DP 특판 정책 확인 2026-12-30 · 재고 소진 시 사전 예고 없이 종료 · 조건 미충족 시 조건이 변경됩니다.</p>
+      </div>
     </div>
   </section>
 
@@ -896,7 +974,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 필수 부가서비스·보험은 <b>SKT</b> 필수 부가 마이스마트콜 · 보험 T 올케어플러스(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L · 보험 365폰케어(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험(모델별 상이 · D+95일 유지)입니다. 화면의 <b>부가서비스 · 보험 조건</b> 버튼에서 항목을 끄면 미가입 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 · T 올케어플러스 각 <b>+20,000</b>원, KT 필수팩 L <b>+40,000</b>원 · 365폰케어 <b>+20,000</b>원, LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 각 <b>+20,000</b>원). 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 필수 부가서비스·보험은 <b>SKT</b> 필수 부가 마이스마트콜 · 보험 T 올케어플러스(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L · 보험 365폰케어(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험(모델별 상이 · D+95일 유지)입니다. 화면의 <b>부가서비스 · 보험 조건</b> 버튼에서 항목을 끄면 미가입 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 · T 올케어플러스 각 <b>+20,000</b>원, KT 필수팩 L <b>+40,000</b>원 · 365폰케어 <b>+20,000</b>원, LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 각 <b>+20,000</b>원). 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. DP 개봉 특판은 전시·개봉 단말기로 등급(A급 초기필름 부착 / B·C급 초기필름 없음 / 등급 미표기)이 모델별로 다르며, 단순변심 교환·반품·개통철회 불가로 보증·외관 상태를 1:1 확인 후 출고합니다. DP 개봉 특판의 요금제·부가서비스·회선 유지 조건은 각 상품 상세 시트에 표시합니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -914,7 +992,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>주의사항</b>
-            <span>2026-12-29 17:30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 조건이 달라질 수 있습니다. 현금특판은 12/26~12/31 정책 기준(2026-12-30 확인)으로 한정 재고(각 5대) 소진 시 종료됩니다. 제휴카드·가족결합·인터넷 결합 등 조건부 혜택은 적용 조건과 함께 상담 시 안내합니다.</span>
+            <span>2026-12-29 17:30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 조건이 달라질 수 있습니다. 현금특판은 12/26~12/31 정책 기준(2026-12-30 확인)으로 한정 재고(각 5대) 소진 시 종료됩니다. DP 개봉 특판은 2026-12-30 확인 정책 기준으로 모델별 한정 재고 소진 시 종료되며, 등급·외관·재고는 출고 전 1:1 확인합니다. 제휴카드·가족결합·인터넷 결합 등 조건부 혜택은 적용 조건과 함께 상담 시 안내합니다.</span>
           </div>
         </li>
       </ol>
@@ -941,6 +1019,7 @@ body.calc-open { overflow: hidden; }
 
 <div id="calcRoot" class="rc-root" hidden></div>
 <div id="csRoot" class="rc-root" hidden></div>
+<div id="dpRoot" class="rc-root" hidden></div>
 
 <script src="data.js"></script>
 <script>
@@ -1345,6 +1424,164 @@ body.calc-open { overflow: hidden; }
 
   window.__MEKA_SPECIALS__ = { open: openSpecial, close: closeSpecial, list: SPECIALS, sheetHtml: specialSheetHtml };
 
+  /* ── DP 개봉 특판 (전시·개봉 단말기 한정 · 2026-12-30) ── */
+  var DP = (D.dp_specials && D.dp_specials.items) ? D.dp_specials.items : [];
+  var dpRoot = document.getElementById("dpRoot");
+  var dps = { open: false, slug: null };
+
+  function dpBySlug(slug) {
+    for (var i = 0; i < DP.length; i++) if (DP[i].slug === slug) return DP[i];
+    return null;
+  }
+
+  function dpTermRows(terms) {
+    var h = "";
+    (terms || []).forEach(function (t) {
+      h += '<div class="cs-term' + (t.tone ? ' is-' + t.tone : '') + '">' +
+           '<span class="cs-tk">' + t.k + '</span><span class="cs-tv">' + t.v + '</span></div>';
+    });
+    return h;
+  }
+
+  function dpOffersHtml(s) {
+    var h = '<div class="dp-offers">';
+    s.offers.forEach(function (o) {
+      h += '<div class="dp-off' + (o.price === s.best_price ? ' best' : '') + '"><span>' + o.label + '</span><b class="num">' + ease(o.price) + '원</b></div>';
+    });
+    (s.consult || []).forEach(function (c) {
+      h += '<div class="dp-off consult"><span>공시 · ' + c + '</span><b>상담 문의</b></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function dpCardHtml(s) {
+    var html = '<article class="cs-card dp-card" data-dp="' + s.slug + '">';
+    html += '<div class="cs-top"><span class="dp-badge">DP 개봉 특판</span><span class="dp-grade">' + s.grade_chip + '</span></div>';
+    html += '<div class="cs-main"><div class="cs-img"><img loading="lazy" src="' + s.image + '" alt="' + s.name + ' ' + s.storage + '"></div>' +
+            '<div class="cs-info"><h3>' + s.name + ' <small>' + s.storage + '</small></h3>' +
+            '<div class="cs-cond dp-cond">' + s.carrier_name + ' · ' + s.grade_note + '</div>' +
+            '<div class="cs-meta"><b>색상</b> ' + s.color.name + (s.color.note ? ' (' + s.color.note + ')' : '') + ' · <b>재고</b> ' + s.stock +
+            '<br><b>모델번호</b> ' + s.model_code + ' · <b>구분</b> 전시·개봉 단말기 (단순변심 교환·반품·개통철회 불가)</div></div></div>';
+    html += '<div class="cs-price"><div class="was">출고가 <s>' + ease(s.msrp) + '원</s></div>' +
+            '<div class="now"><span>DP 특판가</span><b class="num">' + ease(s.best_price) + '</b><em>원</em></div>' +
+            '<div class="save">출고가 대비 ' + ease(s.msrp - s.best_price) + '원 혜택 · ' + s.best_label + ' 기준</div></div>';
+    html += dpOffersHtml(s);
+    html += '<div class="cs-terms dp-terms" aria-label="DP 개봉 특판 주요 조건">' + dpTermRows(s.front_terms) + '</div>';
+    html += '<div class="cs-actions">' +
+            '<button type="button" class="cs-detail" data-dp-open="' + s.slug + '">자세히 보기</button>' +
+            '<a class="cs-kk" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">문의하기</a></div>';
+    html += '<div class="cs-foot">' + ((D.dp_specials && D.dp_specials.extra_note) || '추가 DP 재고 1:1 상담') + ' · 사전 소진 시 종료 · 정확한 최종 조건은 1:1 상담 확인</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function renderDpSpecials() {
+    var box = document.getElementById("dpSpecials");
+    if (!box) return;
+    box.innerHTML = DP.map(dpCardHtml).join("");
+  }
+
+  function dpSheetHtml(s) {
+    var html = "";
+    html += '<div class="rc-backdrop" data-dp-act="close-bg"></div>';
+    html += '<section class="rc-sheet" role="dialog" aria-modal="true" aria-label="DP 개봉 특판 상세">';
+    html += '<div class="rc-head"><div><div class="rc-kicker">DP 개봉 특판 · ' + s.carrier_name + ' · 전시·개봉 단말기</div>' +
+            '<h3>' + s.name + ' <small>' + s.storage + '</small></h3></div>' +
+            '<button type="button" class="rc-close" data-dp-act="close" aria-label="닫기">✕</button></div>';
+
+    html += '<div class="rc-sec first">';
+    html += '<div class="rc-sum">' +
+            '<div class="rc-sum-top">DP 특판가<span class="rc-sum-badge">' + s.grade_chip + '</span></div>' +
+            '<div class="rc-sum-row total" style="border-top:0;padding-top:0">' +
+              '<div class="rc-sum-lbl">출고가 대비 ' + ease(s.msrp - s.best_price) + '원 혜택 · ' + s.best_label + ' 기준</div>' +
+              '<div class="rc-sum-val">' + ease(s.best_price) + '원</div>' +
+              '<div class="rc-sum-sub">출고가 <b>' + ease(s.msrp) + '원</b> · ' + s.model_code + ' · ' + s.storage + ' · ' + s.color.name + '</div>' +
+            '</div></div>';
+    html += '</div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">단말기 상태 <span class="rc-chk">전시·개봉 단말기</span></div>' +
+            '<div class="dp-state">' +
+            '<div><b>등급</b>' + s.grade_chip + '</div>' +
+            '<div><b>색상</b>' + s.color.name + (s.color.note ? ' · ' + s.color.note : '') + '</div>' +
+            '<div><b>재고</b>' + s.stock + '</div></div>' +
+            '<div class="rc-note gold">' + ((D.dp_specials && D.dp_specials.warning) || '') + '</div></div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">조건별 가격 <span class="rc-chk">DP 개봉 특판</span></div><div class="dp-sheet-offers">';
+    s.offers.forEach(function (o) {
+      html += '<div class="dp-so"><span>' + o.label + '</span><b class="num">' + ease(o.price) + '원</b></div>';
+    });
+    (s.consult || []).forEach(function (c) {
+      html += '<div class="dp-so consult"><span>공시 · ' + c + '</span><b>상담 문의</b></div>';
+    });
+    html += '</div></div>';
+
+    var x = s.specs || {};
+    html += '<div class="rc-sec"><div class="rc-lbl">주요 스펙</div><dl class="specs" style="margin-top:0">';
+    if (x.display) html += '<div><dt>화면</dt><dd>' + x.display + '</dd></div>';
+    if (x.camera) html += '<div><dt>카메라</dt><dd>' + x.camera + '</dd></div>';
+    if (x.battery_mah) html += '<div><dt>배터리</dt><dd>' + x.battery_mah + 'mAh</dd></div>';
+    if (x.weight_g) html += '<div><dt>무게</dt><dd>' + x.weight_g + 'g</dd></div>';
+    if (x.ram_gb) html += '<div><dt>RAM</dt><dd>' + x.ram_gb + 'GB</dd></div>';
+    if (x.size_mm) html += '<div><dt>크기</dt><dd>' + x.size_mm + 'mm</dd></div>';
+    html += '</dl></div>';
+
+    html += '<div class="rc-sec"><div class="rc-lbl">개통 조건</div><ul class="cs-conds">';
+    (s.conditions || []).forEach(function (c) { html += '<li>' + c + '</li>'; });
+    html += '</ul>';
+    if (s.note) html += '<div class="rc-note">' + s.note + '</div>';
+    html += '<p class="rc-fine">※ 본 DP 개봉 특판은 전시·개봉 단말기(등급·초기필름 모델별 상이)로 단순변심 교환·반품·개통철회가 불가하며, 보증·외관 상태는 1:1 확인 후 출고됩니다. 요금제·부가서비스·회선 유지 조건을 충족하지 않으면 조건이 변경됩니다. 재고 소진 시 사전 예고 없이 종료될 수 있습니다. 정확한 조건은 상담 시 확인해 주세요. (정책 확인 ' + ((D.dp_specials && D.dp_specials.policy_date) || "2026-12-30") + ')</p></div>';
+
+    html += '<div class="rc-actions"><a class="tel" href="tel:01081774544">전화 문의</a>' +
+            '<a class="kk" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">DP 특판 문의하기</a></div>';
+    html += '</section>';
+    return html;
+  }
+
+  function openDp(slug) {
+    var s = dpBySlug(slug);
+    if (!s || !dpRoot) return;
+    dps.slug = slug;
+    dps.open = true;
+    dpRoot.hidden = false;
+    dpRoot.innerHTML = dpSheetHtml(s);
+    if (document.body && document.body.classList) document.body.classList.add("cs-open");
+  }
+  function closeDp() {
+    dps.open = false;
+    dps.slug = null;
+    if (dpRoot) { dpRoot.hidden = true; dpRoot.innerHTML = ""; }
+    if (document.body && document.body.classList) document.body.classList.remove("cs-open");
+  }
+
+  if (dpRoot) {
+    dpRoot.addEventListener("click", function (ev) {
+      var el = ev.target, actEl = null;
+      while (el && el !== dpRoot) {
+        if (el.getAttribute && el.getAttribute("data-dp-act") !== null) { actEl = el; break; }
+        el = el.parentNode;
+      }
+      if (actEl) {
+        var act = actEl.getAttribute("data-dp-act");
+        if (act === "close" || act === "close-bg") closeDp();
+      }
+    });
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && dps.open) closeDp();
+  });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var openBtn = t.closest("[data-dp-open]");
+    if (openBtn) { openDp(openBtn.getAttribute("data-dp-open")); return; }
+    if (t.closest("a, button, input, textarea, select, summary, label, details")) return;
+    var card = t.closest(".dp-card");
+    if (card) openDp(card.getAttribute("data-dp"));
+  });
+
+  window.__MEKA_DP__ = { open: openDp, close: closeDp, list: DP, sheetHtml: dpSheetHtml, cardHtml: dpCardHtml };
+
   /* ── 필터 칩 ── */
   var FILTERS = [
     { id: "all", label: "전체", test: function () { return true; } },
@@ -1386,13 +1623,29 @@ body.calc-open { overflow: hidden; }
     return rows;
   }
 
+  /* ── 모델 카드 상품 이미지 (선택 색상이 있으면 그 색상 사진으로) ── */
+  function modelImageHtml(m, ci) {
+    var c = (ci === undefined || ci === null) ? null : m.colors[ci];
+    var alt = m.name + (c ? ' ' + c.name : '');
+    if (c && c.sheet) {
+      var n = c.n || 1, ix = c.ix || 0;
+      var pos = (n > 1) ? Math.round(ix / (n - 1) * 10000) / 100 : 0;
+      var bg = 'background-image:url(' + c.sheet + ');background-size:' + (n * 100) + '% 100%;background-position:' + pos + '% 50%;';
+      return '<div class="mimg"><div class="spr" role="img" aria-label="' + alt + '" style="' + bg + '"></div></div>';
+    }
+    if (c && c.img) {
+      return '<div class="mimg"><img class="spr-img" src="' + c.img + '" alt="' + alt + '"></div>';
+    }
+    return '<div class="mimg"><img loading="lazy" src="' + m.image + '" alt="' + alt + '"></div>';
+  }
+
   /* ── 모델 카드 1개 ── */
   function cardHtml(m) {
     var st = storageOf(m);
     var ci = ui.color[m.slug];
     var html = '<article class="mcard" id="m-' + m.slug + '" data-slug="' + m.slug + '">';
     html += '<div class="mhead">' +
-            '<div class="mimg"><img loading="lazy" src="' + m.image + '" alt="' + m.name + '"></div>' +
+            modelImageHtml(m, ci) +
             '<div class="minfo">' +
               '<div class="mtags"><span class="tier">' + m.tier_label + '</span><span class="brand">' + m.brand + '</span></div>' +
               '<h3>' + m.name + '</h3>' +
@@ -1407,7 +1660,7 @@ body.calc-open { overflow: hidden; }
               '<i></i>' + (c.exclusive ? '<span class="ex" title="전용색"></span>' : '') + '</button>';
     });
     if (ci === undefined || ci === null) {
-      html += '<div class="cname muted">색상을 누르면 공식 색상명이 표시돼요</div>';
+      html += '<div class="cname muted">색상을 누르면 사진과 색상명이 바뀝니다</div>';
     } else {
       var c = m.colors[ci];
       html += '<div class="cname">' + c.name + (c.exclusive ? '<small>전용색</small>' : '') + '</div>';
@@ -1521,6 +1774,8 @@ body.calc-open { overflow: hidden; }
         ui.color[slug] = (ui.color[slug] === idx) ? undefined : idx;
         var colors = card.querySelector(".colors");
         colors.outerHTML = colorsHtml(m);
+        var imgBox = card.querySelector(".mimg");
+        if (imgBox) imgBox.outerHTML = modelImageHtml(m, ui.color[slug]);
         bindSwatches(card);
         var fresh = card.querySelector('.sw[data-c="' + idx + '"]');
         if (fresh && ui.color[slug] === idx) fresh.focus({ preventScroll: true });
@@ -1556,7 +1811,7 @@ body.calc-open { overflow: hidden; }
               '<i></i>' + (c.exclusive ? '<span class="ex" title="전용색"></span>' : '') + '</button>';
     });
     if (ci === undefined || ci === null) {
-      html += '<div class="cname muted">색상을 누르면 공식 색상명이 표시돼요</div>';
+      html += '<div class="cname muted">색상을 누르면 사진과 색상명이 바뀝니다</div>';
     } else {
       var c = m.colors[ci];
       html += '<div class="cname">' + c.name + (c.exclusive ? '<small>전용색</small>' : '') + '</div>';
@@ -2314,6 +2569,7 @@ body.calc-open { overflow: hidden; }
   });
   renderCond();
   renderSpecials();
+  renderDpSpecials();
   renderPicks();
   renderChips();
   renderModels();
