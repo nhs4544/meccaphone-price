@@ -145,7 +145,7 @@ section { margin-top: 34px; min-width: 0; }
 
 /* ── 오늘의 특가 ── */
 .picks { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 860px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 980px) { .picks { grid-template-columns: repeat(3, 1fr); } }
 .pick {
   position: relative;
   background: linear-gradient(180deg, #232327 0%, var(--panel) 100%);
@@ -153,46 +153,56 @@ section { margin-top: 34px; min-width: 0; }
   border-radius: var(--radius);
   overflow: hidden;
   display: flex; flex-direction: column;
+  min-width: 0;
 }
 .pick-top {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 12px 14px 10px;
   border-bottom: 1px solid var(--line-soft);
 }
-.car-pill { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; padding: 5px 11px; border-radius: 999px; color: #fff; }
+.car-pill { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; padding: 5px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
 .car-pill.SK { background: #e2232a; }
 .car-pill.KT { background: #6b6b74; }
 .car-pill.LG { background: #c2185b; }
-.pick-top .type { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(201,162,77,.14); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.35); }
-.pick-main { display: flex; gap: 12px; padding: 14px; align-items: center; }
-.pick-img {
-  width: 96px; height: 96px; flex: 0 0 96px; border-radius: 14px; background: #fff;
-  display: grid; place-items: center; overflow: hidden;
+.pick-top .scope { font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(201,162,77,.12); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.35); white-space: nowrap; }
+
+/* 통신사 카드 안: 번호이동 / 기기변경 두 묶음 */
+.pick-group { padding: 12px 14px; min-width: 0; }
+.pick-group + .pick-group { border-top: 1px solid var(--line-soft); }
+.pg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.pg-type { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; letter-spacing: .01em; padding: 5px 11px; border-radius: 8px; white-space: nowrap; }
+.pg-type::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .9; }
+.pg-type.MNP { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(217,31,38,.28); }
+.pg-type.CHG { background: rgba(201,162,77,.12); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.45); }
+.pg-best { font-size: 11.5px; font-weight: 700; color: var(--ink-mute); white-space: nowrap; }
+.pg-best b { color: var(--gold-soft); font-weight: 800; }
+.pg-main { display: flex; gap: 12px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.pg-img { width: 76px; height: 76px; flex: 0 0 76px; border-radius: 12px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid #e6e6e6; }
+.pg-img img { width: 92%; height: 92%; object-fit: contain; }
+.pg-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.pg-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); word-break: keep-all; }
+.pg-name small { font-size: 12px; font-weight: 700; color: var(--ink-mute); margin-left: 2px; }
+.pg-was { font-size: 11.5px; color: var(--ink-mute); }
+.pg-was s { text-decoration-thickness: 1px; }
+.pg-price { display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap; }
+.pg-price b { font-size: 23px; font-weight: 800; letter-spacing: -.03em; color: var(--gold-soft); line-height: 1.15; }
+.pg-price span { font-size: 13px; font-weight: 800; color: var(--gold-soft); }
+.pg-save { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.pg-row:active, .pg-main:active { opacity: .82; }
+.pg-more { margin-top: 10px; border-top: 1px dashed var(--line); }
+.pg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 40px; padding: 7px 0; background: none; border: 0; border-bottom: 1px solid var(--line-soft); text-align: left; font-size: 13px; }
+.pg-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.pg-row .nm { flex: 1; min-width: 0; color: var(--ink-soft); font-weight: 700; overflow-wrap: anywhere; }
+.pg-row .nm small { font-size: 11.5px; color: var(--ink-mute); font-weight: 600; margin-left: 3px; }
+.pg-row .pr { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.pick-foot { font-size: 11px; color: var(--ink-mute); padding: 9px 14px 12px; margin-top: auto; border-top: 1px dashed var(--line); }
+@media (max-width: 379px) {
+  .pg-img { width: 64px; height: 64px; flex-basis: 64px; }
+  .pg-name { font-size: 14.5px; }
+  .pg-price b { font-size: 21px; }
+  .pg-row { font-size: 12.5px; }
+  .pg-best { font-size: 11px; }
 }
-.pick-img img { width: 92%; height: 92%; object-fit: contain; }
-.pick-name { min-width: 0; }
-.pick-name h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-.pick-name .cap { font-size: 12px; color: var(--ink-mute); margin-top: 2px; }
-.pick-price { padding: 0 14px 12px; }
-.pick-price .was { font-size: 12.5px; color: var(--ink-mute); }
-.pick-price .was s { text-decoration-thickness: 1px; }
-.pick-price .now { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
-.pick-price .now b { font-size: 27px; font-weight: 800; letter-spacing: -.03em; color: var(--gold-soft); }
-.pick-price .now span { font-size: 14px; font-weight: 700; color: var(--gold-soft); }
-.pick-price .save { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
-.pick-more { border-top: 1px dashed var(--line); padding: 8px 14px 12px; margin-top: auto; }
-.pick-more .row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 7px 0; font-size: 13px; width: 100%; background: none; border: 0; text-align: left; min-height: 40px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.pick-more .row:last-child { border-bottom: 0; }
-.pick-more .row .l { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink-soft); font-weight: 600; }
-.pick-more .row .l .t { font-size: 11px; font-weight: 800; color: #fff; border-radius: 6px; padding: 2px 6px; }
-.pick-more .row .l .t.MNP { background: var(--red-deep); }
-.pick-more .row .l .t.CHG { background: #4a4a55; }
-.pick-more .row .r { font-weight: 800; color: var(--ink); white-space: nowrap; }
-.pick-foot { font-size: 11px; color: var(--ink-mute); padding: 0 14px 12px; }
 
 /* ── 한정 현금특판 ── */
 .cs-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -645,7 +655,7 @@ body.calc-open { overflow: hidden; }
       <div class="sec-head">
         <h2><span class="bar"></span>오늘의 특가</h2>
       </div>
-      <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인</p>
+      <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · SKT · KT · LG U+ <b>번호이동 · 기기변경</b> 각각 혜택 상위 3종 · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인</p>
       <div class="picks" id="picks"></div>
     </div>
   </section>
@@ -835,33 +845,48 @@ body.calc-open { overflow: hidden; }
     return m.storages[0];
   }
 
-  /* ── 오늘의 특가 ── */
+  /* ── 오늘의 특가 (통신사별 · 번호이동 / 기기변경 각각 상위 3종) ── */
+  function pickGroupHtml(tk, list) {
+    if (!list || !list.length) return "";
+    var main = list[0], rest = list.slice(1);
+    var html = '<section class="pick-group" data-type="' + tk + '">';
+    html += '<div class="pg-head"><span class="pg-type ' + tk + '">' + TYPE_LABEL[tk] + '</span>' +
+            '<span class="pg-best">최대 <b class="num">' + ease(main.discount) + '원</b> 혜택</span></div>';
+    html += '<button type="button" class="pg-main" data-jump="' + main.slug + '" aria-label="' + main.name + ' ' + main.label + ' ' + TYPE_LABEL[tk] + ' ' + ease(main.price) + '원">' +
+            '<span class="pg-img"><img loading="lazy" src="' + main.image + '" alt="' + main.name + ' ' + main.label + '"></span>' +
+            '<span class="pg-info">' +
+              '<span class="pg-name">' + main.name + ' <small>' + main.label + '</small></span>' +
+              '<span class="pg-was">출고가 <s>' + ease(main.msrp) + '원</s></span>' +
+              '<span class="pg-price"><b class="num">' + ease(main.price) + '</b><span>원</span></span>' +
+              '<span class="pg-save">출고가 대비 ' + ease(main.discount) + '원 혜택</span>' +
+            '</span></button>';
+    if (rest.length) {
+      html += '<div class="pg-more">';
+      rest.forEach(function (r) {
+        html += '<button type="button" class="pg-row" data-jump="' + r.slug + '" aria-label="' + r.name + ' ' + r.label + ' ' + TYPE_LABEL[tk] + ' ' + ease(r.price) + '원">' +
+                '<span class="nm">' + r.name + '<small>' + r.label + '</small></span>' +
+                '<span class="pr num">' + ease(r.price) + '원</span></button>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
   function renderPicks() {
     var box = document.getElementById("picks");
     var html = "";
     CARRIERS.forEach(function (c) {
-      var list = D.picks[c.id] || [];
-      if (!list.length) return;
-      var main = list[0], rest = list.slice(1);
-      html += '<article class="pick">';
+      var raw = D.picks[c.id] || {};
+      // 신형: {MNP:[...], CHG:[...]} · 구형 배열이 와도 안전하게 나눠 그린다
+      var mnp = Array.isArray(raw) ? raw.filter(function (x) { return x.type === "MNP"; }) : (raw.MNP || []);
+      var chg = Array.isArray(raw) ? raw.filter(function (x) { return x.type === "CHG"; }) : (raw.CHG || []);
+      if (!mnp.length && !chg.length) return;
+      html += '<article class="pick" data-car="' + c.id + '">';
       html += '<div class="pick-top"><span class="car-pill ' + c.id + '">' + c.name + '</span>' +
-              '<span class="type">' + TYPE_LABEL[main.type] + '</span></div>';
-      html += '<div class="pick-main"><div class="pick-img"><img loading="lazy" src="' + main.image + '" alt="' + main.name + '"></div>' +
-              '<div class="pick-name"><h3>' + main.name + '</h3><div class="cap">' + main.label + ' · ' + c.name + ' ' + TYPE_LABEL[main.type] + '</div></div></div>';
-      html += '<div class="pick-price">' +
-              '<div class="was">출고가 <s>' + ease(main.msrp) + '원</s></div>' +
-              '<div class="now"><b class="num">' + ease(main.price) + '</b><span>원</span></div>' +
-              '<div class="save">출고가 대비 ' + ease(main.discount) + '원 혜택</div>' +
-              '</div>';
-      if (rest.length) {
-        html += '<div class="pick-more">';
-        rest.forEach(function (r) {
-          html += '<button type="button" class="row" data-jump="' + r.slug + '">' +
-                  '<span class="l"><span class="t ' + r.type + '">' + (r.type === "MNP" ? "번호이동" : "기기변경") + '</span>' + r.name + ' ' + r.label + '</span>' +
-                  '<span class="r num">' + ease(r.price) + '원</span></button>';
-        });
-        html += '</div>';
-      }
+              '<span class="scope">번호이동 · 기기변경</span></div>';
+      html += pickGroupHtml("MNP", mnp);
+      html += pickGroupHtml("CHG", chg);
       html += '<div class="pick-foot">오늘 매장 기준 참고가 · 부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 정확한 최종 조건은 1:1 상담 확인</div>';
       html += '</article>';
     });
