@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>메카폰 인천갈산점 시세표</title>
+<!--
+  KAKAO_CHANNEL_URL (문의하기 버튼 연결 주소 — 바꿀 때는 아래 2곳만 교체)
+   1) 하단 고정 dock  a[data-kakao]
+   2) 매장 안내 섹션  a[data-kakao]
+  현재 값: https://open.kakao.com/o/snY9m6Si
+-->
+<style>
+/* ─────────────────────────────────────────────────────────────
+   메카폰 인천갈산점 시세표 — 고객용
+   컨셉: 저녁 무렵 블랙 유리 쇼윈도. 검은 진열면(#141414) 위에
+   레드(#D91F26) 네온 띠와 골드(#C9A24D) 가격표가 얹힌 매장 진열장.
+   종이 카드가 아니라 "매장 앞 진열창"이라 바탕은 검정, 폰 사진만
+   흰 타일 위에 놓아 실물이 떠 보이게 했다.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #141414;
+  --bg-2: #19191b;
+  --panel: #1d1d20;
+  --panel-2: #25252a;
+  --line: #33333a;
+  --line-soft: #2a2a30;
+  --ink: #f6f4ef;
+  --ink-soft: #cfcbc2;
+  --ink-mute: #9d998f;
+  --red: #D91F26;
+  --red-deep: #9d1218;
+  --red-soft: rgba(217,31,38,.14);
+  --gold: #C9A24D;
+  --gold-soft: #f0dfb4;
+  --gold-ink: #141414;
+  --paper: #f7f6f3;
+  --ok: #2fbf71;
+  --radius: 18px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── 상단 바 ── */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(20,20,20,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-flag { width: 4px; height: 22px; border-radius: 2px; background: var(--red); flex: 0 0 4px; }
+.brand b { font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
+.brand span { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.top-badge {
+  font-size: 11px; font-weight: 700; color: var(--gold-soft);
+  border: 1px solid rgba(201,162,77,.45); background: rgba(201,162,77,.10);
+  padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+}
+
+/* ── 히어로 ── */
+.hero { padding: 20px 0 8px; }
+.hero-sign {
+  background: #e9ebee;
+  border-radius: 14px;
+  padding: 10px 14px;
+  border: 1px solid #cfd3d9;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(217,31,38,.25) inset;
+  max-width: 560px;
+}
+.hero-sign img { width: 100%; height: auto; border-radius: 8px; }
+.hero h1 {
+  margin: 20px 0 4px;
+  font-size: clamp(30px, 8.4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  color: #fff;
+}
+.hero h1 em { font-style: normal; color: var(--red); text-shadow: 0 0 22px rgba(217,31,38,.45); }
+.hero .hook {
+  margin: 6px 0 0;
+  font-size: clamp(17px, 4.6vw, 24px);
+  font-weight: 700; color: var(--ink-soft); letter-spacing: -.02em;
+}
+.hero .hook b { color: var(--gold-soft); }
+.hero .subline { margin: 8px 0 0; font-size: 13px; color: var(--ink-mute); }
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.trust span {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700;
+  padding: 8px 12px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line);
+  color: var(--ink);
+}
+.trust span i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
+.trust span.red i { background: var(--red); }
+.hero-cta { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+@media (max-width: 767px) { .hero-cta { display: none; } }
+.hero-cta a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 12px;
+  font-weight: 800; font-size: 15px; text-decoration: none;
+}
+.hero-cta a.tel { background: var(--red); color: #fff; box-shadow: 0 8px 24px rgba(217,31,38,.35); }
+.hero-cta a.kk { background: #fee500; color: #191600; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.gallery figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3.4; }
+.gallery figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 22px 10px 8px; font-size: 11.5px; font-weight: 600; color: #fff;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 100%);
+}
+@media (min-width: 760px) {
+  .gallery img { aspect-ratio: 16 / 9; }
+}
+
+/* ── 섹션 공통 ── */
+section { margin-top: 34px; min-width: 0; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.sec-head h2 {
+  margin: 0; font-size: clamp(21px, 5.4vw, 28px); font-weight: 800; letter-spacing: -.035em;
+  display: flex; align-items: center; gap: 9px;
+}
+.sec-head h2 .bar { width: 5px; height: 22px; border-radius: 3px; background: var(--red); display: inline-block; }
+.sec-head h2 small { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0; }
+.sec-sub { margin: 4px 0 14px; font-size: 13px; color: var(--ink-mute); }
+.sec-sub b { color: var(--gold-soft); font-weight: 700; }
+
+/* ── 오늘의 특가 ── */
+.picks { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 860px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+.pick {
+  position: relative;
+  background: linear-gradient(180deg, #232327 0%, var(--panel) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.pick-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.car-pill { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; padding: 5px 11px; border-radius: 999px; color: #fff; }
+.car-pill.SK { background: #e2232a; }
+.car-pill.KT { background: #6b6b74; }
+.car-pill.LG { background: #c2185b; }
+.pick-top .type { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(201,162,77,.14); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.35); }
+.pick-main { display: flex; gap: 12px; padding: 14px; align-items: center; }
+.pick-img {
+  width: 96px; height: 96px; flex: 0 0 96px; border-radius: 14px; background: #fff;
+  display: grid; place-items: center; overflow: hidden;
+}
+.pick-img img { width: 92%; height: 92%; object-fit: contain; }
+.pick-name { min-width: 0; }
+.pick-name h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.pick-name .cap { font-size: 12px; color: var(--ink-mute); margin-top: 2px; }
+.pick-price { padding: 0 14px 12px; }
+.pick-price .was { font-size: 12.5px; color: var(--ink-mute); }
+.pick-price .was s { text-decoration-thickness: 1px; }
+.pick-price .now { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.pick-price .now b { font-size: 27px; font-weight: 800; letter-spacing: -.03em; color: var(--gold-soft); }
+.pick-price .now span { font-size: 14px; font-weight: 700; color: var(--gold-soft); }
+.pick-price .save { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.pick-more { border-top: 1px dashed var(--line); padding: 8px 14px 12px; margin-top: auto; }
+.pick-more .row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; font-size: 13px; width: 100%; background: none; border: 0; text-align: left; min-height: 40px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.pick-more .row:last-child { border-bottom: 0; }
+.pick-more .row .l { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink-soft); font-weight: 600; }
+.pick-more .row .l .t { font-size: 11px; font-weight: 800; color: #fff; border-radius: 6px; padding: 2px 6px; }
+.pick-more .row .l .t.MNP { background: var(--red-deep); }
+.pick-more .row .l .t.CHG { background: #4a4a55; }
+.pick-more .row .r { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.pick-foot { font-size: 11px; color: var(--ink-mute); padding: 0 14px 12px; }
+
+/* ── 필터 ── */
+.tools { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink-soft);
+  font-size: 13.5px; font-weight: 700; white-space: nowrap;
+}
+.chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; min-height: 46px;
+}
+.search input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink);
+  font: inherit; font-size: 15px; height: 44px;
+}
+.search input::placeholder { color: var(--ink-mute); }
+.search svg { flex: 0 0 18px; }
+
+/* ── 모델 카드 ── */
+.models { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+@media (min-width: 900px) { .models { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.mcard {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; min-width: 0;
+}
+.mhead { display: flex; gap: 12px; align-items: flex-start; }
+.mimg {
+  width: 104px; height: 104px; flex: 0 0 104px; border-radius: 14px; background: #fff;
+  display: grid; place-items: center; overflow: hidden; border: 1px solid #e6e6e6;
+}
+.mimg img { width: 94%; height: 94%; object-fit: contain; }
+.minfo { min-width: 0; flex: 1; }
+.mtags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.mtags span { font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; }
+.mtags .tier { background: var(--red-soft); color: #ff8d92; border: 1px solid rgba(217,31,38,.35); }
+.mtags .brand { background: #2b2b31; color: var(--ink-soft); }
+.mtags .solo { background: rgba(201,162,77,.14); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.3); }
+.minfo h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
+.minfo .code { font-size: 12px; color: var(--ink-mute); margin-top: 2px; }
+.minfo .msrp { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+.minfo .msrp b { color: var(--ink); font-weight: 800; }
+
+/* 색상 스와치 */
+.colors { display: flex; align-items: center; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
+.sw {
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+  display: grid; place-items: center; position: relative;
+}
+.sw i {
+  width: 28px; height: 28px; border-radius: 50%; display: block;
+  background: var(--c);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 0 0 1px rgba(0,0,0,.5);
+  transition: transform .12s ease;
+}
+.sw.on i { transform: scale(1.08); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold); }
+.sw.on::after { content: ""; }
+.sw .ex { position: absolute; top: 5px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); border: 1px solid var(--bg); }
+.cname { flex: 1 1 100%; min-height: 22px; font-size: 13px; font-weight: 700; color: var(--gold-soft); margin-top: 2px; }
+.cname.muted { color: var(--ink-mute); font-weight: 600; }
+.cname small { font-weight: 700; color: var(--ink-mute); margin-left: 4px; }
+
+/* 저장용량 */
+.stors { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.stor {
+  min-height: 44px; padding: 0 14px; border-radius: 11px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-soft);
+  font-weight: 800; font-size: 13.5px;
+}
+.stor small { font-weight: 600; font-size: 11px; color: var(--ink-mute); margin-left: 3px; }
+.stor.on { background: var(--ink); color: #141414; border-color: var(--ink); }
+.stor.on small { color: #4c4a44; }
+
+/* 스펙 */
+.specs { margin: 12px 0 0; display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line-soft); }
+.specs div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+.specs dt { font-size: 12px; font-weight: 700; color: var(--gold); padding-top: 1px; }
+.specs dd { margin: 0; font-size: 13px; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; }
+.specs dd.tbd {
+  display: inline-block; width: fit-content; font-size: 12px; font-weight: 700;
+  color: #8b8b93; background: #26262c; border: 1px dashed #4a4a52; padding: 1px 7px; border-radius: 6px;
+}
+
+/* 가격표 */
+.pgrid { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pg-head, .pg-row { display: grid; grid-template-columns: 72px 1fr 1fr; align-items: stretch; }
+.pg-head { background: #232327; font-size: 11.5px; font-weight: 800; color: var(--ink-mute); }
+.pg-head span { padding: 8px 8px; text-align: center; }
+.pg-head span:first-child { text-align: left; padding-left: 12px; }
+.pg-row { border-top: 1px solid var(--line-soft); }
+.pg-row .car { display: flex; align-items: center; padding: 0 0 0 12px; font-size: 12.5px; font-weight: 800; }
+.pg-row .car i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.pg-row .car.SK i { background: #e2232a; }
+.pg-row .car.KT i { background: #9a9aa4; }
+.pg-row .car.LG i { background: #d24b8b; }
+.pg-cell {
+  display: flex; align-items: center; justify-content: flex-end;
+  min-height: 46px; padding: 6px 10px; text-align: right;
+  font-size: 15px; font-weight: 800; letter-spacing: -.02em;
+  border-left: 1px solid var(--line-soft);
+}
+.pg-cell.dim { color: #6f6f78; font-weight: 600; font-size: 12.5px; }
+.pg-cell.best { color: var(--gold-soft); }
+.pg-cell small { display: block; font-size: 10px; font-weight: 600; color: var(--ink-mute); }
+.mnote { margin-top: 10px; font-size: 12px; color: var(--ink-mute); }
+.mnote b { color: var(--gold-soft); font-weight: 700; }
+
+/* ── 매장 안내 ── */
+.store-card {
+  background: linear-gradient(180deg, #232327 0%, var(--panel) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
+}
+.store-card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.store-rows { display: grid; gap: 8px; }
+.store-rows div { display: grid; grid-template-columns: 68px 1fr; gap: 8px; font-size: 14px; }
+.store-rows dt { font-size: 12px; font-weight: 800; color: var(--gold); padding-top: 2px; }
+.store-rows dd { margin: 0; color: var(--ink-soft); }
+.store-cta { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.store-cta a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px;
+  border-radius: 12px; font-weight: 800; font-size: 14px; text-decoration: none;
+}
+.store-cta a.tel { background: var(--red); color: #fff; }
+.store-cta a.kk { background: #fee500; color: #191600; }
+
+/* ── 준법 고지 ── */
+.compliance { background: #101012; border-top: 1px solid var(--line); margin-top: 40px; padding: 26px 0 30px; }
+.compliance h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.compliance .lead { font-size: 12.5px; color: var(--ink-mute); margin: 0 0 14px; }
+.preconsent {
+  border: 1.5px dashed rgba(201,162,77,.6); border-radius: 14px; padding: 14px;
+  background: rgba(201,162,77,.07); margin-bottom: 16px;
+}
+.preconsent .pc-label { font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: .01em; }
+.preconsent .pc-url {
+  margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #19191c; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+  font-size: 14px; font-weight: 800; color: var(--ink-soft);
+}
+.preconsent .pc-url span.tag { font-size: 11px; font-weight: 800; color: var(--gold-ink); background: var(--gold); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.preconsent p { margin: 8px 0 0; font-size: 12px; color: var(--ink-mute); }
+.disclosure { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: d; }
+.disclosure li {
+  counter-increment: d;
+  display: grid; grid-template-columns: 26px 1fr; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 12px;
+}
+.disclosure li::before {
+  content: counter(d);
+  width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff;
+  font-size: 12px; font-weight: 800; display: grid; place-items: center; margin-top: 1px;
+}
+.disclosure b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.disclosure span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; word-break: keep-all; }
+.notice { margin: 16px 0 0; font-size: 12.5px; color: var(--ink-soft); background: #1a1a1d; border-left: 3px solid var(--red); padding: 10px 12px; border-radius: 0 10px 10px 0; }
+.foot-info { margin-top: 14px; font-size: 12px; color: var(--ink-mute); display: grid; gap: 3px; }
+.foot-info b { color: var(--ink-soft); font-weight: 700; }
+
+/* ── 하단 고정 독 ── */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,.94) 34%, #141414 100%);
+}
+.dock-in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+.dock-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 54px; border-radius: 14px; text-decoration: none;
+  font-size: 15px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15;
+}
+.dock-btn small { font-size: 11px; font-weight: 700; opacity: .82; margin-top: 2px; }
+.dock-btn.call { background: var(--red); color: #fff; box-shadow: 0 6px 20px rgba(217,31,38,.4); }
+.dock-btn.kakao { background: #fee500; color: #191600; }
+.dock-btn:active { transform: translateY(1px); }
+
+.empty { padding: 26px 14px; text-align: center; color: var(--ink-mute); font-size: 14px; border: 1px dashed var(--line); border-radius: 14px; }
+
+/* ── 1~6차월 / 7차월~ 요금 계산기 (모델 카드 탭 → 바텀시트) ── */
+.calc-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; min-height: 50px; margin-top: 12px; padding: 6px 12px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+  color: #fff; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: 0 6px 18px rgba(217,31,38,.28);
+}
+.calc-btn small { font-size: 11.5px; font-weight: 700; opacity: .92; }
+.calc-btn:active { transform: translateY(1px); }
+body.calc-open { overflow: hidden; }
+.rc-root {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
+  --rc-bg: #1b1b1f; --rc-panel: #141416; --rc-raise: #25252b; --rc-line: #35353d; --rc-line2: #292930;
+  --rc-ink: #f6f4ef; --rc-soft: #d3cfc6; --rc-mute: #a8a49a; --rc-red: #D91F26; --rc-red-deep: #9d1218;
+  --rc-gold: #C9A24D; --rc-gold-soft: #f0dfb4; --rc-gold-ink: #141414;
+}
+.rc-root[hidden] { display: none; }
+.rc-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.76); }
+.rc-sheet {
+  position: relative; width: 100%; max-width: 640px; max-height: 93vh; max-height: 93dvh;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  background: var(--rc-bg); color: var(--rc-ink); border: 1px solid var(--rc-line);
+  border-radius: 20px 20px 0 0; padding: 0 16px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -14px 44px rgba(0,0,0,.65);
+}
+@media (min-width: 760px) { .rc-root { align-items: center; padding: 20px; } .rc-sheet { border-radius: 20px; } }
+.rc-head {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 -16px; padding: 14px 16px 10px; background: rgba(27,27,31,.97);
+  border-bottom: 1px solid var(--rc-line2);
+}
+.rc-kicker { font-size: 11.5px; font-weight: 800; color: #ff6b70; letter-spacing: .02em; }
+.rc-head h3 { margin: 2px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--rc-ink); }
+.rc-head h3 small { font-size: 13px; color: var(--rc-gold); font-weight: 800; margin-left: 3px; }
+.rc-close {
+  width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; border: 1px solid var(--rc-line);
+  background: var(--rc-raise); color: var(--rc-ink); font-size: 17px; font-weight: 800;
+}
+.rc-sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rc-line2); }
+.rc-sec.first { border-top: 0; }
+.rc-lbl {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px;
+  font-size: 13px; font-weight: 800; color: var(--rc-gold-soft);
+}
+.rc-lbl small { font-size: 11.5px; font-weight: 600; color: var(--rc-mute); }
+.rc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.rc-chips + .rc-chips { margin-top: 6px; }
+.rc-chip {
+  min-height: 44px; padding: 0 12px; border-radius: 10px; white-space: nowrap;
+  background: var(--rc-raise); border: 1px solid var(--rc-line); color: var(--rc-soft);
+  font-size: 13px; font-weight: 800;
+}
+.rc-chip small { font-size: 10.5px; font-weight: 700; color: var(--rc-mute); margin-left: 3px; }
+.rc-chip.on { background: var(--rc-red); border-color: var(--rc-red); color: #fff; }
+.rc-chip.on small { color: #ffe1e2; }
+.rc-chip:disabled { opacity: .38; }
+.rc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rc-opt {
+  min-height: 58px; text-align: left; padding: 9px 11px; border-radius: 12px;
+  background: var(--rc-raise); border: 1.5px solid var(--rc-line); color: var(--rc-soft);
+}
+.rc-opt b { display: block; font-size: 13.5px; font-weight: 800; color: var(--rc-ink); line-height: 1.3; }
+.rc-opt span { display: block; font-size: 12px; font-weight: 600; color: var(--rc-mute); margin-top: 2px; line-height: 1.35; }
+.rc-opt em {
+  font-style: normal; display: inline-block; font-size: 10.5px; font-weight: 800; line-height: 1.4;
+  background: var(--rc-gold); color: var(--rc-gold-ink); border-radius: 999px; padding: 0 6px; margin-left: 3px; vertical-align: 1px;
+}
+.rc-opt.on { border-color: var(--rc-red); background: rgba(217,31,38,.18); }
+.rc-opt.on b { color: #fff; }
+.rc-opt.on span { color: var(--rc-soft); }
+.rc-price-line { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--rc-soft); }
+.rc-price-line b { color: var(--rc-gold-soft); font-weight: 800; font-size: 15px; }
+.rc-price-line span { font-size: 12px; color: var(--rc-mute); font-weight: 600; }
+.rc-num { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.rc-num input {
+  flex: 1; min-width: 0; height: 46px; border-radius: 10px; border: 1.5px solid var(--rc-line);
+  background: #101012; color: var(--rc-ink); padding: 0 12px; font-size: 16px; font-weight: 800;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.rc-num input:focus { outline: none; border-color: var(--rc-red); }
+.rc-num span { font-size: 13.5px; font-weight: 700; color: var(--rc-soft); }
+.rc-note {
+  margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 1.45;
+  color: var(--rc-soft); background: var(--rc-panel); border: 1px solid var(--rc-line2); word-break: keep-all;
+}
+.rc-note.gold { background: var(--rc-gold); border-color: var(--rc-gold); color: #1b1608; font-weight: 800; font-size: 12.5px; }
+.rc-fine { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--rc-mute); word-break: keep-all; }
+.rc-cmp { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--rc-soft); }
+.rc-cmp b { color: var(--rc-ink); font-weight: 800; }
+.rc-sum {
+  margin-top: 16px; padding: 12px; border-radius: 16px; background: var(--rc-panel);
+  border: 1.5px solid var(--rc-red); box-shadow: 0 0 0 1px rgba(201,162,77,.22) inset;
+}
+.rc-sum-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--rc-mute); letter-spacing: .02em; }
+.rc-sum-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--rc-gold); color: var(--rc-gold-ink); font-size: 11px; font-weight: 800; }
+.rc-sum-row { padding: 10px 0; border-top: 1px solid var(--rc-line2); }
+.rc-sum-lbl { font-size: 12.5px; font-weight: 800; color: var(--rc-soft); }
+.rc-sum-val { margin-top: 1px; font-size: 25px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--rc-ink); font-variant-numeric: tabular-nums; }
+.rc-sum-sub { margin-top: 2px; font-size: 12px; color: var(--rc-mute); line-height: 1.45; }
+.rc-sum-sub b { color: var(--rc-soft); font-weight: 800; }
+.rc-sum-row.total { border-top: 1.5px dashed rgba(201,162,77,.5); }
+.rc-sum-row.total .rc-sum-lbl { color: var(--rc-gold); }
+.rc-sum-row.total .rc-sum-val { font-size: 31px; color: var(--rc-gold-soft); }
+.rc-detail { margin-top: 10px; }
+.rc-detail div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--rc-line2); font-size: 12px; color: var(--rc-mute); }
+.rc-detail b { color: var(--rc-soft); font-weight: 800; white-space: nowrap; }
+.rc-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 14px; }
+.rc-actions a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none; }
+.rc-actions a.tel { background: var(--rc-red); color: #fff; }
+.rc-actions a.kk { background: #fee500; color: #191600; }
+.rc-chk {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .01em;
+  background: var(--rc-gold); color: var(--rc-gold-ink); border-radius: 999px; padding: 1px 7px; margin-left: 4px;
+  white-space: nowrap;
+}
+.rc-addon-svc { margin-top: 6px; font-size: 12px; color: var(--rc-soft); line-height: 1.5; word-break: keep-all; }
+.rc-addon-svc b { color: var(--rc-gold-soft); font-weight: 800; }
+.addon-note { color: var(--gold-soft); font-weight: 600; }
+
+/* 넓은 화면에서 여백·타이포 확대 */
+@media (min-width: 900px) {
+  .hero { padding-top: 30px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; align-items: start; }
+  .hero-copy { order: 1; }
+  .hero-gallery { order: 2; }
+  .gallery { margin-top: 0; grid-template-columns: 1fr; }
+  .gallery img { aspect-ratio: 16 / 10; }
+  .store-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+}
+</style>
+
+<meta name="description" content="SKT · KT · LG U+ 오늘의 특가 · 일요일 11~17시 영업 · 무료 주차 · 카페형 상담 공간" />
+<meta name="theme-color" content="#141414" />
+<!-- ── OpenGraph / KakaoTalk / Soomgo 링크 미리보기 ── -->
+<link rel="canonical" href="https://nhs4544.github.io/meccaphone-price/" />
+<meta property="og:url" content="https://nhs4544.github.io/meccaphone-price/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="메카폰 인천갈산점" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="메카폰 인천갈산점 | 안 바꿔도 괜찮아요, 오늘 시세 10초 확인" />
+<meta property="og:description" content="SKT · KT · LG U+ 오늘의 특가 · 일요일 11~17시 영업 · 무료 주차 · 카페형 상담 공간" />
+<meta property="og:image" content="https://nhs4544.github.io/meccaphone-price/og-thumb.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="메카폰 인천갈산점 외관과 카페형 상담 공간, 안 바꿔도 괜찮아요 오늘 시세 10초 확인" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="메카폰 인천갈산점 | 안 바꿔도 괜찮아요, 오늘 시세 10초 확인" />
+<meta name="twitter:description" content="SKT · KT · LG U+ 오늘의 특가 · 일요일 11~17시 영업 · 무료 주차 · 카페형 상담 공간" />
+<meta name="twitter:image" content="https://nhs4544.github.io/meccaphone-price/og-thumb.jpg" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-flag"></span>
+      <div>
+        <b>메카폰 인천갈산점</b><br>
+        <span>보통생활 · 시세표</span>
+      </div>
+    </div>
+    <span class="top-badge">2026-12-29 17:30 기준</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-sign">
+          <img src="logo.jpg" alt="메카폰 인천갈산점 간판 로고" width="760" height="314" />
+        </div>
+        <h1>안 바꿔도 <em>괜찮아요!</em></h1>
+        <p class="hook">오늘 내 조건으로 <b>얼마 나오는지</b> 10초 확인</p>
+        <p class="subline">인천 갈산점 · SKT · KT · LG U+ · 번호이동 / 기기변경 오늘 시세</p>
+        <div class="trust">
+          <span><i></i>일요일 11~17시 영업</span>
+          <span><i></i>무료 주차</span>
+          <span class="red"><i></i>카페형 상담 공간</span>
+        </div>
+        <div class="hero-cta">
+          <a class="tel" href="tel:01081774544">전화 문의 010-8177-4544</a>
+          <a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기</a>
+        </div>
+      </div>
+      <div class="hero-gallery">
+        <div class="gallery">
+          <figure>
+            <img src="store-exterior.jpg" alt="메카폰 인천갈산점 매장 외관" loading="lazy" />
+            <figcaption>메카폰 인천갈산점 외관 · kt · LG U+ · 보험상담</figcaption>
+          </figure>
+          <figure>
+            <img src="store-interior.jpg" alt="메카폰 인천갈산점 카페형 상담 공간" loading="lazy" />
+            <figcaption>카페형 상담 공간 · 무료 주차</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="today">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>오늘의 특가</h2>
+      </div>
+      <p class="sec-sub"><b>오늘 매장 기준 참고가</b> · 부가서비스 포함 조건 기준 · 미가입 시 조건 변경, 상담 시 확인</p>
+      <div class="picks" id="picks"></div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>전체 시세표 <small>22종</small></h2>
+      </div>
+      <p class="sec-sub">모델을 고르고 <b>저장용량</b>을 누르면 SKT · KT · LG U+ <b>번호이동 / 기기변경</b> 최종 구매가가 나옵니다. 표시 금액은 <b>부가서비스 포함 조건 기준</b>(미가입 시 조건 변경, 상담 시 확인)이며, 모델 카드를 누르면 <b>1~6차월 / 7차월~ 요금 계산기</b>가 열려요.</p>
+      <div class="tools">
+        <div class="chips" id="chips" role="tablist" aria-label="모델 분류"></div>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9d998f" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+          <input id="search" type="search" placeholder="모델명 검색 (예: S26, 아이폰, A37)" autocomplete="off" />
+        </label>
+      </div>
+      <div class="models" id="models"></div>
+      <div class="empty" id="empty" hidden>검색 결과가 없어요. 모델명을 다시 확인해 주세요.</div>
+    </div>
+  </section>
+
+  <section id="store">
+    <div class="wrap store-wrap">
+      <div class="store-card">
+        <h3>매장 안내</h3>
+        <dl class="store-rows">
+          <div><dt>영업시간</dt><dd>월~토 10:30~20:00<br>일요일 11:00~17:00<br>공휴일 휴무</dd></div>
+          <div><dt>주차</dt><dd>무료 주차 가능</dd></div>
+          <div><dt>주소</dt><dd>인천 부평구 주부토로 223 금강프라자 105호</dd></div>
+          <div><dt>전화</dt><dd>010-8177-4544</dd></div>
+          <div><dt>상담</dt><dd>카페형 상담 공간 · SKT / KT / LG U+ · 휴대폰 · 인터넷 · 렌탈 · 보험상담</dd></div>
+        </dl>
+        <div class="store-cta">
+          <a class="tel" href="tel:01081774544">전화 문의</a>
+          <a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기</a>
+        </div>
+      </div>
+      <div class="store-card">
+        <h3>이런 점이 달라요</h3>
+        <dl class="store-rows">
+          <div><dt>일요일</dt><dd>일요일도 11:00~17:00 영업해서 평일 시간이 없는 분도 상담 가능해요.</dd></div>
+          <div><dt>주차</dt><dd>매장 방문 시 무료 주차 가능.</dd></div>
+          <div><dt>상담</dt><dd>카페형 상담 공간에서 급하게 결정하지 않아도 편하게 조건만 확인하고 가세요.</dd></div>
+          <div><dt>안내</dt><dd>기기 변경 · 번호이동 모두 오늘 조건을 그대로 확인해 드려요.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="compliance" id="compliance">
+    <div class="wrap">
+      <h2>필수 고지 · 사전승낙서</h2>
+      <p class="lead">휴대폰 기기 판매 시 고지해야 하는 항목을 모두 안내합니다.</p>
+
+      <div class="preconsent" id="preconsent">
+        <div class="pc-label">사전승낙서 전자게시판 URL</div>
+        <div class="pc-url">
+          <span>사전승낙서 URL</span>
+          <span class="tag">발급 즉시 연결 예정</span>
+        </div>
+        <p>한국통신판매협회 사전승낙서 전자게시판 링크가 발급되는 즉시 이 자리에 연결됩니다. 발급 전까지는 매장 방문 또는 전화로 확인해 주세요.</p>
+      </div>
+
+      <ol class="disclosure">
+        <li>
+          <div>
+            <b>출고가 · 단말기 정보</b>
+            <span>모델명 · 저장용량 · 출고가를 모델별 카드에 표기했습니다. 출고가는 제조사 공식 출시가 기준입니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>요금제</b>
+            <span>요금제명 · 월 요금 · 의무 유지 기간 · 하향 변경 가능 시점은 통신사와 개통 조건에 따라 달라지며 상담 시 정확히 안내합니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>공통지원금 / 선택약정</b>
+            <span>할인·혜택 내역(공시지원금·공통지원금 / 선택약정 25% / 추가지원금 / 매장 지원 혜택)을 모두 합산한 기준으로 안내하며, 중복 적용되지 않는 항목이 있습니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>부가서비스</b>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가서비스에 가입하지 않으면(미유치) 제시된 조건이 변경됩니다. 통신사별 가입 항목은 SKT 마이스마트콜 3 · T 올케어+6(당월 유지), KT 필수팩 L · 보험(365 폰케어 서비스형)(M+3개월 유지), LG U+ 교보SAM+구글 원 · 폰교체 슬림 · 폰교체 패스 · 폰안심 패스 · V컬러링플러스+벨링(D+95일 유지)입니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>약정기간</b>
+            <span>약정 기간과 가입 유형(번호이동 / 기기변경 / 신규가입)을 구분해 안내합니다. 신규가입 조건은 상담 문의입니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>유지기간</b>
+            <span>요금제 · 부가서비스 의무 유지 기간과 기간 내 해지·해제 시 불이익(위약금·지원금 반환 등)을 상담 시 안내합니다.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>주의사항</b>
+            <span>2026-12-29 17:30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 조건이 달라질 수 있습니다. 제휴카드·가족결합·인터넷 결합 등 조건부 혜택은 적용 조건과 함께 상담 시 안내합니다.</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="notice">※ 단말기·요금제 조건은 통신사 정책, 가입유형 및 시점에 따라 달라집니다.</p>
+
+      <div class="foot-info">
+        <div><b>메카폰 인천갈산점(보통생활)</b></div>
+        <div><b>주소</b> 인천 부평구 주부토로 223 금강프라자 105호</div>
+        <div><b>영업시간</b> 월~토 10:30~20:00 / 일요일 11:00~17:00 / 공휴일 휴무</div>
+        <div><b>주차</b> 무료 주차 가능</div>
+        <div><b>연락처</b> 010-8177-4544</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <a class="dock-btn call" href="tel:01081774544">전화 문의<small>010-8177-4544</small></a>
+    <a class="dock-btn kakao" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기<small>카카오톡 상담</small></a>
+  </div>
+</div>
+
+<div id="calcRoot" class="rc-root" hidden></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  /* 카카오톡 채널 문의 주소 — 바꿀 때는 이 값과 HTML의 data-kakao 링크 2곳(href)을 함께 교체 */
+  var KAKAO_URL = "https://open.kakao.com/o/snY9m6Si";
+  var D = window.MEKA_PUBLIC;
+  var CARRIERS = D.carriers; // [{id,name,full}]
+  var TYPE_LABEL = { MNP: "번호이동", CHG: "기기변경" };
+
+  /* ── 부가서비스 포함 조건 (2026-12-29 단가표 기준 · 고객 안내용) ──
+     이 시세표의 금액은 부가서비스 포함(유치) 조건 기준입니다. */
+  var ADDON_NOTE = "부가서비스 포함 조건 기준 · 미가입 시 조건 변경, 상담 시 확인";
+  var ADDON_POLICY = {
+    SK: { services: "마이스마트콜 3 / T 올케어+6", keep: "당월 유지", keepLabel: "1차월" },
+    KT: { services: "필수팩 L / 보험(365 폰케어 서비스형)", keep: "M+3개월 유지", keepLabel: "1~4차월" },
+    LG: { services: "교보SAM+구글 원 / 폰교체 슬림·패스 / 폰안심 패스 / V컬러링플러스+벨링", keep: "D+95일 유지", keepLabel: "1~4차월" }
+  };
+  function addonPolicyOf(cid) {
+    return ADDON_POLICY[cid] || { services: "", keep: "", keepLabel: "" };
+  }
+  var ease = function (n) {
+    n = Math.round(Number(n) || 0);
+    var s = String(Math.abs(n)), out = "";
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return (n < 0 ? "-" : "") + out;
+  };
+
+  /* ── 상태 (화면 안에서만 쓰는 선택 상태) ── */
+  var ui = {
+    filter: "all",
+    search: "",
+    color: {},    // slug -> color index (선택 강조)
+    storage: {},  // slug -> gb
+    cardEls: {}
+  };
+
+  function storageOf(m) {
+    var gb = ui.storage[m.slug];
+    for (var i = 0; i < m.storages.length; i++) if (m.storages[i].gb === gb) return m.storages[i];
+    return m.storages[0];
+  }
+
+  /* ── 오늘의 특가 ── */
+  function renderPicks() {
+    var box = document.getElementById("picks");
+    var html = "";
+    CARRIERS.forEach(function (c) {
+      var list = D.picks[c.id] || [];
+      if (!list.length) return;
+      var main = list[0], rest = list.slice(1);
+      html += '<article class="pick">';
+      html += '<div class="pick-top"><span class="car-pill ' + c.id + '">' + c.name + '</span>' +
+              '<span class="type">' + TYPE_LABEL[main.type] + '</span></div>';
+      html += '<div class="pick-main"><div class="pick-img"><img loading="lazy" src="' + main.image + '" alt="' + main.name + '"></div>' +
+              '<div class="pick-name"><h3>' + main.name + '</h3><div class="cap">' + main.label + ' · ' + c.name + ' ' + TYPE_LABEL[main.type] + '</div></div></div>';
+      html += '<div class="pick-price">' +
+              '<div class="was">출고가 <s>' + ease(main.msrp) + '원</s></div>' +
+              '<div class="now"><b class="num">' + ease(main.price) + '</b><span>원</span></div>' +
+              '<div class="save">출고가 대비 ' + ease(main.discount) + '원 혜택</div>' +
+              '</div>';
+      if (rest.length) {
+        html += '<div class="pick-more">';
+        rest.forEach(function (r) {
+          html += '<button type="button" class="row" data-jump="' + r.slug + '">' +
+                  '<span class="l"><span class="t ' + r.type + '">' + (r.type === "MNP" ? "번호이동" : "기기변경") + '</span>' + r.name + ' ' + r.label + '</span>' +
+                  '<span class="r num">' + ease(r.price) + '원</span></button>';
+        });
+        html += '</div>';
+      }
+      html += '<div class="pick-foot">오늘 매장 기준 참고가 · 부가서비스 포함 조건 기준 · 정확한 최종 조건은 1:1 상담 확인</div>';
+      html += '</article>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll("[data-jump]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var slug = b.getAttribute("data-jump");
+        var el = ui.cardEls[slug];
+        if (el) {
+          // 필터 해제 후 이동
+          if (ui.filter !== "all" || ui.search) {
+            ui.filter = "all"; ui.search = "";
+            document.getElementById("search").value = "";
+            renderChips(); renderModels();
+            el = ui.cardEls[slug];
+          }
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  /* ── 필터 칩 ── */
+  var FILTERS = [
+    { id: "all", label: "전체", test: function () { return true; } },
+    { id: "samsung", label: "삼성", test: function (m) { return m.brand.indexOf("삼성") >= 0; } },
+    { id: "apple", label: "Apple", test: function (m) { return m.brand === "Apple"; } },
+    { id: "flagship", label: "플래그십", test: function (m) { return m.tier === "flagship"; } },
+    { id: "foldable", label: "폴더블", test: function (m) { return m.tier === "foldable" || m.slug === "iphone-duo"; } },
+    { id: "fe", label: "FE", test: function (m) { return m.tier === "fe"; } },
+    { id: "value", label: "가성비", test: function (m) { return m.tier === "mid" || m.tier === "entry"; } }
+  ];
+  function renderChips() {
+    var box = document.getElementById("chips");
+    box.innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="chip' + (ui.filter === f.id ? " on" : "") + '" data-f="' + f.id + '" role="tab" aria-selected="' + (ui.filter === f.id) + '">' + f.label + '</button>';
+    }).join("");
+    box.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ui.filter = b.getAttribute("data-f");
+        renderChips(); renderModels();
+      });
+    });
+  }
+
+  /* ── 스펙 행 ── */
+  function specRows(m) {
+    var s = m.specs, nv = m.needs_verification || [];
+    var rows = [];
+    function push(label, key, val, suffix) {
+      var isTbd = nv.indexOf(key) >= 0 || val === "확인 필요" || val === null || val === undefined || val === "";
+      rows.push({ label: label, tbd: isTbd, text: isTbd ? "확인 필요" : String(val) + (suffix || "") });
+    }
+    push("칩셋", "chip", s.chip);
+    push("화면", "display", s.display);
+    push("카메라", "rear_camera", s.rear_camera);
+    push("배터리", "battery_mah", s.battery_mah, "mAh");
+    push("무게", "weight_g", s.weight_g, "g");
+    push("방수", "water_resistance", s.water_resistance);
+    push("OS", "os", s.os);
+    return rows;
+  }
+
+  /* ── 모델 카드 1개 ── */
+  function cardHtml(m) {
+    var st = storageOf(m);
+    var ci = ui.color[m.slug];
+    var html = '<article class="mcard" id="m-' + m.slug + '" data-slug="' + m.slug + '">';
+    html += '<div class="mhead">' +
+            '<div class="mimg"><img loading="lazy" src="' + m.image + '" alt="' + m.name + '"></div>' +
+            '<div class="minfo">' +
+              '<div class="mtags"><span class="tier">' + m.tier_label + '</span><span class="brand">' + m.brand + '</span></div>' +
+              '<h3>' + m.name + '</h3>' +
+              '<div class="code">' + m.model_code + '</div>' +
+              '<div class="msrp">출고가 <b class="num">' + ease(st.msrp) + '원</b></div>' +
+            '</div></div>';
+
+    // 색상
+    html += '<div class="colors">';
+    m.colors.forEach(function (c, i) {
+      html += '<button type="button" class="sw' + (ci === i ? " on" : "") + '" style="--c:' + c.hex + '" data-c="' + i + '" aria-label="' + c.name + '" title="' + c.name + '">' +
+              '<i></i>' + (c.exclusive ? '<span class="ex" title="전용색"></span>' : '') + '</button>';
+    });
+    if (ci === undefined || ci === null) {
+      html += '<div class="cname muted">색상을 누르면 공식 색상명이 표시돼요</div>';
+    } else {
+      var c = m.colors[ci];
+      html += '<div class="cname">' + c.name + (c.exclusive ? '<small>전용색</small>' : '') + '</div>';
+    }
+    html += '</div>';
+
+    // 저장용량
+    html += '<div class="stors">';
+    m.storages.forEach(function (s) {
+      html += '<button type="button" class="stor' + (s.gb === st.gb ? " on" : "") + '" data-gb="' + s.gb + '">' + s.label +
+              (s.sheet ? '' : '<small>상담</small>') + '</button>';
+    });
+    html += '</div>';
+
+    // 스펙
+    html += '<dl class="specs">';
+    specRows(m).forEach(function (r) {
+      html += '<div><dt>' + r.label + '</dt><dd' + (r.tbd ? ' class="tbd"' : '') + '>' + r.text + '</dd></div>';
+    });
+    html += '</dl>';
+
+    // 가격표
+    html += '<div class="pgrid">' +
+            '<div class="pg-head"><span>' + st.label + '</span><span>번호이동</span><span>기기변경</span></div>';
+    CARRIERS.forEach(function (c) {
+      var pM = st.prices[c.id].MNP, pC = st.prices[c.id].CHG;
+      var bestType = null;
+      if (pM !== null && pC !== null) bestType = (pM <= pC) ? "MNP" : "CHG";
+      html += '<div class="pg-row"><span class="car ' + c.id + '"><i></i>' + c.name + '</span>';
+      ["MNP", "CHG"].forEach(function (tk) {
+        var p = st.prices[c.id][tk];
+        if (p === null || p === undefined) {
+          html += '<span class="pg-cell dim">상담 문의</span>';
+        } else {
+          html += '<span class="pg-cell num' + (bestType === tk ? " best" : "") + '">' + ease(p) + '원</span>';
+        }
+      });
+      html += '</div>';
+    });
+    html += '</div>';
+    html += '<div class="mnote addon-note"><b>' + ADDON_NOTE + '</b></div>';
+
+    // 메모 / 안내
+    var notes = [];
+    CARRIERS.forEach(function (c) {
+      var n = st.notes[c.id];
+      if (n && notes.indexOf(c.name + " " + n) < 0) notes.push(c.name + " " + n);
+    });
+    if (notes.length) html += '<div class="mnote">' + notes.join(" · ") + '</div>';
+    if (m.note) html += '<div class="mnote"><b>안내</b> ' + m.note + '</div>';
+
+    html += '<button type="button" class="calc-btn" data-calc="' + m.slug + '">1~6차월 / 7차월~ 요금 계산기<small>이 기종 예상 납부액 보기 · 선약 25% · 복지 · 결합할인</small></button>';
+    html += '</article>';
+    return html;
+  }
+
+  /* ── 모델 목록 ── */
+  function visibleModels() {
+    var f = FILTERS.filter(function (x) { return x.id === ui.filter; })[0] || FILTERS[0];
+    var q = ui.search.trim().toLowerCase();
+    return D.models.filter(function (m) {
+      if (!f.test(m)) return false;
+      if (!q) return true;
+      return (m.name + " " + m.name_en + " " + m.model_code).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function renderModels() {
+    var box = document.getElementById("models");
+    var list = visibleModels();
+    document.getElementById("empty").hidden = list.length > 0;
+    box.innerHTML = list.map(cardHtml).join("");
+    ui.cardEls = {};
+    box.querySelectorAll(".mcard").forEach(function (el) {
+      ui.cardEls[el.getAttribute("data-slug")] = el;
+      bindCard(el);
+    });
+  }
+
+  function modelBySlug(slug) {
+    for (var i = 0; i < D.models.length; i++) if (D.models[i].slug === slug) return D.models[i];
+    return null;
+  }
+
+  function bindCard(card) {
+    bindSwatches(card);
+    bindStorage(card);
+  }
+
+  function bindSwatches(card) {
+    var slug = card.getAttribute("data-slug");
+    var m = modelBySlug(slug);
+    if (!m) return;
+    // 색상 스와치
+    card.querySelectorAll(".sw").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var idx = Number(b.getAttribute("data-c"));
+        ui.color[slug] = (ui.color[slug] === idx) ? undefined : idx;
+        var colors = card.querySelector(".colors");
+        colors.outerHTML = colorsHtml(m);
+        bindSwatches(card);
+        var fresh = card.querySelector('.sw[data-c="' + idx + '"]');
+        if (fresh && ui.color[slug] === idx) fresh.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  function bindStorage(card) {
+    var slug = card.getAttribute("data-slug");
+    var m = modelBySlug(slug);
+    if (!m) return;
+    // 저장용량
+    card.querySelectorAll(".stor").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var gb = Number(b.getAttribute("data-gb"));
+        if (ui.storage[slug] === gb) return;
+        ui.storage[slug] = gb;
+        var tmp = document.createElement("div");
+        tmp.innerHTML = cardHtml(m);
+        var fresh = tmp.firstElementChild;
+        card.replaceWith(fresh);
+        ui.cardEls[slug] = fresh;
+        bindCard(fresh);
+      });
+    });
+  }
+
+  function colorsHtml(m) {
+    var ci = ui.color[m.slug];
+    var html = "";
+    m.colors.forEach(function (c, i) {
+      html += '<button type="button" class="sw' + (ci === i ? " on" : "") + '" style="--c:' + c.hex + '" data-c="' + i + '" aria-label="' + c.name + '" title="' + c.name + '">' +
+              '<i></i>' + (c.exclusive ? '<span class="ex" title="전용색"></span>' : '') + '</button>';
+    });
+    if (ci === undefined || ci === null) {
+      html += '<div class="cname muted">색상을 누르면 공식 색상명이 표시돼요</div>';
+    } else {
+      var c = m.colors[ci];
+      html += '<div class="cname">' + c.name + (c.exclusive ? '<small>전용색</small>' : '') + '</div>';
+    }
+    return '<div class="colors">' + html + '</div>';
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     1~6차월 / 7차월~ 요금 총계 계산기
+     공통(공시)지원금 · 선택약정 25% · 복지할인 · 결합할인 · 24개월 할부 / 현금완납
+     ═══════════════════════════════════════════════════════════ */
+  var PLAN_DEFAULT = {
+    SK: { MNP: 109000, CHG: 109000 },
+    KT: { MNP: 120000, CHG: 110000 },
+    LG: { MNP: 115000, CHG: 115000 }
+  };
+  var PLAN1_CHIPS = [55000, 69000, 89000, 109000, 110000, 115000, 120000];
+  var PLAN2_CHIPS = [33000, 45000, 55000, 69000, 89000];
+  var WELFARE_CHIPS = [0, 11000, 12100, 22000];
+  var BUNDLE_CHIPS = [0, 5500, 11000, 22000];
+  var PLAN2_DEFAULT = 55000;
+  var calcRoot = document.getElementById("calcRoot");
+
+  var calc = {
+    open: false, slug: null, gb: null,
+    carrier: "SK", type: "MNP", support: "PUB",
+    plan1: 109000, plan2: PLAN2_DEFAULT,
+    welfare: 0, bundle: 0, pay: "INSTALL"
+  };
+
+  function won(n, zeroLabel) {
+    n = Math.round(Number(n) || 0);
+    if (n === 0) return zeroLabel || "무료";
+    return ease(n) + "원";
+  }
+  function planDefaultFor(cid, type) {
+    var c = PLAN_DEFAULT[cid];
+    if (!c) return 109000;
+    return c[type] !== undefined ? c[type] : c.MNP;
+  }
+  function calcCarrierName(cid) {
+    for (var i = 0; i < CARRIERS.length; i++) if (CARRIERS[i].id === cid) return CARRIERS[i].name;
+    return cid;
+  }
+  function calcOptions(m, gb) {
+    var st = null;
+    for (var i = 0; i < m.storages.length; i++) if (m.storages[i].gb === gb) st = m.storages[i];
+    if (!st) st = m.storages[0];
+    var out = { gb: st.gb, label: st.label, msrp: st.msrp, sheet: !!st.sheet, offers: {} };
+    CARRIERS.forEach(function (c) {
+      out.offers[c.id] = {};
+      ["MNP", "CHG"].forEach(function (tk) {
+        var p = (st.prices && st.prices[c.id]) ? st.prices[c.id][tk] : null;
+        var ok = (p !== null && p !== undefined);
+        out.offers[c.id][tk] = { ok: ok, price: ok ? p : null, note: (st.notes && st.notes[c.id]) || "" };
+      });
+    });
+    return out;
+  }
+  function calcBestDefault(opts) {
+    var best = null;
+    CARRIERS.forEach(function (c) {
+      ["MNP", "CHG"].forEach(function (tk) {
+        var o = opts.offers[c.id][tk];
+        if (!o.ok) return;
+        if (!best || o.price < best.price) best = { carrier: c.id, type: tk, price: o.price };
+      });
+    });
+    return best || { carrier: CARRIERS[0].id, type: "MNP", price: null };
+  }
+  function calcModel() { return modelBySlug(calc.slug); }
+
+  function openCalc(slug, gb) {
+    var m = modelBySlug(slug);
+    if (!m) return;
+    if (gb === undefined || gb === null) gb = (ui.storage[slug] !== undefined) ? ui.storage[slug] : m.storages[0].gb;
+    calc.slug = slug;
+    calc.gb = Number(gb);
+    var opts = calcOptions(m, calc.gb);
+    var best = calcBestDefault(opts);
+    calc.carrier = best.carrier;
+    calc.type = best.type;
+    calc.support = "PUB";
+    calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+    calc.plan2 = PLAN2_DEFAULT;
+    calc.welfare = 0;
+    calc.bundle = 0;
+    calc.pay = "INSTALL";
+    calc.open = true;
+    renderCalc();
+    if (document.body && document.body.classList) document.body.classList.add("calc-open");
+  }
+  function closeCalc() {
+    calc.open = false;
+    if (calcRoot) { calcRoot.hidden = true; calcRoot.innerHTML = ""; }
+    if (document.body && document.body.classList) document.body.classList.remove("calc-open");
+  }
+
+  function calcCompute() {
+    var m = calcModel();
+    if (!m) return null;
+    var opts = calcOptions(m, calc.gb);
+    var offer = opts.offers[calc.carrier][calc.type];
+    var seon = calc.support === "SEON";
+    var pubPrice = offer.ok ? offer.price : null;
+    var principal = seon ? opts.msrp : (pubPrice !== null ? pubPrice : opts.msrp);
+    var fallback = (!seon && pubPrice === null);
+    var instAll = Math.round(principal / 24);
+    var monthlyInst = (calc.pay === "CASH") ? 0 : instAll;
+    var initial = (calc.pay === "CASH") ? principal : 0;
+    var discount = calc.welfare + calc.bundle;
+    function comm(plan) {
+      var base = seon ? plan * 0.75 : plan;
+      return Math.max(0, Math.round(base - discount));
+    }
+    var comm1 = comm(calc.plan1), comm2 = comm(calc.plan2);
+    var pay1 = monthlyInst + comm1, pay2 = monthlyInst + comm2;
+    var sum1 = pay1 * 6, sum2 = pay2 * 18, total24 = sum1 + sum2;
+    var seonSave24 = Math.round(calc.plan1 * 0.25) * 6 + Math.round(calc.plan2 * 0.25) * 18;
+    var pubBenefit = (pubPrice !== null) ? Math.max(0, opts.msrp - pubPrice) : 0;
+    return {
+      model: m, opts: opts, offer: offer, seon: seon,
+      pubPrice: pubPrice, fallback: fallback,
+      principal: principal, instAll: instAll, monthlyInst: monthlyInst, initial: initial,
+      comm1: comm1, comm2: comm2, pay1: pay1, pay2: pay2,
+      sum1: sum1, sum2: sum2, total24: total24, totalWithInitial: total24 + initial,
+      seonSave24: seonSave24, pubBenefit: pubBenefit,
+      seonBetter: (pubPrice !== null && seonSave24 > pubBenefit)
+    };
+  }
+
+  function calcFeeText(plan, seon, discount) {
+    var s = seon
+      ? ("요금 " + ease(plan) + " × 75% = " + ease(Math.round(plan * 0.75)))
+      : ("요금 " + ease(plan));
+    if (discount > 0) s += " − 할인 " + ease(discount);
+    return s;
+  }
+
+  function calcSummaryHtml() {
+    var c = calcCompute();
+    if (!c) return "";
+    var discount = calc.welfare + calc.bundle;
+    var html = "";
+
+    if (c.offer.ok) {
+      html += '<div class="rc-cmp">공시 기준 할인 참고액 <b>' + won(c.pubBenefit) + '</b> (출고가 ' + won(c.opts.msrp) + ' − 구매가 ' + won(c.pubPrice) + ')<br>' +
+              '선약 24개월 할인 참고액 <b>' + won(c.seonSave24) + '</b> (요금제 월 ' + ease(calc.plan1) + ' · ' + ease(calc.plan2) + ' 기준)</div>';
+      if (c.seonBetter) html += '<div class="rc-note gold">선약이 더 유리할 수 있어요 — 상담 시 확인</div>';
+    }
+    if (c.seon) html += '<div class="rc-note">선약 선택 시 단말기 추가 혜택은 상담 시 최종 안내</div>';
+    if (c.fallback) html += '<div class="rc-note">이 저장용량의 공시 구매가 정보가 없어 출고가 기준 참고 계산입니다 · 정확한 조건은 상담 시 확인</div>';
+
+    html += '<div class="rc-sum">';
+    html += '<div class="rc-sum-top">예상 납부액' + (c.seon ? '<span class="rc-sum-badge">선약 25% 적용</span>' : '') + '<span class="rc-sum-badge">부가서비스 포함 조건</span></div>';
+    html += '<div class="rc-sum-row">' +
+              '<div class="rc-sum-lbl">1~6차월 월 예상 납부액</div>' +
+              '<div class="rc-sum-val">' + won(c.pay1) + '</div>' +
+              '<div class="rc-sum-sub">1~6차월 합계 <b>' + won(c.sum1) + '</b> · 6개월</div>' +
+            '</div>';
+    html += '<div class="rc-sum-row">' +
+              '<div class="rc-sum-lbl">7차월~ 월 예상 납부액</div>' +
+              '<div class="rc-sum-val">' + won(c.pay2) + '</div>' +
+              '<div class="rc-sum-sub">7~24차월 합계 <b>' + won(c.sum2) + '</b> · 18개월</div>' +
+            '</div>';
+    html += '<div class="rc-sum-row total">' +
+              '<div class="rc-sum-lbl">24개월 총 예상 비용</div>' +
+              '<div class="rc-sum-val">' + won(c.total24) + '</div>' +
+              '<div class="rc-sum-sub">' +
+                (calc.pay === "CASH"
+                  ? '초기 완납액 <b>' + won(c.initial) + '</b> 별도 · 초기 완납 포함 합계 <b>' + won(c.totalWithInitial) + '</b>'
+                  : '단말기 할부 ' + won(c.principal) + ' + 24개월 요금제·할인 반영') +
+              '</div>' +
+            '</div>';
+
+    var baseLabel = c.seon
+      ? '단말기 기준가 (출고가)'
+      : (c.pubPrice !== null ? '단말기 기준가 (공시 구매가)' : '단말기 기준가 (출고가 · 공시 상담 문의)');
+    html += '<div class="rc-detail">';
+    html += '<div><span>' + baseLabel + '</span><b>' + won(c.principal) + '</b></div>';
+    html += '<div><span>단말기 월 할부 (24개월)</span><b>' + (calc.pay === "CASH" ? '없음 (현금완납)' : won(c.instAll)) + '</b></div>';
+    html += '<div><span>1~6차월 통신요금 (' + calcFeeText(calc.plan1, c.seon, discount) + ')</span><b>' + won(c.comm1) + '</b></div>';
+    html += '<div><span>7차월~ 통신요금 (' + calcFeeText(calc.plan2, c.seon, discount) + ')</span><b>' + won(c.comm2) + '</b></div>';
+    var pol = addonPolicyOf(calc.carrier);
+    html += '<div><span>부가서비스 (포함 조건 · ' + pol.keep + ' ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
+    html += '</div>';
+    html += '<p class="rc-fine">※ 참고용 예상 계산이며, 할부이자(연 5.9%)·부가서비스 월 요금·약정 조건·실제 복지/결합 감면액은 1:1 상담 시 확정됩니다. 금액은 부가서비스 포함 조건 기준(미가입 시 조건 변경)입니다.</p>';
+    html += '</div>';
+    return html;
+  }
+
+  function calcSheetHtml() {
+    var c = calcCompute();
+    if (!c) return "";
+    var m = c.model, opts = c.opts, offer = c.offer;
+    var html = "";
+    html += '<div class="rc-backdrop" data-kc-act="close-bg"></div>';
+    html += '<section class="rc-sheet" role="dialog" aria-modal="true" aria-label="1~6차월 7차월~ 요금 계산기">';
+    html += '<div class="rc-head"><div>' +
+            '<div class="rc-kicker">1~6차월 / 7차월~ 요금 계산기</div>' +
+            '<h3>' + m.name + ' <small>' + opts.label + '</small></h3></div>' +
+            '<button type="button" class="rc-close" data-kc-act="close" aria-label="닫기">✕</button></div>';
+
+    // 1. 저장용량 · 통신사 · 유형
+    html += '<div class="rc-sec first">';
+    html += '<div class="rc-lbl">저장용량</div><div class="rc-chips">';
+    m.storages.forEach(function (s) {
+      html += '<button type="button" class="rc-chip' + (s.gb === calc.gb ? ' on' : '') + '" data-kc-set="gb" data-v="' + s.gb + '">' + s.label +
+              (s.sheet ? '' : ' <small>상담</small>') + '</button>';
+    });
+    html += '</div>';
+    html += '<div class="rc-lbl" style="margin-top:12px">통신사 · 유형</div><div class="rc-chips">';
+    CARRIERS.forEach(function (cc) {
+      html += '<button type="button" class="rc-chip' + (cc.id === calc.carrier ? ' on' : '') + '" data-kc-set="carrier" data-v="' + cc.id + '">' + cc.name + '</button>';
+    });
+    html += '</div><div class="rc-chips">';
+    [["MNP", "번호이동"], ["CHG", "기기변경"]].forEach(function (pair) {
+      var o = opts.offers[calc.carrier][pair[0]];
+      html += '<button type="button" class="rc-chip' + (pair[0] === calc.type ? ' on' : '') + '" data-kc-set="type" data-v="' + pair[0] + '"' +
+              (o.ok ? '' : ' disabled') + '>' + pair[1] + (o.ok ? '' : ' <small>상담</small>') + '</button>';
+    });
+    html += '</div>';
+    if (offer.ok) {
+      html += '<div class="rc-price-line">오늘 공시 구매가 <b>' + won(offer.price) + '</b> <span>· 출고가 ' + won(opts.msrp) + '</span></div>';
+    } else {
+      html += '<div class="rc-note">' + calcCarrierName(calc.carrier) + ' ' + TYPE_LABEL[calc.type] + ' 조건은 오늘 공시 정보가 없어 상담 시 안내됩니다' +
+              (offer.note ? ' (' + offer.note + ')' : '') + '.</div>';
+    }
+    html += '</div>';
+
+    // 2. 지원 방식
+    html += '<div class="rc-sec"><div class="rc-lbl">지원 방식</div><div class="rc-two">';
+    html += '<button type="button" class="rc-opt' + (!c.seon ? ' on' : '') + '" data-kc-set="support" data-v="PUB">' +
+            '<b>공통(공시)지원금</b><span>' + (offer.ok ? '단말기 구매가 ' + won(offer.price) : '공시 구매가 상담 문의') + '</span></button>';
+    html += '<button type="button" class="rc-opt' + (c.seon ? ' on' : '') + '" data-kc-set="support" data-v="SEON">' +
+            '<b>선택약정 <em>선약 25%</em></b><span>요금 25% 할인 · 단말기 기준가 출고가</span></button>';
+    html += '</div></div>';
+
+    // 2-2. 부가서비스 포함 조건 (고객 화면은 항상 포함(유치) 조건)
+    var pol = addonPolicyOf(calc.carrier);
+    html += '<div class="rc-sec"><div class="rc-lbl">부가서비스 조건 <span class="rc-chk">포함 조건 기준</span></div>';
+    html += '<div class="rc-note gold">' + ADDON_NOTE + '</div>';
+    html += '<div class="rc-addon-svc"><b>' + calcCarrierName(calc.carrier) + '</b> · ' + pol.services + ' · ' + pol.keep + ' (' + pol.keepLabel + ')</div>';
+    html += '<p class="rc-fine">부가서비스 월 요금은 상품 구성에 따라 달라지며 상담 시 안내합니다. 미가입(미유치) 시 제시 조건이 변경됩니다.</p></div>';
+
+    // 3. 1~6차월 유지 요금제
+    function planSection(key, title, chips, val) {
+      var s = '<div class="rc-sec"><div class="rc-lbl">' + title + ' <small>월</small></div><div class="rc-chips">';
+      chips.forEach(function (v) {
+        s += '<button type="button" class="rc-chip' + (val === v ? ' on' : '') + '" data-kc-set="' + key + '" data-v="' + v + '">' + ease(v) + '원</button>';
+      });
+      s += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="' + key + '" value="' + val + '" aria-label="' + title + ' 월 요금" /><span>원</span></div></div>';
+      return s;
+    }
+    html += planSection("plan1", "1~6차월 유지 요금제", PLAN1_CHIPS, calc.plan1);
+    html += planSection("plan2", "7차월~ 변경 요금제", PLAN2_CHIPS, calc.plan2);
+
+    // 5-1. 복지할인
+    html += '<div class="rc-sec"><div class="rc-lbl">복지할인 <small>월 · 선택</small></div><div class="rc-chips">';
+    WELFARE_CHIPS.forEach(function (v) {
+      html += '<button type="button" class="rc-chip' + (calc.welfare === v ? ' on' : '') + '" data-kc-set="welfare" data-v="' + v + '">' +
+              (v === 0 ? '없음' : ease(v) + '원') + '</button>';
+    });
+    html += '<button type="button" class="rc-chip' + (WELFARE_CHIPS.indexOf(calc.welfare) < 0 ? ' on' : '') + '" data-kc-act="welfare-direct">직접 입력</button>';
+    html += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="welfare" value="' + calc.welfare + '" aria-label="복지할인 월 금액" /><span>원</span></div>';
+    html += '<p class="rc-fine">대상·등급·통신사별 실제 감면액과 한도는 개통 시 확인</p></div>';
+
+    // 5-2. 결합할인
+    html += '<div class="rc-sec"><div class="rc-lbl">결합할인 <small>월 · 가족·인터넷 결합 등</small></div><div class="rc-chips">';
+    BUNDLE_CHIPS.forEach(function (v) {
+      html += '<button type="button" class="rc-chip' + (calc.bundle === v ? ' on' : '') + '" data-kc-set="bundle" data-v="' + v + '">' +
+              (v === 0 ? '없음' : ease(v) + '원') + '</button>';
+    });
+    html += '</div><div class="rc-num"><input type="number" inputmode="numeric" min="0" step="1000" data-kc-in="bundle" value="' + calc.bundle + '" aria-label="결합할인 월 금액" /><span>원</span></div></div>';
+
+    // 6. 단말기 납부 방식
+    html += '<div class="rc-sec"><div class="rc-lbl">단말기 납부 방식</div><div class="rc-two">';
+    html += '<button type="button" class="rc-opt' + (calc.pay === "INSTALL" ? ' on' : '') + '" data-kc-set="pay" data-v="INSTALL">' +
+            '<b>24개월 할부</b><span>월 ' + won(c.instAll) + ' · 할부이자 연 5.9% 별도</span></button>';
+    html += '<button type="button" class="rc-opt' + (calc.pay === "CASH" ? ' on' : '') + '" data-kc-set="pay" data-v="CASH">' +
+            '<b>현금완납</b><span>초기 완납 ' + won(c.principal) + ' · 월 할부 없음</span></button>';
+    html += '</div></div>';
+
+    // 7. 결과
+    html += '<div id="calcSummary">' + calcSummaryHtml() + '</div>';
+
+    // 8. 상담 연결
+    html += '<div class="rc-actions">' +
+            '<a class="tel" href="tel:01081774544">전화 문의</a>' +
+            '<a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">이 조건 문의하기</a>' +
+            '</div>';
+    html += '</section>';
+    return html;
+  }
+
+  function renderCalc() {
+    if (!calcRoot) return;
+    var prevScroll = 0;
+    var oldSheet = calcRoot.querySelector ? calcRoot.querySelector(".rc-sheet") : null;
+    if (oldSheet) prevScroll = oldSheet.scrollTop || 0;
+    calcRoot.hidden = false;
+    calcRoot.innerHTML = calcSheetHtml();
+    var newSheet = calcRoot.querySelector ? calcRoot.querySelector(".rc-sheet") : null;
+    if (newSheet) newSheet.scrollTop = prevScroll;
+  }
+  function calcRefreshOutputs() {
+    if (!calcRoot || !calcRoot.querySelector) return;
+    var sum = calcRoot.querySelector("#calcSummary");
+    if (sum) sum.innerHTML = calcSummaryHtml();
+  }
+
+  function calcApplySet(k, v) {
+    var m = calcModel();
+    if (!m) return;
+    if (k === "gb") {
+      var gb = Number(v);
+      if (gb === calc.gb) return;
+      calc.gb = gb;
+      var opts = calcOptions(m, gb);
+      var best = calcBestDefault(opts);
+      var changed = (best.carrier !== calc.carrier || best.type !== calc.type);
+      calc.carrier = best.carrier;
+      calc.type = best.type;
+      if (changed) calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      renderCalc();
+      return;
+    }
+    if (k === "carrier") {
+      if (v === calc.carrier) return;
+      var opts2 = calcOptions(m, calc.gb);
+      if (!opts2.offers[v][calc.type].ok) {
+        var alt = calc.type === "MNP" ? "CHG" : "MNP";
+        if (opts2.offers[v][alt].ok) calc.type = alt;
+      }
+      calc.carrier = v;
+      calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      renderCalc();
+      return;
+    }
+    if (k === "type") {
+      var opts3 = calcOptions(m, calc.gb);
+      if (!opts3.offers[calc.carrier][v].ok) return;
+      if (v === calc.type) return;
+      calc.type = v;
+      calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      renderCalc();
+      return;
+    }
+    if (k === "support") { calc.support = (v === "SEON") ? "SEON" : "PUB"; renderCalc(); return; }
+    if (k === "pay") { calc.pay = (v === "CASH") ? "CASH" : "INSTALL"; renderCalc(); return; }
+    if (k === "plan1" || k === "plan2" || k === "welfare" || k === "bundle") {
+      calc[k] = Math.max(0, Number(v) || 0);
+      renderCalc();
+      return;
+    }
+  }
+  function calcFocusInput(key) {
+    if (!calcRoot || !calcRoot.querySelector) return;
+    var inp = calcRoot.querySelector('input[data-kc-in="' + key + '"]');
+    if (inp) { if (inp.focus) inp.focus(); if (inp.select) inp.select(); }
+  }
+
+  if (calcRoot) {
+    calcRoot.addEventListener("click", function (ev) {
+      var el = ev.target, setEl = null, actEl = null;
+      while (el && el !== calcRoot) {
+        if (el.getAttribute) {
+          if (!setEl && el.getAttribute("data-kc-set") !== null) setEl = el;
+          if (!actEl && el.getAttribute("data-kc-act") !== null) actEl = el;
+        }
+        el = el.parentNode;
+      }
+      if (setEl) { calcApplySet(setEl.getAttribute("data-kc-set"), setEl.getAttribute("data-v")); return; }
+      if (actEl) {
+        var act = actEl.getAttribute("data-kc-act");
+        if (act === "close" || act === "close-bg") closeCalc();
+        else if (act === "welfare-direct") calcFocusInput("welfare");
+      }
+    });
+    calcRoot.addEventListener("input", function (ev) {
+      var el = ev.target;
+      if (!el || !el.getAttribute) return;
+      var key = el.getAttribute("data-kc-in");
+      if (!key) return;
+      var raw = String(el.value).replace(/[^0-9]/g, "");
+      var num = raw === "" ? 0 : Number(raw);
+      if (!isFinite(num)) num = 0;
+      var max = (key === "plan1" || key === "plan2") ? 2000000 : 1000000;
+      calc[key] = Math.max(0, Math.min(max, Math.round(num)));
+      calcRefreshOutputs();
+    });
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && calc.open) closeCalc();
+  });
+
+  /* 모델 카드 탭(또는 계산기 버튼) → 계산기 열기 */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || calc.open) return;
+    var btn = t.closest("[data-calc]");
+    if (btn) { openCalc(btn.getAttribute("data-calc")); return; }
+    var card = t.closest(".mcard");
+    if (!card) return;
+    if (t.closest("button, a, input, textarea, select, summary, label, details")) return;
+    openCalc(card.getAttribute("data-slug"));
+  });
+
+  window.__MEKA_CALC__ = {
+    open: openCalc,
+    close: closeCalc,
+    compute: calcCompute,
+    getState: function () { return calc; },
+    setState: function (patch) {
+      for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) calc[k] = patch[k];
+      if (calc.open) renderCalc();
+    },
+    sheetHtml: calcSheetHtml,
+    summaryHtml: calcSummaryHtml,
+    options: calcOptions
+  };
+
+  /* ── 초기화 ── */
+  document.getElementById("search").addEventListener("input", function (e) {
+    ui.search = e.target.value || "";
+    renderModels();
+  });
+  renderPicks();
+  renderChips();
+  renderModels();
+})();
+</script>
+</body>
+</html>
