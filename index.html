@@ -734,6 +734,44 @@ body.calc-open { overflow: hidden; }
 @media (min-width: 900px) {
   .gallery figure.gal-ext img { aspect-ratio: auto; height: 420px; }
 }
+/* ── LTE · 키즈폰 (010신규 · 번호이동) ── */
+.lk-groups { display: grid; gap: 20px; }
+.lk-gh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); }
+.lk-gh b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.lk-gh span { font-size: 12px; font-weight: 700; color: var(--ink-mute); }
+.lk-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 860px) { .lk-grid { grid-template-columns: 1fr 1fr; } }
+.lk-card { background: linear-gradient(180deg, #232228 0%, var(--panel) 55%); border: 1.5px solid rgba(201,162,77,.42); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 28px rgba(0,0,0,.32); }
+.lk-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 12px 14px 10px; border-bottom: 1px solid var(--line-soft); }
+.lk-pill { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: #232327; color: var(--ink-soft); white-space: nowrap; }
+.lk-pill.car.SK { color: #ff8d92; border-color: rgba(217,31,38,.4); background: var(--red-soft); }
+.lk-pill.car.KT { color: #ffd27a; border-color: rgba(245,165,36,.4); background: rgba(245,165,36,.12); }
+.lk-pill.car.LG { color: #ff9ad3; border-color: rgba(224,64,160,.4); background: rgba(224,64,160,.12); }
+.lk-pill.kids { color: #1b1608; background: linear-gradient(135deg, #f0dfb4 0%, #c9a24d 100%); border-color: transparent; }
+.lk-plan { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--gold-soft); text-align: right; }
+.lk-main { display: flex; gap: 12px; padding: 12px 14px 10px; align-items: center; }
+.lk-img { width: 104px; height: 104px; flex: 0 0 104px; border-radius: 14px; background: #fff; display: grid; place-items: center; overflow: hidden; border: 1px solid #e6e6e6; }
+.lk-img img { width: 92%; height: 92%; object-fit: contain; }
+.lk-img.lk-ph { background: #2a2a30; color: var(--gold-soft); font-size: 30px; font-weight: 800; }
+.lk-info { min-width: 0; flex: 1; }
+.lk-info h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
+.lk-info h3 small { font-size: 12.5px; font-weight: 800; color: var(--gold-soft); margin-left: 4px; }
+.lk-code { margin-top: 3px; font-size: 12px; color: var(--ink-mute); }
+.lk-msrp { margin-top: 4px; font-size: 12.5px; color: var(--ink-soft); }
+.lk-msrp b { color: var(--ink); font-weight: 800; }
+.lk-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 10px; }
+.lk-price { background: #232327; border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+.lk-price span { display: block; font-size: 11.5px; font-weight: 800; color: var(--gold); }
+.lk-price b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: var(--gold-soft); line-height: 1.25; }
+.lk-price b.consult, .lk-seon b.consult { font-size: 14px; color: var(--ink-mute); font-weight: 800; }
+.lk-price small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--ink-mute); word-break: keep-all; }
+.lk-seon { margin: 0 14px 12px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.28); border: 1px dashed rgba(201,162,77,.35); font-size: 12px; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+.lk-seon-t { display: inline-block; margin-right: 4px; font-weight: 800; color: var(--gold); }
+.lk-seon-k { font-size: 11.5px; color: var(--ink-mute); font-weight: 700; }
+.lk-seon b { color: var(--gold-soft); font-weight: 800; font-size: 13.5px; }
+.lk-seon i { font-style: normal; color: var(--line); margin: 0 3px; }
+.lk-note { padding: 0 14px 12px; font-size: 11.5px; color: var(--ink-mute); line-height: 1.45; word-break: keep-all; }
+
 </style>
 
 <meta name="description" content="SKT · KT · LG U+ 오늘의 특가 · 일요일 11~17시 영업 · 무료 주차 · 카페형 상담 공간" />
@@ -856,6 +894,17 @@ body.calc-open { overflow: hidden; }
         <div class="cs-grid dp-grid" id="dpSpecials"></div>
         <p class="mnote">※ 추가 DP 재고 1:1 상담 · DP 특판 정책 확인 2026-12-30 · 재고 소진 시 사전 예고 없이 종료 · 조건 미충족 시 조건이 변경됩니다.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="lte-kids">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>LTE · 키즈폰 <small>9종 · 010신규 / 번호이동</small></h2>
+      </div>
+      <p class="sec-sub"><b>010신규(새 번호) · 번호이동</b> 조건을 함께 안내해요. 표시 금액은 <b>공시지원금(기기할인) 적용 기준</b>이며, <b>선택약정 25%</b>는 요금 할인 별도 조건이에요. 부가서비스 · 요금제 조건은 통신사 정책에 따라 달라질 수 있어 상담 시 정확히 안내드려요.</p>
+      <div class="lk-groups" id="lteKids"></div>
+      <p class="mnote">※ 선택약정 25%는 공시지원금 대신 매달 요금 25% 할인을 받는 조건이며 기기값은 별도 금액으로 표시됩니다. 기기변경 조건은 상담 문의입니다. 정확한 최종 조건은 1:1 상담 확인.</p>
     </div>
   </section>
 
@@ -1288,6 +1337,59 @@ body.calc-open { overflow: hidden; }
         }
       });
     });
+  }
+
+  /* ── LTE · 키즈폰 (010신규 · 번호이동 · 12/29 LTE 모델 단가) ── */
+  var LTE = (D.lte_kids && D.lte_kids.items) ? D.lte_kids.items : [];
+  var LTE_PLAN_TEXT = { lte33: "LTE 33구간 · 부가 없음", lte37: "LTE 37K 이상 · 부가 없음" };
+  function ltePlanLabel(it) {
+    if (it.plan === "lgkids22") return "LG 키즈 " + ease(it.plan_fee || 22000) + "원 기준";
+    return LTE_PLAN_TEXT[it.plan] || "";
+  }
+  function ltePriceCellHtml(label, price, msrp) {
+    if (price === null || price === undefined || price <= 0) {
+      return '<div class="lk-price"><span>' + label + '</span><b class="consult">상담 문의</b><small>조건 확인 후 안내</small></div>';
+    }
+    return '<div class="lk-price"><span>' + label + '</span><b class="num">' + ease(price) + '원</b><small>출고가 대비 ' + ease(msrp - price) + '원 혜택</small></div>';
+  }
+  function lteSeonHtml(it) {
+    var a = it.seon_new, b = it.seon_mnp;
+    var has = (a !== null && a !== undefined) || (b !== null && b !== undefined);
+    var h = '<div class="lk-seon"><span class="lk-seon-t">선택약정 25%</span> ';
+    if (!has) return h + '<b class="consult">상담 문의</b> <small class="lk-seon-k">요금 25% 할인 별도 · 조건 상담</small></div>';
+    h += '<small class="lk-seon-k">010신규</small> ' + ((a !== null && a !== undefined) ? '<b class="num">' + ease(a) + '원</b>' : '<b class="consult">상담 문의</b>') +
+         ' <i>·</i> <small class="lk-seon-k">번호이동</small> ' + ((b !== null && b !== undefined) ? '<b class="num">' + ease(b) + '원</b>' : '<b class="consult">상담 문의</b>') + '</div>';
+    return h;
+  }
+  function lteCardHtml(it) {
+    var h = '<article class="lk-card" data-lte="' + it.id + '">';
+    h += '<div class="lk-top"><span class="lk-pill car ' + it.carrier + '">' + (it.carrier === "SK" ? "SKT" : it.carrier === "KT" ? "KT" : "LG U+") + '</span>' +
+         '<span class="lk-pill ' + (it.kind === "kids" ? "kids" : "lte") + '">' + (it.kind === "kids" ? "키즈폰" : "일반 LTE") + '</span>' +
+         '<span class="lk-plan">' + ltePlanLabel(it) + '</span></div>';
+    h += '<div class="lk-main">';
+    if (it.image) h += '<div class="lk-img"><img loading="lazy" src="' + it.image + '" alt="' + it.name + ' ' + it.label + '"></div>';
+    else h += '<div class="lk-img lk-ph" aria-hidden="true"><b>' + String(it.name || "?").charAt(0) + '</b></div>';
+    h += '<div class="lk-info"><h3>' + it.name + ' <small>' + it.label + '</small></h3>' +
+         '<div class="lk-code">' + it.model_code + '</div>' +
+         '<div class="lk-msrp">출고가 <b class="num">' + ease(it.msrp) + '원</b></div></div></div>';
+    h += '<div class="lk-prices">' + ltePriceCellHtml("010신규", it.new_price, it.msrp) + ltePriceCellHtml("번호이동", it.mnp_price, it.msrp) + '</div>';
+    h += lteSeonHtml(it);
+    if (it.note) h += '<div class="lk-note">' + it.note + '</div>';
+    h += '</article>';
+    return h;
+  }
+  function renderLteKids() {
+    var box = document.getElementById("lteKids");
+    if (!box) return;
+    if (!LTE.length) { box.innerHTML = ""; return; }
+    var groups = [["lte", "일반 LTE 효도 · 실속폰", "실속형 LTE · 폴더폰"], ["kids", "키즈폰", "키즈 전용 테마 · 키즈 요금제 기준"]];
+    var html = "";
+    groups.forEach(function (g) {
+      var list = LTE.filter(function (x) { return x.kind === g[0]; });
+      if (!list.length) return;
+      html += '<div class="lk-group"><div class="lk-gh"><b>' + g[1] + '</b><span>' + g[2] + '</span></div><div class="lk-grid">' + list.map(lteCardHtml).join("") + '</div></div>';
+    });
+    box.innerHTML = html;
   }
 
   /* ── 한정 현금특판 (12/26~12/31) ── */
@@ -2628,8 +2730,10 @@ body.calc-open { overflow: hidden; }
       }
       refreshAfterCond();
     },
-    toggle: toggleCond
+    toggle: toggleCond,
+    lteHtml: function () { return document.getElementById("lteKids").innerHTML; }
   };
+  window.__MEKA_LTE__ = { list: LTE, render: renderLteKids, cardHtml: lteCardHtml, planLabel: ltePlanLabel };
 
   /* ── 초기화 ── */
   document.getElementById("search").addEventListener("input", function (e) {
@@ -2641,6 +2745,7 @@ body.calc-open { overflow: hidden; }
   renderDpSpecials();
   renderPicks();
   renderChips();
+  renderLteKids();
   renderModels();
 })();
 </script>
