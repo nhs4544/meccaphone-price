@@ -2477,7 +2477,7 @@ body.calc-open { overflow: hidden; }
       var changed = (best.carrier !== calc.carrier || best.type !== calc.type);
       calc.carrier = best.carrier;
       calc.type = best.type;
-      if (changed) calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      if (changed) calc.plan1 = planDefaultFor(calc.carrier, calc.type, calc.slug);
       syncBundleFromOpt();
       renderCalc();
       return;
@@ -2490,7 +2490,7 @@ body.calc-open { overflow: hidden; }
         if (opts2.offers[v][alt].ok) calc.type = alt;
       }
       calc.carrier = v;
-      calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      calc.plan1 = planDefaultFor(calc.carrier, calc.type, calc.slug);
       calc.bundleOpt = "";
       calc.bundle = 0;
       renderCalc();
