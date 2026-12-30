@@ -8,7 +8,7 @@
   KAKAO_CHANNEL_URL (문의하기 버튼 연결 주소 — 바꿀 때는 아래 2곳만 교체)
    1) 하단 고정 dock  a[data-kakao]
    2) 매장 안내 섹션  a[data-kakao]
-  현재 값: https://open.kakao.com/o/snY9m6Si
+  현재 값: https://pf.kakao.com/_exbveX
 -->
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -533,6 +533,10 @@ body.cs-open { overflow: hidden; }
 .plan-basis li { font-size: 12.5px; color: var(--ink); line-height: 1.5; word-break: keep-all; }
 .plan-basis li b { color: var(--gold-soft); font-weight: 800; }
 .plan-basis p { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.55; word-break: keep-all; }
+.plan-basis .pb-sub { margin: 10px 0 4px; font-size: 12.5px; font-weight: 800; color: var(--gold-soft); }
+.plan-basis .pb-sub span { font-size: 11px; font-weight: 700; color: var(--ink-mute); margin-left: 6px; }
+.plan-basis .rc-kids-ref { margin-top: 6px; }
+.plan-basis .rc-kids-ref b { color: var(--gold-soft); }
 
 /* ── 오시는 길 약도 ── */
 .map-card { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -783,7 +787,7 @@ body.calc-open { overflow: hidden; }
         </div>
         <div class="hero-cta">
           <a class="tel" href="tel:01081774544">전화 문의 010-8177-4544</a>
-          <a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기</a>
+          <a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">문의하기</a>
         </div>
       </div>
       <div class="hero-gallery">
@@ -886,7 +890,7 @@ body.calc-open { overflow: hidden; }
         </dl>
         <div class="store-cta">
           <a class="tel" href="tel:01081774544">전화 문의</a>
-          <a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기</a>
+          <a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">문의하기</a>
         </div>
       </div>
       <div class="store-card">
@@ -940,7 +944,19 @@ body.calc-open { overflow: hidden; }
           <li><b>KT</b> 번호이동 월 <b>120,000</b>원 · 기기변경 월 <b>110,000</b>원 · 1~6차월 유지 (D+187일)</li>
           <li><b>LG U+</b> 월 <b>115,000</b>원 · 1~6차월 유지 (D+187일)</li>
         </ul>
-        <p>※ 표 금액은 각 통신사 개통 기준 요금제(1~6차월 유지 조건) 기준입니다. 더 낮은 요금제로 처음부터 개통하면 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요. 요금 계산기의 1~6차월 요금제는 기준 요금제로 고정되어 있으며, 7차월~ 변경 요금제는 자유롭게 선택할 수 있습니다.</p>
+        <div class="pb-sub">저가형 기준요금제 <span>저가형 6종 · 1~6차월 유지 (D+187일)</span></div>
+        <ul>
+          <li><b>SKT 저가형</b> 라이트 55 (55요금제) 월 <b>55,000</b>원 · 1~6차월 유지 (D+187일)</li>
+          <li><b>KT 저가형</b> 베이직30GB (61요금제) 월 <b>61,000</b>원 · 1~6차월 유지 (D+187일)</li>
+          <li><b>LG U+ 저가형</b> 데이터플랜9GB (47요금제) 월 <b>47,000</b>원 · 1~6차월 유지 (D+187일)</li>
+        </ul>
+        <div class="pb-sub">키즈·청소년 기준요금제 <span>키즈폰 개통 기준 · 스마트초이스 2026-12-30 조회 참고</span></div>
+        <ul>
+          <li><b>SKT 키즈·청소년</b> 5G ZEM플랜 베스트 월 <b>28,600</b>원 · 5G ZEM플랜 퍼팩트 <b>39,600</b>원 · 0틴 5G <b>49,500</b>원</li>
+          <li><b>KT 키즈·청소년</b> 키즈20 <b>22,000</b>원 · 키즈24 <b>26,400</b>원 · 키즈28 <b>30,800</b>원 · 키즈38 <b>41,800</b>원 · 5G Y틴 <b>51,700</b>원</li>
+          <li><b>LG U+ 키즈</b> 키즈 <b>22,000</b>원 기준 (무너 2·3 등 키즈폰) · 데이터플랜750MB(키즈+2.5GB) <b>31,900</b>원 ~ 9GB(키즈+1GB) <b>51,700</b>원</li>
+        </ul>
+        <p>※ 위 <b>109,000</b> / <b>120,000</b>·<b>110,000</b> / <b>115,000</b>원은 일반 모델의 개통 기준 요금제(1~6차월 유지 조건)입니다. <b>저가형 모델</b>(갤럭시 A37 · 퀀텀7 · 점프5 · 와이드9 · 버디5 · 점프4)은 고가 기준요금제가 아니라 <b>저가형 기준요금제</b>(SKT 라이트 55 <b>55,000</b>원 / KT 베이직30GB <b>61,000</b>원 / LG U+ 데이터플랜9GB <b>47,000</b>원)로, <b>키즈폰</b>(무너 2·3 등)은 <b>키즈·청소년 기준요금제</b>로 1~6차월이 고정됩니다. 키즈·청소년 요금제 금액은 스마트초이스 2026-12-30 조회 기준 참고 금액이며 통신사 정책·개통 조건에 따라 달라질 수 있어 1:1 상담으로 확인해 주세요. 더 낮은 요금제로 처음부터 개통하면 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요. 요금 계산기의 1~6차월 요금제는 기준 요금제로 고정되어 있으며, 7차월~ 변경 요금제는 자유롭게 선택할 수 있습니다.</p>
       </div>
 
       <div class="preconsent" id="preconsent">
@@ -974,7 +990,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 필수 부가서비스·보험은 <b>SKT</b> 필수 부가 마이스마트콜 · 보험 T 올케어플러스(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L · 보험 365폰케어(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험(모델별 상이 · D+95일 유지)입니다. 화면의 <b>부가서비스 · 보험 조건</b> 버튼에서 항목을 끄면 미가입 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 · T 올케어플러스 각 <b>+20,000</b>원, KT 필수팩 L <b>+40,000</b>원 · 365폰케어 <b>+20,000</b>원, LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 각 <b>+20,000</b>원). 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. DP 개봉 특판은 전시·개봉 단말기로 등급(A급 초기필름 부착 / B·C급 초기필름 없음 / 등급 미표기)이 모델별로 다르며, 단순변심 교환·반품·개통철회 불가로 보증·외관 상태를 1:1 확인 후 출고합니다. DP 개봉 특판의 요금제·부가서비스·회선 유지 조건은 각 상품 상세 시트에 표시합니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함(유치) 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 필수 부가서비스·보험은 <b>SKT</b> 필수 부가 마이스마트콜 · 보험 T 올케어플러스(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L · 보험 365폰케어(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험(모델별 상이 · D+95일 유지)입니다. 화면의 <b>부가서비스 · 보험 조건</b> 버튼에서 항목을 끄면 미가입 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 · T 올케어플러스 각 <b>+40,000</b>원, KT 필수팩 L <b>+100,000</b>원 · 365폰케어 <b>+40,000</b>원, LG U+ V컬러링 + 벨링콘텐츠팩 <b>+80,000</b>원 · 휴대폰 보험 <b>+30,000</b>원). 현금특판은 SKT T 올케어플러스 6(보험) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. DP 개봉 특판은 전시·개봉 단말기로 등급(A급 초기필름 부착 / B·C급 초기필름 없음 / 등급 미표기)이 모델별로 다르며, 단순변심 교환·반품·개통철회 불가로 보증·외관 상태를 1:1 확인 후 출고합니다. DP 개봉 특판의 요금제·부가서비스·회선 유지 조건은 각 상품 상세 시트에 표시합니다. 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -1013,7 +1029,7 @@ body.calc-open { overflow: hidden; }
 <div class="dock">
   <div class="dock-in">
     <a class="dock-btn call" href="tel:01081774544">전화 문의<small>010-8177-4544</small></a>
-    <a class="dock-btn kakao" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">문의하기<small>카카오톡 상담</small></a>
+    <a class="dock-btn kakao" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">문의하기<small>카카오톡 상담</small></a>
   </div>
 </div>
 
@@ -1026,7 +1042,7 @@ body.calc-open { overflow: hidden; }
 (function () {
   "use strict";
   /* 카카오톡 채널 문의 주소 — 바꿀 때는 이 값과 HTML의 data-kakao 링크 2곳(href)을 함께 교체 */
-  var KAKAO_URL = "https://open.kakao.com/o/snY9m6Si";
+  var KAKAO_URL = "https://pf.kakao.com/_exbveX";
   var D = window.MEKA_PUBLIC;
   var CARRIERS = D.carriers; // [{id,name,full}]
   var TYPE_LABEL = { MNP: "번호이동", CHG: "기기변경" };
@@ -1037,18 +1053,18 @@ body.calc-open { overflow: hidden; }
   var ADDON_POLICY = {
     SK: { services: "필수 부가 마이스마트콜 · 보험 T 올케어플러스 · 모델별 상이", keep: "당월 유지", keepLabel: "1차월",
       items: [
-        { id: "svc", kind: "부가서비스", name: "마이스마트콜", surcharge: 20000 },
-        { id: "ins", kind: "보험", name: "T 올케어플러스", surcharge: 20000 }
+        { id: "svc", kind: "부가서비스", name: "마이스마트콜", surcharge: 40000 },
+        { id: "ins", kind: "보험", name: "T 올케어플러스", surcharge: 40000 }
       ] },
     KT: { services: "필수 부가 필수팩 L · 보험 365폰케어 · 모델별 상이", keep: "M+3개월 유지", keepLabel: "1~4차월",
       items: [
-        { id: "svc", kind: "부가서비스", name: "필수팩 L", surcharge: 40000 },
-        { id: "ins", kind: "보험", name: "365폰케어", surcharge: 20000 }
+        { id: "svc", kind: "부가서비스", name: "필수팩 L", surcharge: 100000 },
+        { id: "ins", kind: "보험", name: "365폰케어", surcharge: 40000 }
       ] },
     LG: { services: "필수 부가 V컬러링 + 벨링콘텐츠팩 · 보험 휴대폰 보험 · 모델별 상이", keep: "D+95일 유지", keepLabel: "1~4차월",
       items: [
-        { id: "svc", kind: "부가서비스", name: "V컬러링 + 벨링콘텐츠팩", surcharge: 20000 },
-        { id: "ins", kind: "보험", name: "휴대폰 보험", surcharge: 20000 }
+        { id: "svc", kind: "부가서비스", name: "V컬러링 + 벨링콘텐츠팩", surcharge: 80000 },
+        { id: "ins", kind: "보험", name: "휴대폰 보험", surcharge: 30000 }
       ] }
   };
   function addonPolicyOf(cid) {
@@ -1057,10 +1073,10 @@ body.calc-open { overflow: hidden; }
 
   /* ── 부가서비스 · 보험 · 워치 동시 개통 조건 (화면 안에서만 쓰는 선택 상태) ──
      기본값: 부가서비스·보험 = 가입(ON) / 워치 동시 개통 = OFF
-     미가입 시 추가금은 12/29 17:30 통합 단가표의 항목별 금액을 기준으로 산정(표 금액 × 2):
-       SKT 마이스마트콜 · T 올케어플러스 = 각 10,000 → 각 20,000
-       KT 필수팩 L = 20,000 → 40,000 / 365폰케어 = 10,000 → 20,000
-       LG U+ V컬러링 + 벨링콘텐츠팩 · 휴대폰 보험 = 각 10,000 → 각 20,000 */
+     미가입 시 추가금 = 2 × (가입 시 추가 혜택 + 미가입 시 불이익) — 12/29 17:30 통합 단가표 기준:
+       SKT 마이스마트콜 3 · T 올케어+6 = 각 +1 / −1 → 합 2만 → 고객 화면 각 4만
+       KT 필수팩 L = +3 / −2 → 합 5만 → 10만 / 365폰케어 = +1 / −1 → 4만
+       LG U+ V컬러링+벨링 = +3 / −1 → 합 4만 → 8만 / 휴대폰 보험 = +0.5 / −1 → 합 1.5만 → 3만 */
   var WATCH_SUPPORT = 100000;
   var WATCH_NOTE = "KT·LG U+ 갤럭시 플래그십 고가요금제 기준 · 상세 조건 상담 확인";
   var WATCH_MODELS = {
@@ -1714,6 +1730,18 @@ body.calc-open { overflow: hidden; }
       }
     });
     if (condNotes.length) html += '<div class="mnote cond-note"><b>선택 조건 반영</b> ' + condNotes.join(" / ") + '</div>';
+    var mKind = modelPlanKind(m);
+    if (mKind === "low") {
+      var lowBits = CARRIERS.filter(function (c) { var pr = st.prices && st.prices[c.id]; return pr && (pr.MNP !== null || pr.CHG !== null); }).map(function (c) {
+        var lp = LOW_PLAN[c.id]; return c.name + " " + lp.name + " (" + lp.tag + " · 월 " + ease(lp.fee) + "원)";
+      });
+      html += '<div class="mnote low-note"><b>저가형 기준요금제</b> 이 모델은 고가 기준요금제가 아니라 ' + lowBits.join(" / ") + ' 기준으로 1~6차월이 적용돼요.</div>';
+    } else if (mKind === "kids") {
+      var kidsBits = CARRIERS.filter(function (c) { var pr = st.prices && st.prices[c.id]; return pr && (pr.MNP !== null || pr.CHG !== null); }).map(function (c) {
+        var kp = KIDS_PLAN[c.id]; return c.name + " " + kp.name + " (월 " + ease(kp.fee) + "원)";
+      });
+      html += '<div class="mnote low-note"><b>키즈 기준요금제</b> 이 모델은 키즈·청소년 기준요금제 ' + kidsBits.join(" / ") + ' 기준으로 1~6차월이 적용돼요.</div>';
+    }
     html += '<div class="mnote addon-note"><b>' + ADDON_NOTE + '</b></div>';
 
     // 메모 / 안내
@@ -1828,6 +1856,28 @@ body.calc-open { overflow: hidden; }
     KT: { MNP: 120000, CHG: 110000 },
     LG: { MNP: 115000, CHG: 115000 }
   };
+  /* ── 저가형(노란색) 6종 · 키즈 기준요금제 ──
+     저가형 6종: A37 · 퀀텀7 · 점프5 · 와이드9 · 버디5 · 점프4 → 통신사 저가형 기준요금제(55/61/47요금제)
+     키즈: 무너 2·3 등 키즈폰 → 키즈·청소년 기준요금제 (스마트초이스 2026-12-30 조회 기준) */
+  var LOW_PLAN = {
+    SK: { fee: 55000, name: "라이트 55", tag: "55요금제" },
+    KT: { fee: 61000, name: "베이직30GB", tag: "61요금제" },
+    LG: { fee: 47000, name: "데이터플랜9GB", tag: "47요금제" }
+  };
+  var KIDS_PLAN = {
+    SK: { fee: 28600, name: "5G ZEM플랜 베스트", tag: "키즈·ZEM" },
+    KT: { fee: 30800, name: "키즈28", tag: "키즈·청소년" },
+    LG: { fee: 22000, name: "키즈 22,000", tag: "무너 2·3 키즈 기준" }
+  };
+  var LOW_MODEL_CODES = { "SM-A376N": 1, "SM-A576S": 1, "SM-A276K": 1, "SM-M176S": 1, "SM-A176L": 1, "SM-M366K": 1 };
+  var LOW_MODEL_SLUGS = { "galaxy-a37": 1, "galaxy-quantum7": 1, "galaxy-jump5": 1, "galaxy-wide9": 1, "galaxy-buddy5": 1, "galaxy-jump4": 1 };
+  var KIDS_MODEL_RE = /ZEM|무너|키즈|포켓|포코|잼/i;
+  function modelPlanKind(m) {
+    if (!m) return "";
+    if (LOW_MODEL_CODES[m.model_code] || LOW_MODEL_SLUGS[m.slug]) return "low";
+    if (KIDS_MODEL_RE.test(String(m.name || "") + " " + String(m.name_en || "") + " " + String(m.model_code || ""))) return "kids";
+    return "";
+  }
   var PLAN2_CHIPS = [33000, 45000, 55000, 69000, 89000];
   var PLAN2_DEFAULT = 55000;
   var calcRoot = document.getElementById("calcRoot");
@@ -1975,7 +2025,7 @@ body.calc-open { overflow: hidden; }
     plan1: 109000, plan2: PLAN2_DEFAULT,
     welfareCat: "none", welfareManual: 0, bundle: 0, bundleOpt: "", pay: "INSTALL"
   };
-  function baselinePlan1(cid, type) { return planDefaultFor(cid, type); }
+  function baselinePlan1(cid, type) { return planDefaultFor(cid, type, calc.slug); }
   function welfareCatOf(id) {
     for (var i = 0; i < WELFARE_CATS.length; i++) if (WELFARE_CATS[i].id === id) return WELFARE_CATS[i];
     return WELFARE_CATS[0];
@@ -2062,7 +2112,10 @@ body.calc-open { overflow: hidden; }
     if (n === 0) return zeroLabel || "무료";
     return ease(n) + "원";
   }
-  function planDefaultFor(cid, type) {
+  function planDefaultFor(cid, type, slug) {
+    var kind = modelPlanKind(slug ? modelBySlug(slug) : null);
+    if (kind === "low" && LOW_PLAN[cid]) return LOW_PLAN[cid].fee;
+    if (kind === "kids" && KIDS_PLAN[cid]) return KIDS_PLAN[cid].fee;
     var c = PLAN_DEFAULT[cid];
     if (!c) return 109000;
     return c[type] !== undefined ? c[type] : c.MNP;
@@ -2110,7 +2163,7 @@ body.calc-open { overflow: hidden; }
     calc.carrier = best.carrier;
     calc.type = best.type;
     calc.support = "PUB";
-    calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+    calc.plan1 = planDefaultFor(calc.carrier, calc.type, calc.slug);
     calc.plan2 = PLAN2_DEFAULT;
     calc.welfareCat = "none";
     calc.welfareManual = 0;
@@ -2305,9 +2358,25 @@ body.calc-open { overflow: hidden; }
     html += '<p class="rc-fine">부가서비스 월 요금은 상품 구성에 따라 달라지며 상담 시 안내합니다. 가입하지 않은 항목은 미가입 추가금이 가격에 반영됩니다.</p></div>';
 
     // 3. 1~6차월 유지 요금제 — 통신사 정책 기준 요금제로 고정 (임의 하향 불가)
-    html += '<div class="rc-sec"><div class="rc-lbl">1~6차월 유지 요금제 <span class="rc-chk">기준 요금제 고정</span></div>';
-    html += '<div class="rc-lock"><b>기준 요금제 고정 · 월 ' + ease(c.plan1) + '원 (1~6차월 유지 조건)</b><span>' + calcCarrierName(calc.carrier) + ' ' + TYPE_LABEL[calc.type] + ' 개통 기준 · D+187일 유지</span></div>';
-    html += '<p class="rc-fine">더 낮은 요금제로 처음부터 개통 시 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요.</p>';
+    //    저가형 6종 = 저가형 기준요금제(55/61/47), 키즈폰 = 키즈·청소년 기준요금제로 잠금
+    var pKind = modelPlanKind(m);
+    var lowPlanC = LOW_PLAN[calc.carrier], kidsPlanC = KIDS_PLAN[calc.carrier];
+    var lockChk = '기준 요금제 고정';
+    var lockTitle = '기준 요금제 고정 · 월 ' + ease(c.plan1) + '원 (1~6차월 유지 조건)';
+    var lockNote = '더 낮은 요금제로 처음부터 개통 시 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요.';
+    if (pKind === 'low' && lowPlanC) {
+      lockChk = '저가형 기준 요금제 고정';
+      lockTitle = '저가형 기준 요금제 · ' + lowPlanC.name + ' (' + lowPlanC.tag + ') · 월 ' + ease(c.plan1) + '원 (1~6차월 유지 조건)';
+      lockNote = '저가형 모델은 고가 기준요금제가 아니라 통신사 저가형 기준요금제로 1~6차월이 고정돼요. 더 낮은 요금제로 처음부터 개통 시 지원금·조건이 달라져 1:1 상담으로 정확히 안내드려요.';
+    } else if (pKind === 'kids' && kidsPlanC) {
+      lockChk = '키즈 기준 요금제 고정';
+      lockTitle = '키즈 기준 요금제 · ' + kidsPlanC.name + ' · 월 ' + ease(c.plan1) + '원 (1~6차월 유지 조건)';
+      lockNote = '키즈폰은 통신사 키즈·청소년 기준요금제로 1~6차월이 고정돼요. 세부 요금제와 조건은 1:1 상담으로 확인해 주세요.';
+    }
+    html += '<div class="rc-sec"><div class="rc-lbl">1~6차월 유지 요금제 <span class="rc-chk">' + lockChk + '</span></div>';
+    html += '<div class="rc-lock"><b>' + lockTitle + '</b><span>' + calcCarrierName(calc.carrier) + ' ' + TYPE_LABEL[calc.type] + ' 개통 기준 · D+187일 유지</span></div>';
+    html += '<p class="rc-fine">' + lockNote + '</p>';
+    html += '<p class="rc-fine rc-kids-ref"><b>키즈·청소년 기준요금제</b> SKT 5G ZEM플랜 베스트 ' + ease(28600) + '원 / KT 키즈20 ' + ease(22000) + '원~키즈38 ' + ease(41800) + '원 / LG U+ 키즈 ' + ease(22000) + '원(무너 2·3)</p>';
     html += '<a class="rc-consult-link" data-kakao href="' + KAKAO_URL + '" target="_blank" rel="noopener">하위 요금제 상담</a></div>';
 
     // 4. 7차월~ 변경 요금제 — 유지기간 후에는 자유롭게 선택
@@ -2368,7 +2437,7 @@ body.calc-open { overflow: hidden; }
     // 8. 상담 연결
     html += '<div class="rc-actions">' +
             '<a class="tel" href="tel:01081774544">전화 문의</a>' +
-            '<a class="kk" data-kakao href="https://open.kakao.com/o/snY9m6Si" target="_blank" rel="noopener">이 조건 문의하기</a>' +
+            '<a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">이 조건 문의하기</a>' +
             '</div>';
     html += '</section>';
     return html;
@@ -2432,7 +2501,7 @@ body.calc-open { overflow: hidden; }
       if (!opts3.offers[calc.carrier][v].ok) return;
       if (v === calc.type) return;
       calc.type = v;
-      calc.plan1 = planDefaultFor(calc.carrier, calc.type);
+      calc.plan1 = planDefaultFor(calc.carrier, calc.type, calc.slug);
       syncBundleFromOpt();
       renderCalc();
       return;
