@@ -73,6 +73,13 @@ a { color: inherit; }
   padding: 5px 10px; border-radius: 999px; white-space: nowrap;
 }
 
+/* ── 상단 보안 안내 바 (매월 1일 주소 갱신 · 슬림 골드 라인) ── */
+.notice-bar { border-bottom: 1px solid rgba(201,162,77,.30); background: linear-gradient(90deg, rgba(201,162,77,.12) 0%, rgba(201,162,77,.04) 50%, rgba(201,162,77,.12) 100%); }
+.notice-bar .wrap { padding-top: 7px; padding-bottom: 7px; }
+.notice-line { margin: 0; display: flex; align-items: flex-start; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+.notice-line b { flex: 0 0 auto; color: var(--gold-soft); font-weight: 800; }
+@media (max-width: 420px) { .notice-line { font-size: 11px; } }
+
 /* ── 히어로 ── */
 .hero { padding: 20px 0 8px; }
 .hero-sign {
@@ -824,6 +831,16 @@ body.calc-open { overflow: hidden; }
 .lk-seon b { color: var(--gold-soft); font-weight: 800; font-size: 13.5px; }
 .lk-seon i { font-style: normal; color: var(--line); margin: 0 3px; }
 .lk-note { padding: 0 14px 12px; font-size: 11.5px; color: var(--ink-mute); line-height: 1.45; word-break: keep-all; }
+/* ── 키즈폰 패키지 구성품 (통신사 출시 자료 검증) ── */
+.lk-pkg { margin: 0 14px 12px; padding: 10px 12px 9px; border-radius: 12px; border: 1px solid rgba(201,162,77,.46); background: linear-gradient(155deg, rgba(201,162,77,.16) 0%, rgba(24,22,18,.72) 48%, rgba(0,0,0,.30) 100%); min-width: 0; }
+.lk-pkg-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.lk-pkg-t { font-size: 12.5px; font-weight: 800; color: var(--gold-soft); letter-spacing: -.01em; line-height: 1.2; }
+.lk-pkg-c { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--gold); border: 1px solid rgba(201,162,77,.45); background: rgba(0,0,0,.28); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.lk-pkg-tags { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.lk-tag { display: inline-block; max-width: 100%; font-size: 11.5px; font-weight: 700; color: #f5e9c9; background: rgba(17,16,20,.78); border: 1px solid rgba(201,162,77,.34); border-radius: 8px; padding: 4px 8px; line-height: 1.35; word-break: keep-all; }
+.lk-pkg-x { margin-top: 7px; font-size: 11px; font-weight: 600; color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+.lk-pkg-x b { color: var(--gold); font-weight: 800; margin-right: 4px; }
+.lk-pkg-disc { margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(201,162,77,.28); font-size: 10.5px; font-weight: 600; color: var(--ink-mute); line-height: 1.45; word-break: keep-all; }
 
 
 /* ── 상단 빠른 이동 탭 (고객 공개 섹션 · 렌탈 카탈로그 외부 링크) ── */
@@ -895,7 +912,7 @@ body.calc-open { overflow: hidden; }
 
 </style>
 
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
 <meta name="google-site-verification" content="m7jnrtu40Yr_bYezimMfV9lxFEPbiW6YlpH_fLjnbIk" />
 <meta name="description" content="인천 부평 갈산역 도보 7분 · 메카폰 인천갈산점(SKT·KT·LG U+) 오늘의 휴대폰 시세 · 일요일 11~17시 영업 · 무료 주차 · 카페형 상담 공간 · 인터넷·TV·알뜰폰·생활 렌탈 상담" />
 <meta name="theme-color" content="#141414" />
@@ -1156,6 +1173,10 @@ body.calc-open { overflow: hidden; }
     </div>
   </nav>
 </header>
+
+<div class="notice-bar" role="note" aria-label="보안 안내">
+  <div class="wrap"><p class="notice-line">🔒 <b>보안 안내</b> · 매월 1일 새로운 시세표 주소가 발급됩니다. 만료 시 당근 단골·카카오 채널에서 새 링크를 요청해 주세요.</p></div>
+</div>
 
 <main>
   <section class="hero">
@@ -1994,6 +2015,20 @@ body.calc-open { overflow: hidden; }
          ' <i>·</i> <small class="lk-seon-k">번호이동</small> ' + ((b !== null && b !== undefined) ? '<b class="num">' + ease(b) + '원</b>' : '<b class="consult">상담 문의</b>') + '</div>';
     return h;
   }
+  function ltePkgHtml(it) {
+    var p = it && it.pkg;
+    if (!p || !p.items || !p.items.length) return "";
+    var h = '<div class="lk-pkg">' +
+            '<div class="lk-pkg-h"><span class="lk-pkg-t">🎁 패키지 구성품</span>' +
+            '<span class="lk-pkg-c">기본 ' + p.items.length + '종</span></div>' +
+            '<div class="lk-pkg-tags">' + p.items.map(function (x) { return '<span class="lk-tag">' + x + '</span>'; }).join("") + '</div>';
+    if (p.perks && p.perks.length) h += '<div class="lk-pkg-x"><b>콘텐츠 혜택</b>' + p.perks.join(" · ") + '</div>';
+    if (p.gift) h += '<div class="lk-pkg-x"><b>사은품</b>' + p.gift + '</div>';
+    if (p.note) h += '<div class="lk-pkg-x"><b>참고</b>' + p.note + '</div>';
+    h += '<div class="lk-pkg-disc">구성품은 출시·재고 시점에 따라 달라질 수 있으며 방문 전 확인해 주세요.</div>';
+    h += '</div>';
+    return h;
+  }
   function lteCardHtml(it) {
     var h = '<article class="lk-card" data-lte="' + it.id + '">';
     h += '<div class="lk-top"><span class="lk-pill car ' + it.carrier + '">' + (it.carrier === "SK" ? "SKT" : it.carrier === "KT" ? "KT" : "LG U+") + '</span>' +
@@ -2007,6 +2042,7 @@ body.calc-open { overflow: hidden; }
          '<div class="lk-msrp">출고가 <b class="num">' + ease(it.msrp) + '원</b></div></div></div>';
     h += '<div class="lk-prices">' + ltePriceCellHtml("010신규", it.new_price, it.msrp) + ltePriceCellHtml("번호이동", it.mnp_price, it.msrp) + '</div>';
     h += lteSeonHtml(it);
+    h += ltePkgHtml(it);
     if (it.note) h += '<div class="lk-note">' + it.note + '</div>';
     h += '</article>';
     return h;

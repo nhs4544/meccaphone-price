@@ -1,6 +1,6 @@
 # robots.txt — 메카폰 인천갈산점 고객 시세표
 # https://nhs4544.github.io/meccaphone-price/
-# 검색 엔진과 AI 검색(ChatGPT·Perplexity·Gemini 등)의 공개 페이지 수집·인용을 허용합니다.
+# 검색 엔진은 수집 허용(noindex 메타 확인용) · AI 검색 크롤러는 차단합니다.
 
 User-agent: *
 Allow: /
@@ -21,25 +21,25 @@ User-agent: Daum
 Allow: /
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: OAI-SearchBot
-Allow: /
+Disallow: /
 
 User-agent: ChatGPT-User
-Allow: /
+Disallow: /
 
 User-agent: OAI-AdsBot
 Allow: /
 
 User-agent: PerplexityBot
-Allow: /
+Disallow: /
 
 User-agent: Perplexity-User
 Allow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -49,5 +49,3 @@ Allow: /
 
 User-agent: Applebot
 Allow: /
-
-Sitemap: https://nhs4544.github.io/meccaphone-price/sitemap.xml
