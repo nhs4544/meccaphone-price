@@ -375,6 +375,12 @@ body.cs-open { overflow: hidden; }
   font-size: 13.5px; font-weight: 700; white-space: nowrap;
 }
 .chip.on { background: var(--red); border-color: var(--red); color: #fff; }
+.filter-note {
+  margin: 0 0 12px; padding: 11px 14px; border-radius: 12px;
+  background: rgba(201,162,77,.10); border: 1px solid rgba(201,162,77,.35);
+  color: var(--ink-soft); font-size: 13px; line-height: 1.55; word-break: keep-all;
+}
+.filter-note b { color: var(--gold-soft); font-weight: 800; margin-right: 4px; }
 .search {
   display: flex; align-items: center; gap: 8px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; min-height: 46px;
@@ -1165,6 +1171,8 @@ body.calc-open { overflow: hidden; }
           <span><i></i>일요일 11~17시 영업</span>
           <span><i></i>무료 주차</span>
           <span class="red"><i></i>카페형 상담 공간</span>
+          <span><i></i>중고폰 위탁판매</span>
+          <span><i></i>자급제폰 구매 가능</span>
           <a class="trust-cert" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&amp;YN=1" target="_blank" rel="noopener noreferrer"><img src="imgs/precon-cert-badge.jpg" alt="한국통신판매협회 사전승낙서 발급 배지 — 오프라인판매점 · 휴대폰성지메카폰인천갈산점" width="30" height="30" loading="lazy" /><b>사전승낙서 조회 (PRE0000204953)</b></a>
         </div>
         <div class="hero-cta">
@@ -1265,6 +1273,7 @@ body.calc-open { overflow: hidden; }
           <input id="search" type="search" placeholder="모델명 검색 (예: S26, 아이폰, A37)" autocomplete="off" />
         </label>
       </div>
+      <div class="filter-note" id="filterNote" hidden></div>
       <div class="models" id="models"></div>
       <div class="empty" id="empty" hidden>검색 결과가 없어요. 모델명을 다시 확인해 주세요.</div>
     </div>
@@ -2325,11 +2334,43 @@ body.calc-open { overflow: hidden; }
   window.__MEKA_DP__ = { open: openDp, close: closeDp, list: DP, sheetHtml: dpSheetHtml, cardHtml: dpCardHtml };
 
   /* ── 필터 칩 ── */
+  var KIDS_FILTER_RE = /ZEM|무너|키즈|포켓|포코|주\uB2C8\uC5B4|잼/i;
+  function isKidsModel(m) {
+    var hay = String(m.name || "") + " " + String(m.name_en || "") + " " + String(m.model_code || "");
+    if (KIDS_FILTER_RE.test(hay)) return true;
+    if (m.kind === "kids" || m.category === "kids") return true;
+    return !!(m.tier_label && String(m.tier_label).indexOf("키즈") >= 0);
+  }
+  function kidsLteItems() {
+    return LTE.filter(function (x) {
+      return x.kind === "kids" || KIDS_FILTER_RE.test(String(x.name || "") + " " + String(x.name_en || ""));
+    });
+  }
+  function storageHasBenefit(st) {
+    return !!(st && ((st.benefit_cells && st.benefit_cells.length) || st.benefit_ok === true));
+  }
+  function modelHasBenefit(m) {
+    if (m.benefit_ok === true) return true;
+    for (var i = 0; i < m.storages.length; i++) if (storageHasBenefit(m.storages[i])) return true;
+    return false;
+  }
+  function benefitLteItems() {
+    return LTE.filter(function (x) {
+      return x.benefit_ok === true || (x.benefit_cells && x.benefit_cells.length > 0);
+    });
+  }
+  function filterNoteHtml() {
+    if (ui.filter === "benefit") return '<b>혜택폰</b> 오늘 기준 혜택이 가장 큰 상담 대상 모델이에요. 정확한 조건은 카톡으로 안내해 드립니다.';
+    if (ui.filter === "kids") return '<b>키즈폰</b> 키즈·청소년 요금제 기준으로 상담하는 키즈폰 모델이에요. 자세한 조건은 1:1 상담으로 안내해 드립니다.';
+    return "";
+  }
   var FILTERS = [
     { id: "all", label: "전체", test: function () { return true; } },
     { id: "samsung", label: "삼성", test: function (m) { return m.brand.indexOf("삼성") >= 0; } },
     { id: "apple", label: "Apple", test: function (m) { return m.brand === "Apple"; } },
     { id: "flagship", label: "플래그십", test: function (m) { return m.tier === "flagship"; } },
+    { id: "kids", label: "키즈폰", test: function (m) { return isKidsModel(m); } },
+    { id: "benefit", label: "혜택폰", test: function (m) { return modelHasBenefit(m); } },
     { id: "foldable", label: "폴더블", test: function (m) { return m.tier === "foldable" || m.slug === "iphone-duo"; } },
     { id: "fe", label: "FE", test: function (m) { return m.tier === "fe"; } },
     { id: "value", label: "가성비", test: function (m) { return m.tier === "mid" || m.tier === "entry"; } }
@@ -2495,11 +2536,44 @@ body.calc-open { overflow: hidden; }
     });
   }
 
+  function lteMatchesSearch(it, q) {
+    if (!q) return true;
+    return (String(it.name || "") + " " + String(it.name_en || "") + " " + String(it.model_code || "")).toLowerCase().indexOf(q) >= 0;
+  }
   function renderModels() {
     var box = document.getElementById("models");
     var list = visibleModels();
-    document.getElementById("empty").hidden = list.length > 0;
-    box.innerHTML = list.map(cardHtml).join("");
+    var q = ui.search.trim().toLowerCase();
+    var extra = [];
+    if (ui.filter === "kids") {
+      extra = kidsLteItems().filter(function (it) { return lteMatchesSearch(it, q); });
+    } else if (ui.filter === "benefit") {
+      extra = benefitLteItems().filter(function (it) { return lteMatchesSearch(it, q); });
+      // 선택된 저장용량에 혜택 셀이 없으면 혜택 셀이 있는 저장용량을 먼저 보여준다
+      list.forEach(function (m) {
+        if (storageHasBenefit(storageOf(m))) return;
+        for (var i = 0; i < m.storages.length; i++) {
+          if (storageHasBenefit(m.storages[i])) { ui.storage[m.slug] = m.storages[i].gb; break; }
+        }
+      });
+    }
+    var total = list.length + extra.length;
+    var empty = document.getElementById("empty");
+    empty.hidden = total > 0;
+    empty.textContent = total > 0
+      ? "검색 결과가 없어요. 모델명을 다시 확인해 주세요."
+      : (ui.filter === "benefit"
+        ? "오늘 기준 혜택이 가장 큰 상담 대상 모델이 아직 없어요. 새 정책이 반영되면 자동으로 업데이트됩니다."
+        : (ui.filter === "kids"
+          ? "등록된 키즈폰 모델이 아직 없어요. 새 정책이 반영되면 자동으로 업데이트됩니다."
+          : "검색 결과가 없어요. 모델명을 다시 확인해 주세요."));
+    var note = document.getElementById("filterNote");
+    if (note) {
+      var nh = filterNoteHtml();
+      note.innerHTML = nh;
+      note.hidden = !nh;
+    }
+    box.innerHTML = list.map(cardHtml).join("") + extra.map(lteCardHtml).join("");
     ui.cardEls = {};
     box.querySelectorAll(".mcard").forEach(function (el) {
       ui.cardEls[el.getAttribute("data-slug")] = el;
@@ -3358,6 +3432,15 @@ body.calc-open { overflow: hidden; }
     lteHtml: function () { return document.getElementById("lteKids").innerHTML; }
   };
   window.__MEKA_LTE__ = { list: LTE, render: renderLteKids, cardHtml: lteCardHtml, planLabel: ltePlanLabel };
+  window.__MEKA_FILTER__ = {
+    list: function () { return FILTERS.map(function (f) { return { id: f.id, label: f.label }; }); },
+    get: function () { return ui.filter; },
+    set: function (id) { ui.filter = id; ui.search = ""; renderChips(); renderModels(); },
+    visible: function () { return visibleModels().map(function (m) { return m.slug; }); },
+    kidsLte: function () { return kidsLteItems().map(function (x) { return x.id; }); },
+    benefitLte: function () { return benefitLteItems().map(function (x) { return x.id; }); },
+    note: function () { return document.getElementById("filterNote").innerHTML; }
+  };
 
   /* ── 초기화 ── */
   document.getElementById("search").addEventListener("input", function (e) {
