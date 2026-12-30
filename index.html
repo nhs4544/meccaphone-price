@@ -545,6 +545,33 @@ body.cs-open { overflow: hidden; }
 .foot-info { margin-top: 14px; font-size: 12px; color: var(--ink-mute); display: grid; gap: 3px; }
 .foot-info b { color: var(--ink-soft); font-weight: 700; }
 
+/* ── 하단 매장 안내 + 보통생활 보험 점검 카드 (2026-12-30) ── */
+.foot-grid { margin-top: 14px; display: grid; gap: 14px; }
+.foot-grid .foot-info { margin-top: 0; }
+.ins-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px;
+  padding: 14px 16px; border-radius: 16px;
+  background: #1a1a1e;
+  border: 1px solid rgba(201,162,77,.55);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  min-width: 0;
+}
+.ins-logo { flex: 0 0 auto; width: 62px; height: 62px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(201,162,77,.55); background: #1a1a1e; }
+.ins-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ins-body { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; }
+.ins-tag { justify-self: start; display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(201,162,77,.6); color: var(--gold-soft); font-size: 11px; font-weight: 700; letter-spacing: -.01em; line-height: 1.5; white-space: nowrap; }
+.ins-title { margin: 0; font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1.25; }
+.ins-sub { margin: 0; font-size: 12px; color: var(--ink-soft); line-height: 1.45; word-break: keep-all; }
+.ins-note { margin: 0; font-size: 11px; color: var(--ink-mute); line-height: 1.45; word-break: keep-all; }
+.ins-btn { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--gold); color: var(--gold-ink); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.ins-btn:hover, .ins-btn:focus-visible { background: var(--gold-soft); }
+@media (min-width: 768px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: start; gap: 20px; }
+}
+@media (max-width: 767px) {
+  .ins-btn { flex: 1 1 100%; margin-left: 0; }
+}
+
 /* ── 개통 기준 요금제 안내 (하단 고지) ── */
 .plan-basis { border: 1px solid rgba(201,162,77,.45); background: rgba(201,162,77,.07); border-radius: 14px; padding: 12px 14px; margin: 0 0 16px; }
 .plan-basis .pb-title { font-size: 13px; font-weight: 800; color: var(--gold-soft); letter-spacing: -.01em; }
@@ -1087,10 +1114,10 @@ body.calc-open { overflow: hidden; }
         },
         {
           "@type": "Question",
-          "name": "오늘 휴대폰 시세와 조건은 어디서 확인하나요?",
+          "name": "오늘 휴대폰 시세표는 어떻게 받아볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "메카폰 인천갈산점 고객 시세표(https://nhs4544.github.io/meccaphone-price/)에서 SKT·KT·LG U+ 통신사별, 번호이동·기기변경별 기준 금액을 확인할 수 있습니다. 표시 금액은 2026-12-30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 달라질 수 있으므로 방문 전 전화 010-8177-4544 또는 카카오채널(https://pf.kakao.com/_exbveX)로 최종 조건을 확인해 주세요."
+            "text": "자체 시세표는 매일 업데이트되며, 단골설정(당근) 또는 카카오채널 친구추가 후 요청하시면 링크로 안내드립니다. 표시 금액은 2026-12-30 단가표 기준이며 통신사 정책·재고·개통 시점에 따라 달라질 수 있으므로 방문 전 전화 010-8177-4544 또는 카카오채널(https://pf.kakao.com/_exbveX)로 최종 조건을 확인해 주세요."
           }
         }
       ]
@@ -1148,11 +1175,11 @@ body.calc-open { overflow: hidden; }
       <div class="hero-gallery">
         <div class="gallery">
           <figure class="gal-ext">
-            <img src="store-exterior.jpg" alt="메카폰 인천갈산점 매장 외관 — 메카폰 간판과 kt · LG U+ 안내가 보이는 매장 전면" loading="lazy" width="1200" height="746" />
+            <img src="store-exterior.jpg?v=1230b" alt="메카폰 인천갈산점 매장 외관 — 메카폰 간판과 kt · LG U+ 안내가 보이는 매장 전면" loading="lazy" width="1280" height="880" />
             <figcaption>메카폰 인천갈산점 외관 · kt · LG U+</figcaption>
           </figure>
           <figure>
-            <img src="store-interior.jpg" alt="메카폰 인천갈산점 카페형 상담 공간 — 튤립이 놓인 원형 테이블과 셀프 커피바" loading="lazy" width="1100" height="759" />
+            <img src="store-interior.jpg?v=1230b" alt="메카폰 인천갈산점 카페형 상담 공간 — 튤립이 놓인 원형 테이블과 셀프 커피바" loading="lazy" width="1100" height="759" />
             <figcaption>카페형 상담 공간 · 무료 주차</figcaption>
           </figure>
         </div>
@@ -1649,12 +1676,24 @@ body.calc-open { overflow: hidden; }
 
       <p class="notice">※ 단말기·요금제 조건은 통신사 정책, 가입유형 및 시점에 따라 달라집니다.</p>
 
-      <div class="foot-info">
-        <div><b>메카폰 인천갈산점(보통생활)</b></div>
-        <div><b>주소</b> 인천 부평구 주부토로 223 금강프라자 105호</div>
-        <div><b>영업시간</b> 월~토 10:30~20:00 / 일요일 11:00~17:00 / 공휴일 휴무</div>
-        <div><b>주차</b> 무료 주차 가능</div>
-        <div><b>연락처</b> 010-8177-4544</div>
+      <div class="foot-grid">
+        <div class="foot-info">
+          <div><b>메카폰 인천갈산점(보통생활)</b></div>
+          <div><b>주소</b> 인천 부평구 주부토로 223 금강프라자 105호</div>
+          <div><b>영업시간</b> 월~토 10:30~20:00 / 일요일 11:00~17:00 / 공휴일 휴무</div>
+          <div><b>주차</b> 무료 주차 가능</div>
+          <div><b>연락처</b> 010-8177-4544</div>
+        </div>
+        <aside class="ins-card" aria-label="보통생활 보험 점검 상담">
+          <div class="ins-logo"><img src="botong-logo.jpg" alt="보통생활 로고" width="62" height="62" loading="lazy" /></div>
+          <div class="ins-body">
+            <span class="ins-tag">인카금융서비스 · 남혜선</span>
+            <p class="ins-title">내 보험 한 번에 점검하기</p>
+            <p class="ins-sub">보장 중복·공백 확인 · 보험금 청구 상담</p>
+            <p class="ins-note">휴대폰·렌탈 상담 시 커피 한 잔 하며 편하게 봐드려요.</p>
+          </div>
+          <a class="ins-btn" href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">1:1 상담 →</a>
+        </aside>
       </div>
     </div>
   </section>
