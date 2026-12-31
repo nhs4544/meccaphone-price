@@ -1031,6 +1031,132 @@ body.calc-open { overflow: hidden; }
 .rc-jagbtn { grid-column: 1 / -1; min-height: 46px; border-radius: 12px; background: rgba(201,162,77,.12); border: 1px solid rgba(201,162,77,.45); color: var(--rc-gold-soft); font-size: 13.5px; font-weight: 800; }
 @media (max-width: 420px) { .jg-lbl { flex-basis: 64px; font-size: 11.5px; } }
 
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-31 · 하단 4탭 앱 레이아웃 (특가 · 시세표 · 자급제 · 안내)
+   긴 스크롤 한 줄기를 없애고 한 번에 한 탭만 보여준다.
+   ────────────────────────────────────────────────────────────── */
+[hidden] { display: none !important; }
+/* sticky 필터가 동작하려면 html·body 의 overflow-x 가 스크롤 컨테이너가 아니어야 한다(hidden 대신 clip) */
+html, body { overflow-x: clip; }
+:root { --tb: 50px; }
+body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+
+/* ── 상단 바 (로고·상호 + 전화/카톡) ── */
+.topbar .wrap { padding-top: 8px; padding-bottom: 8px; }
+.brand-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.top-act { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.tact { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.tact svg { flex: 0 0 auto; }
+.tact.call { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(217,31,38,.35); }
+.tact.kk { background: #fee500; color: #191600; }
+.tact:active { transform: translateY(1px); }
+@media (max-width: 379px) {
+  .tact { padding: 0; width: 38px; }
+  .tact span { display: none; }
+  .brand b { font-size: 14px; }
+  .brand span { font-size: 10.5px; }
+}
+
+/* ── 하단 4탭 내비게이션 ── */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(14,14,16,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.tbtn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 62px; border: 0; background: none; color: var(--ink-mute); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+.tbtn .ti { font-size: 19px; line-height: 1; opacity: .6; filter: grayscale(60%); }
+.tbtn .tl { line-height: 1.1; }
+.tbtn:active { background: rgba(255,255,255,.05); }
+.tbtn.on { color: var(--ink); }
+.tbtn.on .ti { opacity: 1; filter: none; }
+.tbtn.on .tl { color: var(--gold-soft); }
+.tbtn.on::before { content: ""; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); width: 36px; height: 3px; border-radius: 0 0 3px 3px; background: var(--red); box-shadow: 0 0 14px rgba(217,31,38,.85); }
+
+/* ── 탭 패널 ── */
+.tabpanel { display: block; margin-top: 0; }
+.tp-group { margin-top: 0; }
+.tabpanel > section:first-child { margin-top: 0; }
+.tabpanel > .compliance:last-child { margin-bottom: 0; }
+#panel-deals #today { margin-top: 20px; }
+#gallery .gallery { margin-top: 0; }
+
+/* ── 특가 탭 히어로 (콤팩트) ── */
+.hero-c { padding: 14px 0 2px; }
+.hero-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hero-date { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--gold-soft); border: 1px solid rgba(201,162,77,.45); background: rgba(201,162,77,.10); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.hero-c h1 { margin: 0 0 2px; font-size: clamp(28px, 8vw, 44px); line-height: 1.08; letter-spacing: -.045em; font-weight: 800; color: #fff; }
+.hero-c h1 em { font-style: normal; color: var(--red); text-shadow: 0 0 22px rgba(217,31,38,.45); }
+.hero-c .hook { margin: 4px 0 0; font-size: clamp(15.5px, 4.2vw, 20px); font-weight: 700; color: var(--ink-soft); letter-spacing: -.02em; }
+.hero-c .hook b { color: var(--gold-soft); }
+.hero-c .subline { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-mute); }
+.hero-c .trust { margin-top: 10px; gap: 6px; }
+.hero-c .trust span { font-size: 12px; padding: 6px 10px; gap: 5px; }
+.qbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.qbtn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 62px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(217,31,38,.55); background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); color: #fff; box-shadow: 0 8px 20px rgba(217,31,38,.28); text-align: left; }
+.qbtn.alt { border-color: rgba(201,162,77,.55); background: linear-gradient(135deg, #2b2618 0%, #1e1c16 100%); color: var(--gold-soft); box-shadow: none; }
+.qbtn b { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.qbtn span { font-size: 11px; font-weight: 700; opacity: .88; line-height: 1.3; }
+.qbtn:active { transform: translateY(1px); }
+@media (min-width: 760px) { .qbtns { max-width: 560px; } }
+
+/* ── 시세표 탭 · 상단 고정 필터 ── */
+.cat-sticky { position: sticky; top: var(--tb, 50px); z-index: 20; background: rgba(20,20,20,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); padding: 8px 0; margin-bottom: 10px; }
+.cat-sticky .tools { margin: 0; gap: 6px; }
+.cat-sticky .search { min-height: 40px; padding: 0 10px; }
+.cat-sticky .search input { height: 38px; font-size: 14px; }
+.cat-sticky .chip { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
+.seg-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+.seg-row::-webkit-scrollbar { display: none; }
+.seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); flex: 0 0 auto; }
+.seg button { border: 0; background: none; color: var(--ink-mute); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; min-height: 30px; letter-spacing: -.01em; }
+.seg button.on { background: var(--ink); color: #141414; }
+.seg button.on[data-fcar="SK"] { background: #e2232a; color: #fff; }
+.seg button.on[data-fcar="KT"] { background: #6b6b74; color: #fff; }
+.seg button.on[data-fcar="LG"] { background: #c2185b; color: #fff; }
+.cat-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 2px 8px; }
+.cat-title b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.cat-title small { font-size: 11.5px; font-weight: 700; color: var(--ink-mute); }
+.pgrid.one .pg-head, .pgrid.one .pg-row { grid-template-columns: 72px 1fr; }
+
+/* ── 접이식 세부 안내 (details.fold) ── */
+.fold { margin-top: 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #17171a; }
+.fold + .fold { margin-top: -1px; }
+.fold-sum { display: block; list-style: none; cursor: pointer; }
+.fold-sum::-webkit-details-marker { display: none; }
+.fold-sum-in { display: flex; align-items: center; gap: 10px; min-height: 58px; padding-top: 10px; padding-bottom: 10px; }
+.fold-ico { font-size: 18px; flex: 0 0 auto; line-height: 1; }
+.fold-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fold-t b { font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.3; }
+.fold-t small { font-size: 11.5px; font-weight: 700; color: var(--ink-mute); line-height: 1.35; }
+.fold-chev { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: var(--panel-2); border: 1px solid var(--line); position: relative; }
+.fold-chev::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--gold-soft); border-bottom: 2px solid var(--gold-soft); transform: translate(-50%, -70%) rotate(45deg); transition: transform .18s ease; }
+.fold[open] .fold-chev::before { transform: translate(-50%, -20%) rotate(-135deg); }
+.fold[open] { background: #151518; }
+.fold-body { padding: 2px 0 16px; }
+.fold-body section { margin-top: 0; }
+.fold-body .sec-sub:first-child, .fold-body .sec-sub.fold-lead { margin-top: 0; }
+.fold-lead { margin: 4px 0 12px !important; }
+
+/* ── 안내 탭 · 문의 채널 / 홈 화면에 추가 ── */
+.chan-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 720px) { .chan-grid { grid-template-columns: 1fr 1fr; } }
+.chan { display: flex; flex-direction: column; gap: 2px; padding: 13px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; min-width: 0; }
+.chan b { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+.chan b::after { content: " ↗"; font-size: 11px; opacity: .7; }
+.chan span { font-size: 12px; color: var(--ink-soft); font-weight: 600; line-height: 1.45; word-break: keep-all; }
+.chan.kk b { color: #fee500; }
+.chan.dg b { color: #ff8a3d; }
+.chan.hm b { color: var(--gold-soft); }
+.chan:active { opacity: .85; }
+.chan-cert { margin-top: 12px; }
+.install-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.ic-lead { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; word-break: keep-all; }
+.ic-lead b { color: var(--gold-soft); }
+.ic-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: ic; }
+.ic-steps li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+.ic-steps li::before { counter-increment: ic; content: counter(ic); width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.ic-steps li b { display: block; color: var(--ink); font-weight: 800; font-size: 13px; }
+.ic-steps li span { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; word-break: keep-all; }
+.ic-steps li span b { display: inline; color: var(--gold-soft); font-size: 12.5px; }
+.ic-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-mute); line-height: 1.5; word-break: keep-all; }
 </style>
 
 <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -1131,7 +1257,7 @@ body.calc-open { overflow: hidden; }
       "identifier": {
         "@type": "PropertyValue",
         "propertyID": "한국통신판매협회 사전승낙서 승낙번호",
-        "value": "PRE0000204953",
+        "value": "KP26122415381E001",
         "url": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1"
       },
       "amenityFeature": [
@@ -1250,10 +1376,10 @@ body.calc-open { overflow: hidden; }
         },
         {
           "@type": "Question",
-          "name": "사전승낙서(PRE0000204953)는 어떻게 확인하나요?",
+          "name": "사전승낙서(KP26122415381E001)는 어떻게 확인하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "한국통신판매협회 사전승낙서 전자게시판에서 승낙번호 PRE0000204953을 조회하면 확인할 수 있습니다. 조회 주소는 https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1 이며, 표기 상호는 \"오프라인판매점 · 휴대폰성지메카폰인천갈산점\"입니다."
+            "text": "한국통신판매협회 사전승낙서 전자게시판에서 승낙번호 KP26122415381E001을 조회하면 확인할 수 있습니다. 조회 주소는 https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1 이며, 표기 상호는 \"오프라인판매점 · 휴대폰성지메카폰인천갈산점\"입니다."
           }
         },
         {
@@ -1276,37 +1402,29 @@ body.calc-open { overflow: hidden; }
   <div class="wrap">
     <div class="brand">
       <span class="top-logo"><img src="logo.jpg" alt="메카폰 공식 로고" width="900" height="265" /></span>
-      <div>
-        <b>메카폰 인천갈산점</b><br>
+      <div class="brand-tx">
+        <b>메카폰 인천갈산점</b>
         <span>보통생활 · 시세표</span>
       </div>
     </div>
-    <span class="top-badge">2026-12-31 기준</span>
-  </div>
-  <nav class="quicknav" aria-label="빠른 이동">
-    <div class="wrap">
-      <a class="qn" href="#today">휴대폰 시세</a>
-      <a class="qn" href="#cash-special">특판</a>
-      <a class="qn" href="#wired">인터넷·TV</a>
-      <a class="qn" href="#mvno">알뜰폰</a>
-      <a class="qn" href="#jagup-compare">자급제 비교</a>
-      <a class="qn" href="#preconsent">사전승낙서</a>
-      <a class="qn gold ext" href="https://nhs4544.github.io/botong-rental/" target="_blank" rel="noopener noreferrer">렌탈 카탈로그</a>
+    <div class="top-act">
+      <a class="tact call" href="tel:01081774544" aria-label="전화 문의 010-8177-4544"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span>전화</span></a>
+      <a class="tact kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.2-.2 1-.7 2.1-1.6 3.1 1.8-.2 3.3-.8 4.5-1.5 1 .3 2.2.4 3.2.4 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2z"/></svg><span>카톡</span></a>
     </div>
-  </nav>
+  </div>
 </header>
 
 <div class="notice-bar" role="note" aria-label="보안 안내">
   <div class="wrap"><p class="notice-line">🔒 <b>보안 안내</b> · 매월 1일 새로운 시세표 주소가 발급됩니다. 만료 시 당근 단골·카카오 채널에서 새 링크를 요청해 주세요.</p></div>
 </div>
 
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-sign">
-          <img src="logo.jpg" alt="메카폰 인천갈산점 공식 로고" width="900" height="265" />
-        </div>
+<main id="app">
+
+  <!-- ═══════════ 탭 1 · 🔥 특가 (첫 화면) ═══════════ -->
+  <section class="tabpanel" id="panel-deals" data-panel="deals">
+    <section class="hero hero-c">
+      <div class="wrap">
+        <div class="hero-top"><span class="hero-date">오늘 기준 · 2026-12-31</span></div>
         <h1>안 바꿔도 <em>괜찮아요!</em></h1>
         <p class="hook">오늘 내 조건으로 <b>얼마 나오는지</b> 10초 확인</p>
         <p class="subline">인천 갈산점 · SKT · KT · LG U+ · 번호이동 / 기기변경 오늘 시세</p>
@@ -1316,27 +1434,13 @@ body.calc-open { overflow: hidden; }
           <span class="red"><i></i>카페형 상담 공간</span>
           <span><i></i>중고폰 위탁판매</span>
           <span><i></i>자급제폰 구매 가능</span>
-          <a class="trust-cert" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&amp;YN=1" target="_blank" rel="noopener noreferrer"><img src="imgs/precon-cert-badge.jpg" alt="한국통신판매협회 사전승낙서 발급 배지 — 오프라인판매점 · 휴대폰성지메카폰인천갈산점" width="30" height="30" loading="lazy" /><b>사전승낙서 조회 (PRE0000204953)</b></a>
         </div>
-        <div class="hero-cta">
-          <a class="tel" href="tel:01081774544">전화 문의 010-8177-4544</a>
-          <a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">문의하기</a>
-        </div>
-      </div>
-      <div class="hero-gallery">
-        <div class="gallery">
-          <figure class="gal-ext">
-            <img src="store-exterior.jpg?v=1230b" alt="메카폰 인천갈산점 매장 외관 — 메카폰 간판과 kt · LG U+ 안내가 보이는 매장 전면" loading="lazy" width="1280" height="880" />
-            <figcaption>메카폰 인천갈산점 외관 · kt · LG U+</figcaption>
-          </figure>
-          <figure>
-            <img src="store-interior.jpg?v=1230b" alt="메카폰 인천갈산점 카페형 상담 공간 — 튤립이 놓인 원형 테이블과 셀프 커피바" loading="lazy" width="1100" height="759" />
-            <figcaption>카페형 상담 공간 · 무료 주차</figcaption>
-          </figure>
+        <div class="qbtns">
+          <button type="button" class="qbtn" data-goto-tab="price"><b>전체 시세표</b><span>모델별 오늘 가격 →</span></button>
+          <button type="button" class="qbtn alt" data-goto-tab="jagup"><b>자급제 비교</b><span>통신사 vs 자급제+알뜰폰 →</span></button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <section id="today">
     <div class="wrap">
@@ -1347,40 +1451,37 @@ body.calc-open { overflow: hidden; }
       <div class="picks" id="picks"></div>
     </div>
   </section>
-
-  <section id="addon-cond">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>요금제 · 부가서비스 선택 안내 <small>기본 2항목</small></h2>
-      </div>
-      <p class="sec-sub"><span class="addon-badge">필수 가입 아님 · 미가입 시 추가금 발생</span> 표시 가격은 아래 부가서비스를 <b>모두 가입한 조건</b> 기준이에요. 가입하지 않은 항목이 있으면 <b>미가입 시 추가금</b>이 더해지고, 카드에서 항목을 누르면 <b>오늘의 특가 · 전체 시세표 · 요금 계산기</b>에 바로 반영됩니다. (버튼을 다시 누르면 원래 가격으로 돌아와요)</p>
-      <div class="cond-grid" id="condGrid"></div>
-      <div class="cond-notes">
-        <div>
-          <div class="cn-main"><i></i>키즈폰 · 알뜰폰은 적용되지 않습니다</div>
-          <ul>
-            <li>할부 개통 시 연 5.9% 이율 적용 (원리금균등분할상환)</li>
-            <li>부가세(VAT) 포함 금액 · 기준일 2026-12-31</li>
-          </ul>
-        </div>
-        <ul>
-          <li>단말기 파손 케어 부가서비스의 월 요금은 기종별로 다릅니다.</li>
-          <li>유지기간 — SKT 당월 유지(1차월) · KT M+3개월 · LG U+ D+95일은 <b>1~3차월 유지(4차월 초 해지 권장)</b> 기준입니다.</li>
-          <li>LG U+ V컬러링 플러스+벨링 월 요금(15,400원)은 업계 공개 자료 기준 (공식 재확인 필요).</li>
-          <li>LG U+ 선택 부가서비스(교보SAM+구글 원 · 폰교체 슬림·패스)는 기본 조건 가격에 포함되지 않습니다.</li>
-          <li>모델별 부가서비스 조건이 달라 일부 모델은 미가입 시 추가금이 다르게 적용될 수 있어요 · 정확한 금액은 상담 시 확인.</li>
-          <li>표시 금액은 통신사 정책에 따라 변동될 수 있습니다.</li>
-        </ul>
-      </div>
-    </div>
   </section>
 
+  <!-- ═══════════ 탭 2 · 📋 시세표 ═══════════ -->
+  <section class="tabpanel" id="panel-price" data-panel="price" hidden>
+    <div class="cat-sticky" id="catTools">
+      <div class="wrap">
+        <div class="tools">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9d998f" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <input id="search" type="search" placeholder="모델명 검색 (예: S26, 아이폰, A37)" autocomplete="off" />
+          </label>
+          <div class="chips" id="chips" role="tablist" aria-label="모델 분류"></div>
+          <div class="seg-row">
+            <div class="seg" id="fCar" role="group" aria-label="통신사 필터"></div>
+            <div class="seg" id="fType" role="group" aria-label="가입유형 필터"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="cat-title"><b>전체 시세표</b> <small>2026-12-31 기준 · 부가서비스 포함 조건</small></div>
+      <div class="filter-note" id="filterNote" hidden></div>
+      <div class="models" id="models"></div>
+      <div class="empty" id="empty" hidden>검색 결과가 없어요. 모델명을 다시 확인해 주세요.</div>
+    </div>
+
+    <details class="fold" id="fold-cash">
+      <summary class="fold-sum"><span class="wrap fold-sum-in"><span class="fold-ico" aria-hidden="true">🏷️</span><span class="fold-t"><b>한정 특판</b><small>현금특판 2종 · DP 개봉 특판 5종 · 12/26~12/31</small></span><span class="fold-chev" aria-hidden="true"></span></span></summary>
+      <div class="fold-body">
   <section id="cash-special">
     <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>한정 특판 <small>현금특판 2종 · DP 개봉 특판 5종</small></h2>
-      </div>
-
       <div class="special-block" id="cash-block">
         <div class="sb-head">
           <h3>한정 현금특판 <small>12/26~12/31</small></h3>
@@ -1408,112 +1509,69 @@ body.calc-open { overflow: hidden; }
       </div>
     </div>
   </section>
+      </div>
+    </details>
 
+    <details class="fold" id="fold-lte">
+      <summary class="fold-sum"><span class="wrap fold-sum-in"><span class="fold-ico" aria-hidden="true">🧸</span><span class="fold-t"><b>LTE · 키즈폰</b><small>9종 · 010신규 / 번호이동</small></span><span class="fold-chev" aria-hidden="true"></span></span></summary>
+      <div class="fold-body">
   <section id="lte-kids">
     <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>LTE · 키즈폰 <small>9종 · 010신규 / 번호이동</small></h2>
-      </div>
       <p class="sec-sub"><b>010신규(새 번호) · 번호이동</b> 조건을 함께 안내해요. 표시 금액은 <b>공시지원금(기기할인) 적용 기준</b>이며, <b>선택약정 25%</b>는 요금 할인 별도 조건이에요. 부가서비스 · 요금제 조건은 통신사 정책에 따라 달라질 수 있어 상담 시 정확히 안내드려요.</p>
       <div class="lk-groups" id="lteKids"></div>
       <p class="mnote">※ 선택약정 25%는 공시지원금 대신 매달 요금 25% 할인을 받는 조건이며 기기값은 별도 금액으로 표시됩니다. 기기변경 조건은 상담 문의입니다. 정확한 최종 조건은 1:1 상담 확인.</p>
     </div>
   </section>
+      </div>
+    </details>
 
-  <section id="catalog">
+    <details class="fold" id="fold-addon">
+      <summary class="fold-sum"><span class="wrap fold-sum-in"><span class="fold-ico" aria-hidden="true">🧾</span><span class="fold-t"><b>요금제 · 부가서비스 선택 안내</b><small>기본 2항목 · 미가입 시 추가금</small></span><span class="fold-chev" aria-hidden="true"></span></span></summary>
+      <div class="fold-body">
+        <div class="wrap"><p class="sec-sub fold-lead">모델을 고르고 <b>저장용량</b>을 누르면 SKT · KT · LG U+ <b>번호이동 / 기기변경</b> 최종 구매가가 나옵니다. 표시 금액은 <b>부가서비스 포함 조건 기준</b>(부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인)이며, 모델 카드를 누르면 <b>1~6차월 / 7차월~ 요금 계산기</b>가 열려요.</p></div>
+  <section id="addon-cond">
     <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>전체 시세표 <small>22종</small></h2>
+      <p class="sec-sub"><span class="addon-badge">필수 가입 아님 · 미가입 시 추가금 발생</span> 표시 가격은 아래 부가서비스를 <b>모두 가입한 조건</b> 기준이에요. 가입하지 않은 항목이 있으면 <b>미가입 시 추가금</b>이 더해지고, 카드에서 항목을 누르면 <b>오늘의 특가 · 전체 시세표 · 요금 계산기</b>에 바로 반영됩니다. (버튼을 다시 누르면 원래 가격으로 돌아와요)</p>
+      <div class="cond-grid" id="condGrid"></div>
+      <div class="cond-notes">
+        <div>
+          <div class="cn-main"><i></i>키즈폰 · 알뜰폰은 적용되지 않습니다</div>
+          <ul>
+            <li>할부 개통 시 연 5.9% 이율 적용 (원리금균등분할상환)</li>
+            <li>부가세(VAT) 포함 금액 · 기준일 2026-12-31</li>
+          </ul>
+        </div>
+        <ul>
+          <li>단말기 파손 케어 부가서비스의 월 요금은 기종별로 다릅니다.</li>
+          <li>유지기간 — SKT 당월 유지(1차월) · KT M+3개월 · LG U+ D+95일은 <b>1~3차월 유지(4차월 초 해지 권장)</b> 기준입니다.</li>
+          <li>LG U+ V컬러링 플러스+벨링 월 요금(15,400원)은 업계 공개 자료 기준 (공식 재확인 필요).</li>
+          <li>LG U+ 선택 부가서비스(교보SAM+구글 원 · 폰교체 슬림·패스)는 기본 조건 가격에 포함되지 않습니다.</li>
+          <li>모델별 부가서비스 조건이 달라 일부 모델은 미가입 시 추가금이 다르게 적용될 수 있어요 · 정확한 금액은 상담 시 확인.</li>
+          <li>표시 금액은 통신사 정책에 따라 변동될 수 있습니다.</li>
+        </ul>
       </div>
-      <p class="sec-sub">모델을 고르고 <b>저장용량</b>을 누르면 SKT · KT · LG U+ <b>번호이동 / 기기변경</b> 최종 구매가가 나옵니다. 표시 금액은 <b>부가서비스 포함 조건 기준</b>(부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인)이며, 모델 카드를 누르면 <b>1~6차월 / 7차월~ 요금 계산기</b>가 열려요.</p>
-      <div class="tools">
-        <div class="chips" id="chips" role="tablist" aria-label="모델 분류"></div>
-        <label class="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9d998f" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-          <input id="search" type="search" placeholder="모델명 검색 (예: S26, 아이폰, A37)" autocomplete="off" />
-        </label>
-      </div>
-      <div class="filter-note" id="filterNote" hidden></div>
-      <div class="models" id="models"></div>
-      <div class="empty" id="empty" hidden>검색 결과가 없어요. 모델명을 다시 확인해 주세요.</div>
     </div>
   </section>
-
-  <section id="wired">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>인터넷·TV <small>유선 · 월 요금 부가세 포함</small></h2>
       </div>
-      <p class="sec-sub">집 인터넷과 TV를 통신사별로 비교해 보세요. 표시한 월 요금은 <b>부가세(VAT) 포함 · 3년 약정 기준</b> 참고 금액이에요. TV 채널 상품에 따라 요금이 달라지며, <b>결합·사은품·설치비 혜택은 1:1 상담 안내</b>드려요.</p>
-      <div class="wd-notice">
-        <b>KT 1기가 WiFi 프로모션 변동 안내 (2027년 1월 1일 신규 접수부터)</b>
-        <p>2027년 1월 1일 신규 접수부터 KT 인터넷 에센스(1기가) WiFi 무료 프로모션이 종료됩니다. 에센스(1기가) WiFi 월 <b>1,100</b>원 추가 · 7D WiFi 월 <b>2,200</b>원 추가.</p>
-      </div>
-      <div class="wd-cards">
-        <div class="wd-card">
-          <div class="wd-card-top"><span class="wd-car">SK 브로드밴드 · SK텔레콤</span><span class="wd-tag">SKB · SKT</span></div>
-          <div class="wd-table">
-            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
-            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">23,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">46,200</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">51,700</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
-          </div>
-          <p class="wd-note">※ TV는 B tv 스탠다드 기준 · B tv All 선택 시 100M <b>42,900</b>원 · 500M <b>49,500</b>원 · 1G <b>55,000</b>원 · B tv 이코노미 100M <b>36,300</b>원</p>
-        </div>
-        <div class="wd-card">
-          <div class="wd-card-top"><span class="wd-car">KT</span><span class="wd-tag">kt</span></div>
-          <div class="wd-table">
-            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
-            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">23,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">41,800</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">47,300</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">38,500</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">51,700</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
-          </div>
-          <p class="wd-note">※ TV 베이직 100M <b>40,700</b>원 · 500M <b>46,200</b>원 · 1G <b>50,600</b>원 / 모든G 100M <b>48,400</b>원 · 500M <b>53,900</b>원 · 1G <b>58,300</b>원 · 1기가(에센스) WiFi 프로모션은 위 변동 안내 참고</p>
-        </div>
-        <div class="wd-card">
-          <div class="wd-card-top"><span class="wd-car">LG U+</span><span class="wd-tag">LG U+</span></div>
-          <div class="wd-table">
-            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
-            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">22,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">33,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">45,100</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">38,500</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">50,600</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
-          </div>
-          <p class="wd-note">※ TV 프리미엄 100M <b>42,900</b>원 · 500M <b>48,400</b>원 · 1G <b>53,900</b>원 · WiFi 기본 제공 기준</p>
-        </div>
-        <div class="wd-card">
-          <div class="wd-card-top"><span class="wd-car">스카이라이프</span><span class="wd-tag">KT 스카이라이프</span></div>
-          <div class="wd-table">
-            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
-            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">24,200</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">30,800</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">40,700</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">36,300</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">46,200</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
-          </div>
-          <p class="wd-note">※ 200M 단독 <b>25,300</b>원 · 200M+IPTV 베이직 <b>35,200</b>원 · IPTV 플러스 500M <b>41,800</b>원 · 위성 TV 상품 상담 가능</p>
-        </div>
-        <div class="wd-card">
-          <div class="wd-card-top"><span class="wd-car">LG헬로비전</span><span class="wd-tag">LG헬로비전</span></div>
-          <div class="wd-table">
-            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
-            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">21,890</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">32,830</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">31,460</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">40,590</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
-            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">33,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">41,800</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
-          </div>
-          <p class="wd-note">※ 100M는 광랜라이트 기준 · 뉴베이직(UHD) 100M <b>35,030</b>원 · 500M <b>42,790</b>원 · 1G <b>44,000</b>원 · 160M 단독 <b>27,610</b>원 · 160M+이코노미 <b>37,560</b>원 · 가입 가능 지역은 상담 확인</p>
-        </div>
-      </div>
-      <div class="wd-cta">
-        <a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">카카오채널 문의하기</a>
-        <a class="tel" href="tel:01081774544">전화 문의 010-8177-4544</a>
-      </div>
-      <p class="mnote">※ 2026-12-30 기준 유선 상품 참고 금액 · 월 요금은 부가세 포함·3년 약정 기준이며 통신사 정책과 상품에 따라 달라질 수 있어요. 설치비와 사은품·결합 할인은 상품·지역에 따라 다르며 1:1 상담으로 안내드려요.</p>
-    </div>
+    </details>
   </section>
 
+  <!-- ═══════════ 탭 3 · ⚖️ 자급제 ═══════════ -->
+  <section class="tabpanel" id="panel-jagup" data-panel="jagup" hidden>
+  <section id="jagup-compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>자급제 + 알뜰폰 비교 <small>통신사 개통(A안) vs 자급제+알뜰폰(B안)</small></h2>
+      </div>
+      <p class="sec-sub">같은 폰을 <b>통신사로 개통할 때(A안)</b>와 <b>자급제폰을 사서 알뜰폰 유심으로 쓸 때(B안)</b>의 <b>24개월 총 예상 비용</b>을 나란히 비교해 드려요. 요금 계산기에서 보고 있는 모델·통신사·유형을 그대로 불러오고, 같은 모델 자급제폰을 자동으로 맞춰 드립니다. 자급제폰과 알뜰폰 요금제를 바꿔 가며 확인해 보세요.</p>
+      <div id="jagRoot"></div>
+    </div>
+  </section>
+    <details class="fold" id="fold-mvno">
+      <summary class="fold-sum"><span class="wrap fold-sum-in"><span class="fold-ico" aria-hidden="true">📶</span><span class="fold-t"><b>알뜰폰 유심 요금제</b><small>5사 · 월 요금 부가세 포함</small></span><span class="fold-chev" aria-hidden="true"></span></span></summary>
+      <div class="fold-body">
   <section id="mvno">
     <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>알뜰폰 <small>유심 요금제 · 월 요금 부가세 포함</small></h2>
-      </div>
       <p class="sec-sub">통신사 요금제가 부담될 때, 알뜰폰 유심으로 LTE·5G를 더 가볍게 쓸 수 있어요. 아래는 <b>2026-12-30 기준 대표 요금제</b> 참고 금액(부가세 포함)이며, <b>유심 가입·번호이동·가족 결합 여부는 1:1 상담 안내</b>드려요.</p>
       <div class="mv-cards">
         <div class="mv-card">
@@ -1689,30 +1747,12 @@ body.calc-open { overflow: hidden; }
       <p class="mnote">※ 알뜰폰 요금제 월 요금은 부가세 포함 기준이며, 통신사·프로모션·가입 조건에 따라 달라질 수 있어요. 표시한 요금제 외 다른 요금제와 가입비·유심비 조건은 상담 시 안내합니다.</p>
     </div>
   </section>
-
-  <section id="jagup-compare">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2><span class="bar"></span>자급제 + 알뜰폰 비교 <small>통신사 개통(A안) vs 자급제+알뜰폰(B안)</small></h2>
       </div>
-      <p class="sec-sub">같은 폰을 <b>통신사로 개통할 때(A안)</b>와 <b>자급제폰을 사서 알뜰폰 유심으로 쓸 때(B안)</b>의 <b>24개월 총 예상 비용</b>을 나란히 비교해 드려요. 요금 계산기에서 보고 있는 모델·통신사·유형을 그대로 불러오고, 같은 모델 자급제폰을 자동으로 맞춰 드립니다. 자급제폰과 알뜰폰 요금제를 바꿔 가며 확인해 보세요.</p>
-      <div id="jagRoot"></div>
-    </div>
+    </details>
   </section>
 
-  <section id="rental">
-    <div class="wrap">
-      <div class="rental-banner">
-        <div class="rb-txt">
-          <span class="rb-k">보통생활</span>
-          <h3>렌탈 카탈로그</h3>
-          <p>정수기 · 공기청정기 · 비데 · 매트리스 등 생활 렌탈 상품을 12월 정책 기준으로 한눈에 볼 수 있어요. 궁금한 상품은 1:1 상담으로 안내드려요.</p>
-        </div>
-        <a class="rb-btn" href="https://nhs4544.github.io/botong-rental/" target="_blank" rel="noopener noreferrer">렌탈 카탈로그 보기</a>
-      </div>
-    </div>
-  </section>
-
+  <!-- ═══════════ 탭 4 · ℹ️ 안내 ═══════════ -->
+  <section class="tabpanel" id="panel-info" data-panel="info" hidden>
   <section id="store">
     <div class="wrap store-wrap">
       <div class="store-card">
@@ -1740,7 +1780,6 @@ body.calc-open { overflow: hidden; }
       </div>
     </div>
   </section>
-
   <section id="store-map">
     <div class="wrap">
       <div class="sec-head">
@@ -1767,6 +1806,137 @@ body.calc-open { overflow: hidden; }
       <p class="mnote">※ 약도는 실제 좌표 기준 개략도이며, 도보 시간·거리는 카카오맵 등록 정보 기준입니다. 지도 데이터 © OpenStreetMap contributors</p>
     </div>
   </section>
+    <section id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="bar"></span>매장 사진</h2>
+        </div>
+        <div class="gallery">
+          <figure class="gal-ext">
+            <img src="store-exterior.jpg?v=1230b" alt="메카폰 인천갈산점 매장 외관 — 메카폰 간판과 kt · LG U+ 안내가 보이는 매장 전면" loading="lazy" width="1280" height="880" />
+            <figcaption>메카폰 인천갈산점 외관 · kt · LG U+</figcaption>
+          </figure>
+          <figure>
+            <img src="store-interior.jpg?v=1230b" alt="메카폰 인천갈산점 카페형 상담 공간 — 튤립이 놓인 원형 테이블과 셀프 커피바" loading="lazy" width="1100" height="759" />
+            <figcaption>카페형 상담 공간 · 무료 주차</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  <section id="rental">
+    <div class="wrap">
+      <div class="rental-banner">
+        <div class="rb-txt">
+          <span class="rb-k">보통생활</span>
+          <h3>렌탈 카탈로그</h3>
+          <p>정수기 · 공기청정기 · 비데 · 매트리스 등 생활 렌탈 상품을 12월 정책 기준으로 한눈에 볼 수 있어요. 궁금한 상품은 1:1 상담으로 안내드려요.</p>
+        </div>
+        <a class="rb-btn" href="https://nhs4544.github.io/botong-rental/" target="_blank" rel="noopener noreferrer">렌탈 카탈로그 보기</a>
+      </div>
+    </div>
+  </section>
+    <section id="channels">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="bar"></span>문의 · 채널</h2>
+        </div>
+        <div class="chan-grid">
+          <a class="chan kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener"><b>카카오톡 채널</b><span>채널 추가 후 시세표·이벤트 소식을 받아요</span></a>
+          <a class="chan dg" href="https://www.daangn.com/kr/local-profile/20330450/" target="_blank" rel="noopener noreferrer"><b>당근 비즈프로필</b><span>단골 설정하고 새 시세표 링크 받기</span></a>
+          <a class="chan hm" href="https://nhs4544.github.io/meccaphone-home/" target="_blank" rel="noopener noreferrer"><b>메카폰 통합홈</b><span>매장 안내·이벤트·채널을 한곳에</span></a>
+        </div>
+        <div class="trust chan-cert">
+          <a class="trust-cert" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&amp;YN=1" target="_blank" rel="noopener noreferrer"><img src="imgs/precon-cert-badge.jpg" alt="한국통신판매협회 사전승낙서 발급 배지 — 오프라인판매점 · 휴대폰성지메카폰인천갈산점" width="30" height="30" loading="lazy" /><b>사전승낙서 조회 (KP26122415381E001)</b></a>
+        </div>
+      </div>
+    </section>
+    <section id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2><span class="bar"></span>홈 화면에 추가</h2>
+        </div>
+        <div class="install-card">
+          <p class="ic-lead">이 시세표를 휴대폰 <b>홈 화면에 추가</b>해 두면 다음부터 아이콘 한 번으로 바로 열려요. 홈 화면에 표시되는 이름은 <b>메카폰 시세</b>예요.</p>
+          <ol class="ic-steps">
+            <li><div><b>안드로이드 (크롬)</b><span>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)</span></div></li>
+            <li><div><b>아이폰 (사파리)</b><span>아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b></span></div></li>
+          </ol>
+          <p class="ic-note">※ 시세표 주소는 매월 1일 새 주소로 바뀌어요. 새 주소를 받으면 홈 화면에 다시 추가해 주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="fold" id="fold-wired">
+      <summary class="fold-sum"><span class="wrap fold-sum-in"><span class="fold-ico" aria-hidden="true">🌐</span><span class="fold-t"><b>인터넷 · TV</b><small>유선 5사 · 월 요금 부가세 포함</small></span><span class="fold-chev" aria-hidden="true"></span></span></summary>
+      <div class="fold-body">
+  <section id="wired">
+    <div class="wrap">
+      <p class="sec-sub">집 인터넷과 TV를 통신사별로 비교해 보세요. 표시한 월 요금은 <b>부가세(VAT) 포함 · 3년 약정 기준</b> 참고 금액이에요. TV 채널 상품에 따라 요금이 달라지며, <b>결합·사은품·설치비 혜택은 1:1 상담 안내</b>드려요.</p>
+      <div class="wd-notice">
+        <b>KT 1기가 WiFi 프로모션 변동 안내 (2027년 1월 1일 신규 접수부터)</b>
+        <p>2027년 1월 1일 신규 접수부터 KT 인터넷 에센스(1기가) WiFi 무료 프로모션이 종료됩니다. 에센스(1기가) WiFi 월 <b>1,100</b>원 추가 · 7D WiFi 월 <b>2,200</b>원 추가.</p>
+      </div>
+      <div class="wd-cards">
+        <div class="wd-card">
+          <div class="wd-card-top"><span class="wd-car">SK 브로드밴드 · SK텔레콤</span><span class="wd-tag">SKB · SKT</span></div>
+          <div class="wd-table">
+            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
+            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">23,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">46,200</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">51,700</b><span class="kr">원</span></span><small>B tv 스탠다드</small></div></div>
+          </div>
+          <p class="wd-note">※ TV는 B tv 스탠다드 기준 · B tv All 선택 시 100M <b>42,900</b>원 · 500M <b>49,500</b>원 · 1G <b>55,000</b>원 · B tv 이코노미 100M <b>36,300</b>원</p>
+        </div>
+        <div class="wd-card">
+          <div class="wd-card-top"><span class="wd-car">KT</span><span class="wd-tag">kt</span></div>
+          <div class="wd-table">
+            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
+            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">23,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">41,800</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">47,300</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">38,500</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">51,700</b><span class="kr">원</span></span><small>TV 라이트</small></div></div>
+          </div>
+          <p class="wd-note">※ TV 베이직 100M <b>40,700</b>원 · 500M <b>46,200</b>원 · 1G <b>50,600</b>원 / 모든G 100M <b>48,400</b>원 · 500M <b>53,900</b>원 · 1G <b>58,300</b>원 · 1기가(에센스) WiFi 프로모션은 위 변동 안내 참고</p>
+        </div>
+        <div class="wd-card">
+          <div class="wd-card-top"><span class="wd-car">LG U+</span><span class="wd-tag">LG U+</span></div>
+          <div class="wd-table">
+            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
+            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">22,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">39,600</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">33,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">45,100</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">38,500</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">50,600</b><span class="kr">원</span></span><small>TV 실속형</small></div></div>
+          </div>
+          <p class="wd-note">※ TV 프리미엄 100M <b>42,900</b>원 · 500M <b>48,400</b>원 · 1G <b>53,900</b>원 · WiFi 기본 제공 기준</p>
+        </div>
+        <div class="wd-card">
+          <div class="wd-card-top"><span class="wd-car">스카이라이프</span><span class="wd-tag">KT 스카이라이프</span></div>
+          <div class="wd-table">
+            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
+            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">24,200</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">34,100</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">30,800</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">40,700</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">36,300</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">46,200</b><span class="kr">원</span></span><small>IPTV 베이직</small></div></div>
+          </div>
+          <p class="wd-note">※ 200M 단독 <b>25,300</b>원 · 200M+IPTV 베이직 <b>35,200</b>원 · IPTV 플러스 500M <b>41,800</b>원 · 위성 TV 상품 상담 가능</p>
+        </div>
+        <div class="wd-card">
+          <div class="wd-card-top"><span class="wd-car">LG헬로비전</span><span class="wd-tag">LG헬로비전</span></div>
+          <div class="wd-table">
+            <div class="wd-tr head"><span></span><span>인터넷 단독</span><span>인터넷 + TV</span></div>
+            <div class="wd-tr"><span class="wd-sp">100M</span><div class="wd-pr"><span class="wd-amt"><b class="num">21,890</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">32,830</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">500M</span><div class="wd-pr"><span class="wd-amt"><b class="num">31,460</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">40,590</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
+            <div class="wd-tr"><span class="wd-sp">1G</span><div class="wd-pr"><span class="wd-amt"><b class="num">33,000</b><span class="kr">원</span></span><small>월 요금</small></div><div class="wd-pr"><span class="wd-amt"><b class="num">41,800</b><span class="kr">원</span></span><small>이코노미 UHD</small></div></div>
+          </div>
+          <p class="wd-note">※ 100M는 광랜라이트 기준 · 뉴베이직(UHD) 100M <b>35,030</b>원 · 500M <b>42,790</b>원 · 1G <b>44,000</b>원 · 160M 단독 <b>27,610</b>원 · 160M+이코노미 <b>37,560</b>원 · 가입 가능 지역은 상담 확인</p>
+        </div>
+      </div>
+      <div class="wd-cta">
+        <a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">카카오채널 문의하기</a>
+        <a class="tel" href="tel:01081774544">전화 문의 010-8177-4544</a>
+      </div>
+      <p class="mnote">※ 2026-12-30 기준 유선 상품 참고 금액 · 월 요금은 부가세 포함·3년 약정 기준이며 통신사 정책과 상품에 따라 달라질 수 있어요. 설치비와 사은품·결합 할인은 상품·지역에 따라 다르며 1:1 상담으로 안내드려요.</p>
+    </div>
+  </section>
+      </div>
+    </details>
 
   <section class="compliance" id="compliance">
     <div class="wrap">
@@ -1800,12 +1970,12 @@ body.calc-open { overflow: hidden; }
         <a class="pc-cert" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&amp;YN=1" target="_blank" rel="noopener noreferrer">
           <img src="imgs/precon-cert-badge.jpg" alt="한국통신판매협회 사전승낙서 발급 배지 — 오프라인판매점 · 휴대폰성지메카폰인천갈산점" width="64" height="64" loading="lazy" />
           <span class="pc-cert-txt">
-            <b>사전승낙서 조회 (PRE0000204953)</b>
+            <b>사전승낙서 조회 (KP26122415381E001)</b>
             <small>한국통신판매협회 사전승낙서 전자게시판에서 메카폰 인천갈산점 발급 내역을 확인하실 수 있어요.</small>
           </span>
           <span class="pc-cert-go">조회</span>
         </a>
-        <p class="pc-meta">표기 상호 · 오프라인판매점 · 휴대폰성지메카폰인천갈산점 · 승낙번호 PRE0000204953</p>
+        <p class="pc-meta">표기 상호 · 오프라인판매점 · 휴대폰성지메카폰인천갈산점 · 승낙번호 KP26122415381E001</p>
       </div>
 
       <ol class="disclosure">
@@ -1866,7 +2036,7 @@ body.calc-open { overflow: hidden; }
         <aside class="ins-card" aria-label="보통생활 휴대품 보장 점검 상담">
           <div class="ins-logo"><img src="botong-logo.jpg" alt="보통생활 로고" width="62" height="62" loading="lazy" /></div>
           <div class="ins-body">
-            <span class="ins-tag">인카금융서비스 · 남혜선</span>
+            <span class="ins-tag">보통생활 · 남혜선</span>
             <p class="ins-title">해외서 폰·에어팟 깨지면 보상될까?</p>
             <p class="ins-sub">휴대품 손해 · 보장 공백, 약관 기준으로 같이 체크해 드려요.</p>
             <p class="ins-note">휴대폰·렌탈 상담 시 커피 한 잔 하며 편하게 봐드려요.</p>
@@ -1876,14 +2046,21 @@ body.calc-open { overflow: hidden; }
       </div>
     </div>
   </section>
+  </section>
 </main>
 
-<div class="dock">
-  <div class="dock-in">
-    <a class="dock-btn call" href="tel:01081774544">전화 문의<small>010-8177-4544</small></a>
-    <a class="dock-btn kakao" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">문의하기<small>카카오톡 상담</small></a>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <div class="tabbar-in">
+    <button type="button" class="tbtn on" data-tab="deals" aria-current="page"><span class="ti" aria-hidden="true">🔥</span><span class="tl">특가</span></button>
+    <button type="button" class="tbtn" data-tab="price"><span class="ti" aria-hidden="true">📋</span><span class="tl">시세표</span></button>
+    <button type="button" class="tbtn" data-tab="jagup"><span class="ti" aria-hidden="true">⚖️</span><span class="tl">자급제</span></button>
+    <button type="button" class="tbtn" data-tab="info"><span class="ti" aria-hidden="true">ℹ️</span><span class="tl">안내</span></button>
   </div>
-</div>
+</nav>
+
+<div id="calcRoot" class="rc-root" hidden></div>
+<div id="csRoot" class="rc-root" hidden></div>
+<div id="dpRoot" class="rc-root" hidden></div>
 
 <div id="calcRoot" class="rc-root" hidden></div>
 <div id="csRoot" class="rc-root" hidden></div>
@@ -2108,6 +2285,8 @@ body.calc-open { overflow: hidden; }
   var ui = {
     filter: "all",
     search: "",
+    fcar: "ALL",   // 통신사 필터: ALL | SK | KT | LG
+    ftype: "ALL",  // 가입유형 필터: ALL | MNP | CHG
     color: {},    // slug -> color index (선택 강조)
     storage: {},  // slug -> gb
     cardEls: {}
@@ -2187,7 +2366,7 @@ body.calc-open { overflow: hidden; }
             renderChips(); renderModels();
             el = ui.cardEls[slug];
           }
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (el) jumpToModelCard(el);
         }
       });
     });
@@ -2624,6 +2803,34 @@ body.calc-open { overflow: hidden; }
     });
   }
 
+  /* ── 상단 필터: 통신사 / 가입유형 (2026-12-31 4탭 개편) ── */
+  var FCAR_OPTS = [["ALL", "전체"], ["SK", "SKT"], ["KT", "KT"], ["LG", "LG U+"]];
+  var FTYPE_OPTS = [["ALL", "전체"], ["MNP", "번호이동"], ["CHG", "기기변경"]];
+  function renderSegs() {
+    var cbox = document.getElementById("fCar");
+    if (cbox) cbox.innerHTML = FCAR_OPTS.map(function (x) {
+      return '<button type="button" class="' + (ui.fcar === x[0] ? "on" : "") + '" data-fcar="' + x[0] + '" aria-pressed="' + (ui.fcar === x[0]) + '">' + x[1] + '</button>';
+    }).join("");
+    var tbox = document.getElementById("fType");
+    if (tbox) tbox.innerHTML = FTYPE_OPTS.map(function (x) {
+      return '<button type="button" class="' + (ui.ftype === x[0] ? "on" : "") + '" data-ftype="' + x[0] + '" aria-pressed="' + (ui.ftype === x[0]) + '">' + x[1] + '</button>';
+    }).join("");
+  }
+  var fCarBox = document.getElementById("fCar");
+  if (fCarBox) fCarBox.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-fcar]") : null;
+    if (!b) return;
+    ui.fcar = b.getAttribute("data-fcar") || "ALL";
+    renderSegs(); renderModels();
+  });
+  var fTypeBox = document.getElementById("fType");
+  if (fTypeBox) fTypeBox.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-ftype]") : null;
+    if (!b) return;
+    ui.ftype = b.getAttribute("data-ftype") || "ALL";
+    renderSegs(); renderModels();
+  });
+
   /* ── 스펙 행 ── */
   function specRows(m) {
     var s = m.specs, nv = m.needs_verification || [];
@@ -2702,15 +2909,23 @@ body.calc-open { overflow: hidden; }
     html += '</dl>';
 
     // 가격표 (부가서비스 조건 토글과 워치 동시 개통이 바로 반영된다)
-    html += '<div class="pgrid">' +
-            '<div class="pg-head"><span>' + st.label + '</span><span>번호이동</span><span>기기변경</span></div>';
-    CARRIERS.forEach(function (c) {
-      var pM = adjustPrice(c.id, st.prices[c.id].MNP, m.slug, st.gb);
-      var pC = adjustPrice(c.id, st.prices[c.id].CHG, m.slug, st.gb);
+    // 2026-12-31 4탭 개편: 상단 필터(ui.fcar 통신사 · ui.ftype 가입유형)에서 고른 칸만 보여준다.
+    // 둘 다 "ALL" 이면 예전과 똑같은 3행 · 2열 표가 그대로 나온다 (가격은 손대지 않음).
+    var showTypes = (ui.ftype === "MNP") ? ["MNP"] : (ui.ftype === "CHG" ? ["CHG"] : ["MNP", "CHG"]);
+    var showCars = (ui.fcar === "SK" || ui.fcar === "KT" || ui.fcar === "LG")
+      ? CARRIERS.filter(function (c) { return c.id === ui.fcar; }) : CARRIERS;
+    html += '<div class="pgrid' + (showTypes.length === 1 ? ' one' : '') + '">' +
+            '<div class="pg-head"><span>' + st.label + '</span>' +
+            showTypes.map(function (tk) { return '<span>' + TYPE_LABEL[tk] + '</span>'; }).join('') + '</div>';
+    showCars.forEach(function (c) {
       var bestType = null;
-      if (pM !== null && pC !== null) bestType = (pM <= pC) ? "MNP" : "CHG";
+      if (showTypes.length > 1) {
+        var pM = adjustPrice(c.id, st.prices[c.id].MNP, m.slug, st.gb);
+        var pC = adjustPrice(c.id, st.prices[c.id].CHG, m.slug, st.gb);
+        if (pM !== null && pC !== null) bestType = (pM <= pC) ? "MNP" : "CHG";
+      }
       html += '<div class="pg-row"><span class="car ' + c.id + '"><i></i>' + c.name + '</span>';
-      ["MNP", "CHG"].forEach(function (tk) {
+      showTypes.forEach(function (tk) {
         var raw = st.prices[c.id][tk];
         var p = adjustPrice(c.id, raw, m.slug, st.gb);
         if (raw === null || raw === undefined || p === null) {
@@ -3917,7 +4132,7 @@ body.calc-open { overflow: hidden; }
     L.push("※ " + (JAG_DATA.built_at || D.meta.built_at || "") + " 기준 · 자급제 단말 재고는 변동될 수 있어 방문 전 확인 부탁드려요.");
     L.push("");
     L.push("■ 사전승낙서 · 필수 안내");
-    L.push("· 사전승낙서(PRE0000204953): " + JAG_PRECON_URL);
+    L.push("· 사전승낙서(KP26122415381E001): " + JAG_PRECON_URL);
     L.push("· 요금제·부가서비스·가입조건 필수 안내: " + JAG_GUIDE_URL);
     L.push("");
     L.push("■ 메카폰 인천갈산점");
@@ -4110,9 +4325,8 @@ body.calc-open { overflow: hidden; }
     renderCalc();
   }
   function jagGoto() {
-    var sec = document.getElementById("jagup-compare");
-    if (!sec) return;
-    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { sec.scrollIntoView(); }
+    // 4탭 개편: 자급제 탭으로 전환하고 맨 위(비교 섹션)부터 보여준다
+    showTab("jagup");
   }
   /* 계산기 상태 → 비교 섹션 동기화 (모델·용량 바뀌면 같은 모델 자급제폰 자동 매칭) */
   function jagSyncFromCalc() {
@@ -4239,6 +4453,77 @@ body.calc-open { overflow: hidden; }
     render: renderJag
   };
 
+  /* ── 하단 4탭 내비게이션 (🔥 특가 · 📋 시세표 · ⚖️ 자급제 · ℹ️ 안내) ──
+     한 번에 한 탭만 보여주고, 탭을 바꿀 때마다 맨 위로 올린다. */
+  var TABS = ["deals", "price", "jagup", "info"];
+  var currentTab = "deals";
+  var TAB_HASH = { "#today": "deals", "#deals": "deals", "#catalog": "price", "#price": "price", "#cash-special": "price", "#lte-kids": "price",
+    "#jagup-compare": "jagup", "#jagup": "jagup", "#mvno": "jagup", "#compliance": "info", "#info": "info", "#store": "info", "#preconsent": "info", "#wired": "info" };
+
+  function syncTopbarH() {
+    var tb = document.querySelector(".topbar");
+    if (tb && document.documentElement && document.documentElement.style) {
+      document.documentElement.style.setProperty("--tb", Math.round(tb.getBoundingClientRect().height) + "px");
+    }
+  }
+  function showTab(name, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(name) < 0) name = "deals";
+    currentTab = name;
+    var panels = document.querySelectorAll("[data-panel]");
+    for (var i = 0; i < panels.length; i++) {
+      var on = panels[i].getAttribute("data-panel") === name;
+      if (on) panels[i].removeAttribute("hidden"); else panels[i].setAttribute("hidden", "");
+    }
+    var btns = document.querySelectorAll(".tabbar .tbtn");
+    for (var j = 0; j < btns.length; j++) {
+      var bon = btns[j].getAttribute("data-tab") === name;
+      if (bon) { btns[j].classList.add("on"); btns[j].setAttribute("aria-current", "page"); }
+      else { btns[j].classList.remove("on"); btns[j].removeAttribute("aria-current"); }
+    }
+    if (!opts.keepScroll) {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+    }
+    if (!opts.noHash) {
+      try { if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + name); } catch (e) {}
+    }
+    syncTopbarH();
+    return name;
+  }
+  function jumpToModelCard(el) {
+    if (!el) return;
+    if (currentTab !== "price") showTab("price", { keepScroll: true });
+    var tb = document.querySelector(".topbar");
+    var tools = document.getElementById("catTools");
+    var pad = (tb ? tb.getBoundingClientRect().height : 0) + (tools ? tools.getBoundingClientRect().height : 0) + 10;
+    el.style.scrollMarginTop = Math.round(pad) + "px";
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+  }
+  function initTabs() {
+    var bar = document.querySelector(".tabbar");
+    if (bar) bar.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest(".tbtn") : null;
+      if (!b) return;
+      showTab(b.getAttribute("data-tab"));
+    });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var g = t.closest("[data-goto-tab]");
+      if (g) { ev.preventDefault(); showTab(g.getAttribute("data-goto-tab")); }
+    });
+    if (window.addEventListener) window.addEventListener("resize", syncTopbarH);
+    syncTopbarH();
+    var start = "deals";
+    var h = "";
+    try { h = String(window.location.hash || "").toLowerCase(); } catch (e) {}
+    if (h && TAB_HASH[h]) start = TAB_HASH[h];
+    showTab(start, { noHash: true });
+  }
+  window.__MEKA_TABS__ = { show: showTab, current: function () { return currentTab; }, list: TABS.slice() };
+
   /* ── 초기화 ── */
   document.getElementById("search").addEventListener("input", function (e) {
     ui.search = e.target.value || "";
@@ -4249,9 +4534,11 @@ body.calc-open { overflow: hidden; }
   renderDpSpecials();
   renderPicks();
   renderChips();
+  renderSegs();
   renderLteKids();
   renderModels();
   jagInit();
+  initTabs();
 })();
 </script>
 </body>

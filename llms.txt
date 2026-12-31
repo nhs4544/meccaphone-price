@@ -15,14 +15,14 @@ Last updated: 2026-12-31 (Asia/Seoul)
 - 주차: 무료 주차 (금강프라자 주차장 B1~2F)
 - 상담 공간: 카페형 상담 공간
 - 상담 품목: SKT·KT·LG U+ 휴대폰(번호이동·기기변경·신규가입), 인터넷·TV, 알뜰폰 요금제, 생활 렌탈(정수기·공기청정기·비데·매트리스 등)
-- 사전승낙서: 한국통신판매협회 승낙번호 PRE0000204953 (표기 상호: 오프라인판매점 · 휴대폰성지메카폰인천갈산점)
+- 사전승낙서: 한국통신판매협회 승낙번호 KP26122415381E001 (표기 상호: 오프라인판매점 · 휴대폰성지메카폰인천갈산점)
 - 시세표 안내: 자체 시세표(매일 업데이트)는 단골설정(당근) 또는 카카오채널 친구추가 후 요청하시면 링크로 안내드립니다. 공개 링크로 게시하지 않습니다.
 - 가격 안내: 휴대폰 시세는 2026-12-31 단가표 기준이며, 통신사 정책·가입 유형·재고·개통 시점에 따라 달라질 수 있습니다. 방문 전 전화나 카카오채널로 최종 조건을 확인하는 것이 정확합니다.
 
 ## 공식 링크 (Official Links)
 
 - [카카오채널 친구추가·문의](https://pf.kakao.com/_exbveX): 시세표 링크는 단골설정(당근) 또는 카카오채널 친구추가 후 요청 시 안내
-- [사전승낙서 조회 (PRE0000204953)](https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1)
+- [사전승낙서 조회 (KP26122415381E001)](https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1)
 - [렌탈 카탈로그 (보통생활)](https://nhs4544.github.io/botong-rental/): 정수기·공기청정기·비데·매트리스 등 23개 품목 월 렌탈료 비교
 - [카카오채널 문의](https://pf.kakao.com/_exbveX)
 - [카카오맵](https://place.map.kakao.com/795777258)
@@ -39,7 +39,7 @@ A. 네. 일요일은 11:00~17:00 영업하며, 월~토요일은 10:30~20:00까�
 A. SKT·KT·LG U+ 휴대폰 번호이동·기기변경·신규가입, 인터넷·TV, 알뜰폰 요금제, 생활 렌탈(정수기·공기청정기·비데·매트리스 등) 상담을 카페형 상담 공간에서 한 자리에서 받을 수 있습니다.
 
 ### Q. 사전승낙서는 어떻게 확인하나요?
-A. 한국통신판매협회 사전승낙서 전자게시판에서 승낙번호 PRE0000204953을 조회하면 확인할 수 있습니다. 표기 상호는 "오프라인판매점 · 휴대폰성지메카폰인천갈산점"입니다.
+A. 한국통신판매협회 사전승낙서 전자게시판에서 승낙번호 KP26122415381E001을 조회하면 확인할 수 있습니다. 표기 상호는 "오프라인판매점 · 휴대폰성지메카폰인천갈산점"입니다.
 
 ### Q. 오늘 휴대폰 시세표는 어떻게 받아볼 수 있나요?
 A. 자체 시세표는 매일 업데이트되며, 단골설정(당근) 또는 카카오채널 친구추가 후 요청하시면 링크로 안내드립니다. 표시 금액은 2026-12-31 단가표 기준이며 조건에 따라 달라질 수 있으니 방문 전 전화 010-8177-4544 또는 카카오채널로 확인해 주세요.
@@ -52,7 +52,7 @@ Meccaphone Incheon Galsan (operated under the brand Botong Saenghwal) is a mobil
 - Hours: Mon–Sat 10:30–20:00; Sun 11:00–17:00 (closed on public holidays)
 - Services: SKT, KT and LG U+ mobile phone plans (number porting, device upgrade, new activation), internet and TV, MVNO plans, and home rental (water purifiers, air purifiers, bidets, mattresses and more)
 - Free parking (B1–2F of Geumgang Plaza), cafe-style consultation space
-- Pre-consent registration (Korea Telecom Sales Association): PRE0000204953
+- Pre-consent registration (Korea Telecom Sales Association): KP26122415381E001
 - Rental catalog: https://nhs4544.github.io/botong-rental/
 - Kakao Channel: https://pf.kakao.com/_exbveX
 - Kakao Map: https://place.map.kakao.com/795777258
