@@ -942,6 +942,86 @@ body.calc-open { overflow: hidden; }
 .rental-banner a.rb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 18px; border-radius: 12px; background: linear-gradient(135deg, #f0dfb4 0%, #c9a24d 100%); color: #141414; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .rental-banner a.rb-btn::after { content: "↗"; font-weight: 800; }
 
+
+/* ── 자급제 + 알뜰폰 2안 비교 (A안 통신사 vs B안 자급제+알뜰폰) ── */
+#jagup-compare { scroll-margin-top: 122px; }
+#jagup-compare .jg-panel { display: flex; flex-direction: column; gap: 12px; }
+.jg-block { background: linear-gradient(180deg, #232327 0%, var(--panel) 100%); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; min-width: 0; }
+.jg-btitle { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+.jg-btitle small { font-size: 11.5px; font-weight: 600; color: var(--ink-mute); line-height: 1.4; }
+.jg-tag { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 34px; height: 22px; padding: 0 8px; border-radius: 7px; font-size: 11.5px; font-weight: 800; letter-spacing: 0; }
+.jg-tag.a { background: var(--red-soft); color: #ff8d92; border: 1px solid rgba(217,31,38,.35); }
+.jg-tag.b { background: rgba(201,162,77,.16); color: var(--gold-soft); border: 1px solid rgba(201,162,77,.38); }
+.jg-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; min-width: 0; }
+.jg-lbl { flex: 0 0 78px; padding-top: 13px; font-size: 12px; font-weight: 700; color: var(--ink-mute); line-height: 1.3; word-break: keep-all; }
+.jg-sel {
+  flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 36px 0 12px; border-radius: 12px;
+  background-color: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
+  font-size: 14px; font-weight: 700; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23cfcbc2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.jg-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 160px; min-width: 0; }
+.jg-chip { min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.jg-chip.on { background: var(--ink); border-color: var(--ink); color: #141414; }
+.jg-chip small { margin-left: 2px; font-size: 10.5px; font-weight: 700; color: var(--ink-mute); }
+.jg-chip.on small { color: #55524b; }
+.jg-linkbtn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 12px; border-radius: 10px; background: rgba(201,162,77,.12); border: 1px solid rgba(201,162,77,.45); color: var(--gold-soft); font-size: 12.5px; font-weight: 800; text-align: left; }
+.jg-inlinebtn { display: inline-flex; align-items: center; min-height: 32px; margin-left: 4px; padding: 0 10px; border-radius: 8px; background: rgba(201,162,77,.16); border: 1px solid rgba(201,162,77,.5); color: var(--gold-soft); font-size: 11.5px; font-weight: 800; }
+.jg-pmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 9px; font-size: 12.5px; color: var(--ink-soft); }
+.jg-pmeta b { color: var(--ink); font-size: 16px; font-weight: 800; }
+.jg-stock { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+.jg-stock.in { color: #7ee2a8; border-color: rgba(47,191,113,.45); background: rgba(47,191,113,.12); }
+.jg-stock.out { color: var(--ink-mute); background: rgba(255,255,255,.03); }
+.jg-stock.inquiry { color: var(--gold-soft); border-color: rgba(201,162,77,.4); background: rgba(201,162,77,.1); }
+.jg-warn { margin: 9px 0 0; padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--gold-soft); background: rgba(201,162,77,.1); border: 1px solid rgba(201,162,77,.32); word-break: keep-all; }
+.jg-warn b { font-weight: 800; }
+.jg-cats { margin-top: 10px; flex: none; }
+.jg-plans { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+@media (min-width: 720px) { .jg-plans { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1020px) { .jg-plans { grid-template-columns: 1fr 1fr 1fr; } }
+.jg-plan { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 11px 12px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); text-align: left; }
+.jg-plan.on { border-color: var(--gold); background: rgba(201,162,77,.08); box-shadow: 0 0 0 1px var(--gold) inset; }
+.jg-plan:active { transform: translateY(1px); }
+.jg-plan-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; }
+.jg-car { font-size: 11.5px; font-weight: 800; color: var(--gold-soft); }
+.jg-grp { padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 10.5px; font-weight: 700; color: var(--ink-mute); line-height: 1.35; word-break: keep-all; }
+.jg-plan-name { display: block; margin-top: 4px; font-size: 14px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; word-break: keep-all; }
+.jg-plan-fee { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.jg-plan-fee b { font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jg-norm { margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--ink-mute); }
+.jg-plan-spec { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--ink-mute); word-break: keep-all; }
+.jg-more { display: block; width: 100%; min-height: 44px; margin-top: 10px; border-radius: 12px; background: var(--panel-2); border: 1px dashed var(--line); color: var(--ink-soft); font-size: 13px; font-weight: 800; }
+.jg-count { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-mute); }
+.jg-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .jg-cards { grid-template-columns: 1fr 1fr; } }
+.jg-card { min-width: 0; padding: 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
+.jg-card.a.win { border-color: rgba(217,31,38,.65); box-shadow: 0 0 0 1px rgba(217,31,38,.35) inset; }
+.jg-card.b.win { border-color: rgba(201,162,77,.65); box-shadow: 0 0 0 1px rgba(201,162,77,.35) inset; }
+.jg-card h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+.jg-kv { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-soft); }
+.jg-kv b { flex: 0 0 auto; font-size: 14.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jg-kv.total { border-top: 1px solid var(--line); }
+.jg-kv.total span { color: var(--ink); font-weight: 800; }
+.jg-kv.total b { font-size: 18px; color: var(--gold-soft); }
+.jg-sub { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-mute); word-break: keep-all; }
+.jg-verdict { margin-top: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.jg-verdict.b { border-color: rgba(201,162,77,.55); background: linear-gradient(180deg, rgba(201,162,77,.14) 0%, rgba(201,162,77,.04) 100%); }
+.jg-verdict.a { border-color: rgba(217,31,38,.55); background: linear-gradient(180deg, rgba(217,31,38,.14) 0%, rgba(217,31,38,.04) 100%); }
+.jg-v-main { font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.jg-v-sub { margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.jg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.jg-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font-size: 13.5px; font-weight: 800; text-decoration: none; }
+.jg-btn.primary { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(217,31,38,.32); }
+.jg-btn.kk { background: #fee500; border-color: #fee500; color: #191600; }
+.jg-btn:active { transform: translateY(1px); }
+.jg-text-wrap { margin-top: 10px; }
+.jg-text-wrap summary { padding: 8px 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); cursor: pointer; }
+.jg-ta { width: 100%; min-height: 180px; margin-top: 6px; padding: 10px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-soft); font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
+.jg-fine { margin: 10px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-mute); word-break: keep-all; }
+.rc-jagbtn { grid-column: 1 / -1; min-height: 46px; border-radius: 12px; background: rgba(201,162,77,.12); border: 1px solid rgba(201,162,77,.45); color: var(--rc-gold-soft); font-size: 13.5px; font-weight: 800; }
+@media (max-width: 420px) { .jg-lbl { flex-basis: 64px; font-size: 11.5px; } }
+
 </style>
 
 <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -1200,6 +1280,7 @@ body.calc-open { overflow: hidden; }
       <a class="qn" href="#cash-special">특판</a>
       <a class="qn" href="#wired">인터넷·TV</a>
       <a class="qn" href="#mvno">알뜰폰</a>
+      <a class="qn" href="#jagup-compare">자급제 비교</a>
       <a class="qn" href="#preconsent">사전승낙서</a>
       <a class="qn gold ext" href="https://nhs4544.github.io/botong-rental/" target="_blank" rel="noopener noreferrer">렌탈 카탈로그</a>
     </div>
@@ -1275,6 +1356,7 @@ body.calc-open { overflow: hidden; }
         </div>
         <ul>
           <li>단말기 파손 케어 부가서비스의 월 요금은 기종별로 다릅니다.</li>
+          <li>유지기간 — SKT 당월 유지(1차월) · KT M+3개월 · LG U+ D+95일은 <b>1~3차월 유지(4차월 초 해지 권장)</b> 기준입니다.</li>
           <li>LG U+ V컬러링 플러스+벨링 월 요금(15,400원)은 업계 공개 자료 기준 (공식 재확인 필요).</li>
           <li>LG U+ 선택 부가서비스(교보SAM+구글 원 · 폰교체 슬림·패스)는 기본 조건 가격에 포함되지 않습니다.</li>
           <li>모델별 부가서비스 조건이 달라 일부 모델은 미가입 시 추가금이 다르게 적용될 수 있어요 · 정확한 금액은 상담 시 확인.</li>
@@ -1599,6 +1681,16 @@ body.calc-open { overflow: hidden; }
     </div>
   </section>
 
+  <section id="jagup-compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="bar"></span>자급제 + 알뜰폰 비교 <small>통신사 개통(A안) vs 자급제+알뜰폰(B안)</small></h2>
+      </div>
+      <p class="sec-sub">같은 폰을 <b>통신사로 개통할 때(A안)</b>와 <b>자급제폰을 사서 알뜰폰 유심으로 쓸 때(B안)</b>의 <b>24개월 총 예상 비용</b>을 나란히 비교해 드려요. 요금 계산기에서 보고 있는 모델·통신사·유형을 그대로 불러오고, 같은 모델 자급제폰을 자동으로 맞춰 드립니다. 자급제폰과 알뜰폰 요금제를 바꿔 가며 확인해 보세요.</p>
+      <div id="jagRoot"></div>
+    </div>
+  </section>
+
   <section id="rental">
     <div class="wrap">
       <div class="rental-banner">
@@ -1729,7 +1821,7 @@ body.calc-open { overflow: hidden; }
         <li>
           <div>
             <b>부가서비스</b>
-            <span>이 시세표의 금액은 <b>부가서비스 포함 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 기본 부가서비스는 <b>SKT</b> 필수 부가 마이스마트콜 3(3,500원 · 당월 유지) · 단말기 파손 케어 T 올케어+6(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L(9,900원 · M+3개월 유지) · 단말기 파손 케어 365 폰케어 서비스형(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 플러스+벨링(15,400원 · D+95일 유지) · 단말기 파손 케어 폰안심패스(모델별 상이 · D+95일 유지)입니다. 화면의 <b>요금제 · 부가서비스 선택 안내</b> 카드에서 항목을 끄면 미가입 시 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 3 · T 올케어+6 각 <b>+30,000</b>원, KT 필수팩 L <b>+60,000</b>원 · 365 폰케어 서비스형 <b>+30,000</b>원, LG U+ V컬러링 플러스+벨링 <b>+50,000</b>원 · 폰안심패스 <b>+25,000</b>원). 일부 모델은 부가서비스 조건이 달라 미가입 시 추가금이 다르게 적용될 수 있습니다. LG U+ V컬러링 플러스+벨링의 월 요금(15,400원)은 업계 공개 자료 기준(공식 재확인 필요)이며, LG U+ 선택 부가서비스(교보SAM+구글 원 · 폰교체 슬림·패스)는 기본 조건 가격에 포함되지 않습니다. 현금특판은 SKT T 올케어플러스 6(단말기 파손 케어) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. DP 개봉 특판은 전시·개봉 단말기로 등급(A급 초기필름 부착 / B·C급 초기필름 없음 / 등급 미표기)이 모델별로 다르며, 단순변심 교환·반품·개통철회 불가로 보증·외관 상태를 1:1 확인 후 출고합니다. DP 개봉 특판의 요금제·부가서비스·회선 유지 조건은 각 상품 상세 시트에 표시합니다. 키즈폰·알뜰폰에는 이 부가서비스 조건이 적용되지 않습니다. 할부 개통 시 연 5.9% 이율이 적용됩니다(원리금균등분할상환). 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
+            <span>이 시세표의 금액은 <b>부가서비스 포함 조건 기준</b>이며, 부가 미포함 선택 시 조건이 달라집니다(부가서비스 미가입 시 제시된 조건이 변경됩니다). 통신사별 기본 부가서비스는 <b>SKT</b> 필수 부가 마이스마트콜 3(3,500원 · 당월 유지) · 단말기 파손 케어 T 올케어+6(모델별 상이 · 당월 유지), <b>KT</b> 필수 부가 필수팩 L(9,900원 · M+3개월 유지 = 1~3차월 유지 · 4차월 초 해지 권장) · 단말기 파손 케어 365 폰케어 서비스형(모델별 상이 · M+3개월 유지), <b>LG U+</b> 필수 부가 V컬러링 플러스+벨링(15,400원 · D+95일 유지 = 1~3차월 유지 · 4차월 초 해지 권장) · 단말기 파손 케어 폰안심패스(모델별 상이 · D+95일 유지)입니다. 화면의 <b>요금제 · 부가서비스 선택 안내</b> 카드에서 항목을 끄면 미가입 시 추가금이 가격에 바로 반영됩니다(SKT 마이스마트콜 3 · T 올케어+6 각 <b>+30,000</b>원, KT 필수팩 L <b>+60,000</b>원 · 365 폰케어 서비스형 <b>+30,000</b>원, LG U+ V컬러링 플러스+벨링 <b>+50,000</b>원 · 폰안심패스 <b>+25,000</b>원). 일부 모델은 부가서비스 조건이 달라 미가입 시 추가금이 다르게 적용될 수 있습니다. LG U+ V컬러링 플러스+벨링의 월 요금(15,400원)은 업계 공개 자료 기준(공식 재확인 필요)이며, LG U+ 선택 부가서비스(교보SAM+구글 원 · 폰교체 슬림·패스)는 기본 조건 가격에 포함되지 않습니다. 현금특판은 SKT T 올케어플러스 6(단말기 파손 케어) · 마이스마트콜 3 가입 필수(M+1개월 유지) 조건입니다. 워치 동시 개통은 KT·LG U+ 갤럭시 플래그십 고가요금제 기준입니다. DP 개봉 특판은 전시·개봉 단말기로 등급(A급 초기필름 부착 / B·C급 초기필름 없음 / 등급 미표기)이 모델별로 다르며, 단순변심 교환·반품·개통철회 불가로 보증·외관 상태를 1:1 확인 후 출고합니다. DP 개봉 특판의 요금제·부가서비스·회선 유지 조건은 각 상품 상세 시트에 표시합니다. 키즈폰·알뜰폰에는 이 부가서비스 조건이 적용되지 않습니다. 할부 개통 시 연 5.9% 이율이 적용됩니다(원리금균등분할상환). 상품별 월 요금 · 해지 가능 시점은 상담 시 안내합니다.</span>
           </div>
         </li>
         <li>
@@ -1789,6 +1881,7 @@ body.calc-open { overflow: hidden; }
 <div id="dpRoot" class="rc-root" hidden></div>
 
 <script src="data.js"></script>
+<script src="jagup-data.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1806,19 +1899,19 @@ body.calc-open { overflow: hidden; }
        LG U+ V컬러링 플러스+벨링 +5만 · 폰안심패스 +2.5만 → 합 7.5만 */
   var ADDON_NOTE = "부가서비스 포함 조건 기준 · 부가 미포함 선택 시 조건이 달라집니다 · 미가입 시 조건 변경, 상담 시 확인";
   var ADDON_POLICY = {
-    SK: { services: "필수 부가 마이스마트콜 3 · 단말기 파손 케어 T 올케어+6 · 모델별 상이", keep: "당월 유지", keepLabel: "1차월",
+    SK: { services: "필수 부가 마이스마트콜 3 · 단말기 파손 케어 T 올케어+6 · 모델별 상이", keep: "당월 유지", keepLabel: "1차월 유지",
       monthlySum: "10,000 ~ 15,900원",
       items: [
         { id: "svc", kind: "부가서비스", name: "마이스마트콜 3", fee: "3,500원", keepShort: "당월 유지", surcharge: 30000 },
         { id: "ins", kind: "단말기 파손 케어", name: "T 올케어+6", fee: "모델별 상이", keepShort: "당월 유지", surcharge: 30000 }
       ] },
-    KT: { services: "필수 부가 필수팩 L · 단말기 파손 케어 365 폰케어 서비스형 · 모델별 상이", keep: "M+3개월 유지", keepLabel: "1~4차월",
+    KT: { services: "필수 부가 필수팩 L · 단말기 파손 케어 365 폰케어 서비스형 · 모델별 상이", keep: "M+3개월 유지", keepLabel: "1~3차월 유지 · 4차월 초 해지 권장",
       monthlySum: "15,800 ~ 23,900원",
       items: [
         { id: "svc", kind: "부가서비스", name: "필수팩 L", fee: "9,900원", keepShort: "M+3개월", surcharge: 60000 },
         { id: "ins", kind: "단말기 파손 케어", name: "365 폰케어 서비스형", fee: "모델별 상이", keepShort: "M+3개월", surcharge: 30000 }
       ] },
-    LG: { services: "필수 부가 V컬러링 플러스+벨링 · 단말기 파손 케어 폰안심패스 · 모델별 상이", keep: "D+95일 유지", keepLabel: "1~4차월",
+    LG: { services: "필수 부가 V컬러링 플러스+벨링 · 단말기 파손 케어 폰안심패스 · 모델별 상이", keep: "D+95일 유지", keepLabel: "1~3차월 유지 · 4차월 초 해지 권장",
       monthlySum: "20,200 ~ 25,900원",
       items: [
         { id: "svc", kind: "부가서비스", name: "V컬러링 플러스+벨링", fee: "15,400원", feeNote: "확인 필요", keepShort: "D+95일", surcharge: 50000 },
@@ -1972,6 +2065,7 @@ body.calc-open { overflow: hidden; }
     renderCond();
     renderPicks();
     renderModels();
+    renderJag();
     if (calc.open) renderCalc();
   }
   function toggleCond(el) {
@@ -3212,7 +3306,7 @@ body.calc-open { overflow: hidden; }
     html += '<div><span>7차월~ 통신요금 (' + calcFeeText(c.plan2, c.seon, c.wf2, c.bundle) + ')</span><b>' + won(c.comm2) + '</b></div>';
     var pol = addonPolicyOf(calc.carrier);
     var condLabel = (c.surcharge === 0) ? '포함 조건' : '미가입 반영';
-    html += '<div><span>부가서비스 (' + condLabel + ' · ' + pol.keep + ' ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
+    html += '<div><span>부가서비스 (' + condLabel + ' · ' + pol.keep + ' · ' + pol.keepLabel + ')</span><b>월 요금 상담 안내</b></div>';
     if (c.surcharge > 0) html += '<div><span>부가서비스 미가입 추가금 (' + addonOffNames(calc.carrier) + ')</span><b>+' + ease(c.surcharge) + '원</b></div>';
     if (c.watchCut > 0) html += '<div><span>워치 동시 개통</span><b>-' + ease(c.watchCut) + '원</b></div>';
     html += '<div><span>복지할인 (' + welfareCatOf(calc.welfareCat).n + ')</span><b>' + ((c.wf1 + c.wf2 > 0) ? ('1~6차월 -' + ease(c.wf1) + '원 · 7차월~ -' + ease(c.wf2) + '원') : '없음') + '</b></div>';
@@ -3283,7 +3377,7 @@ body.calc-open { overflow: hidden; }
     var allAddonOn = addonSurchargeOf(calc.carrier, m.slug, calc.gb) === 0;
     html += '<div class="rc-sec"><div class="rc-lbl">부가서비스 조건 <span class="rc-chk">' + (allAddonOn ? '포함 조건 기준' : '미가입 반영') + '</span></div>';
     html += '<div class="rc-note gold">' + ADDON_NOTE + '</div>';
-    html += '<div class="rc-addon-svc"><b>' + calcCarrierName(calc.carrier) + '</b> · ' + pol.services + ' · ' + pol.keep + ' (' + pol.keepLabel + ')</div>';
+    html += '<div class="rc-addon-svc"><b>' + calcCarrierName(calc.carrier) + '</b> · ' + pol.services + ' · ' + pol.keep + ' · ' + pol.keepLabel + '</div>';
     html += '<div class="tog-list">';
     addonItemsOf(calc.carrier, m.slug, calc.gb).forEach(function (it) { html += togBtnHtml(calc.carrier, it); });
     html += watchTogHtml(calc.carrier, m.slug);
@@ -3371,6 +3465,7 @@ body.calc-open { overflow: hidden; }
     html += '<div class="rc-actions">' +
             '<a class="tel" href="tel:01081774544">전화 문의</a>' +
             '<a class="kk" data-kakao href="https://pf.kakao.com/_exbveX" target="_blank" rel="noopener">이 조건 문의하기</a>' +
+            '<button type="button" class="rc-jagbtn" data-kc-act="jag">자급제 + 알뜰폰과 24개월 비용 비교하기 →</button>' +
             '</div>';
     html += '</section>';
     return html;
@@ -3385,6 +3480,7 @@ body.calc-open { overflow: hidden; }
     calcRoot.innerHTML = calcSheetHtml();
     var newSheet = calcRoot.querySelector ? calcRoot.querySelector(".rc-sheet") : null;
     if (newSheet) newSheet.scrollTop = prevScroll;
+    jagSyncFromCalc();
   }
   function calcRefreshOutputs() {
     if (!calcRoot || !calcRoot.querySelector) return;
@@ -3485,6 +3581,7 @@ body.calc-open { overflow: hidden; }
         if (act === "close" || act === "close-bg") closeCalc();
         else if (act === "welfare-direct") calcFocusInput("welfare");
         else if (act === "plan2-direct") calcFocusInput("plan2");
+        else if (act === "jag") { closeCalc(); jagGoto(); }
       }
     });
     calcRoot.addEventListener("input", function (ev) {
@@ -3575,6 +3672,573 @@ body.calc-open { overflow: hidden; }
     note: function () { return document.getElementById("filterNote").innerHTML; }
   };
 
+  /* ══════════════════════════════════════════════════════════════
+     자급제 + 알뜰폰 2안 비교 — A안(통신사 개통) vs B안(자급제+알뜰폰)
+     · 자급제폰: window.MEKA_JAGUP.phones (고객 판매가 · 현금완납)
+     · 알뜰폰: window.MEKA_JAGUP.plans — order 가 추천 순서(고정)
+     · 알뜰폰 월 요금은 공식 월 요금 그대로 표시 (별도 차감 없음)
+     ══════════════════════════════════════════════════════════════ */
+  var JAG_DATA = window.MEKA_JAGUP || { phones: [], plans: [] };
+  var JAG_PHONES = JAG_DATA.phones || [];
+  var JAG_PLANS = (JAG_DATA.plans || []).filter(function (p) { return p && p.fee !== null && p.fee !== undefined; })
+    .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+  var JAG_USIM = 8800;
+  var JAG_CATS = [["all", "전체 추천"], ["unlim", "데이터 무제한"], ["budget", "가성비"], ["practical", "적당히(실속)"], ["talk", "통화·어르신"], ["kids", "키즈"]];
+  var JAG_PRECON_URL = "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000204953&YN=1";
+  var JAG_GUIDE_URL = "https://pf.kakao.com/_exbveX/115811037";
+  var jagRoot = document.getElementById("jagRoot");
+  var jag = { slug: "", gb: null, carrier: "", type: "", support: "PUB", plan2: PLAN2_DEFAULT,
+              phoneId: "", pinned: false, cat: "all", planOrder: null, limit: 12 };
+
+  function jagEsc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function jagAmt(n) {
+    n = Math.round(Number(n) || 0);
+    return n === 0 ? "—" : ease(n) + "원";
+  }
+  function jagFindPhone(id) {
+    for (var i = 0; i < JAG_PHONES.length; i++) if (JAG_PHONES[i].id === id) return JAG_PHONES[i];
+    return null;
+  }
+  function jagFindPlan(order) {
+    if (order === null || order === undefined) return null;
+    var o = Number(order);
+    for (var i = 0; i < JAG_PLANS.length; i++) if (Number(JAG_PLANS[i].order) === o) return JAG_PLANS[i];
+    return null;
+  }
+  function jagStatusRank(s) { return s === "in" ? 0 : (s === "inquiry" ? 1 : 2); }
+  function jagStockShort(s) { return s === "in" ? "재고 있음" : (s === "inquiry" ? "재고 문의" : "재고 없음"); }
+  function jagSortedPhones() {
+    return JAG_PHONES.slice().sort(function (a, b) {
+      var ra = jagStatusRank(a.status), rb = jagStatusRank(b.status);
+      if (ra !== rb) return ra - rb;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+  }
+  function jagNorm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/갤럭시/g, "galaxy").replace(/아이폰/g, "iphone")
+      .replace(/울트라/g, "ultra").replace(/플러스/g, "plus").replace(/폴드/g, "fold").replace(/플립/g, "flip")
+      .replace(/와이드/g, "wide").replace(/버디/g, "buddy").replace(/점프/g, "jump").replace(/퀀텀/g, "quantum").replace(/엣지/g, "edge")
+      .replace(/\+/g, "plus").replace(/[^a-z0-9]/g, "");
+  }
+  function jagSplitName(name) {
+    var raw = String(name || "").trim();
+    var cap = 0;
+    var m = /(2\s*TB|1\s*TB|2\s*T|1\s*T|(\d{2,4})\s*GB?)\s*$/i.exec(raw);
+    if (m) {
+      var tk = m[1].replace(/\s+/g, "").toUpperCase();
+      if (tk.indexOf("TB") >= 0 || tk === "1T" || tk === "2T") cap = tk.charAt(0) === "2" ? 2000 : 1000;
+      else cap = Number(tk.replace(/G.*/, ""));
+      if (cap >= 8) raw = raw.slice(0, m.index);
+      else cap = 0;
+    }
+    return { base: jagNorm(raw), cap: cap };
+  }
+  function jagMatchPhone(m, gb) {
+    if (!m || !JAG_PHONES.length) return null;
+    var wants = [jagNorm(m.name_en || ""), jagNorm(m.name || "")];
+    for (var i = 0; i < JAG_PHONES.length; i++) {
+      var ph = JAG_PHONES[i];
+      var sp = jagSplitName(ph.name);
+      if (wants.indexOf(sp.base) < 0) continue;
+      var cap = sp.cap || (m.storages[0] ? Number(m.storages[0].gb) : 0);
+      if (cap === Number(gb)) return ph;
+    }
+    return null;
+  }
+  function jagAutoPickPhone() {
+    var m = modelBySlug(jag.slug);
+    if (m) {
+      var hit = jagMatchPhone(m, jag.gb);
+      if (hit) { jag.phoneId = hit.id; return; }
+    }
+    if (!jagFindPhone(jag.phoneId)) {
+      var first = null;
+      for (var i = 0; i < JAG_PHONES.length; i++) if (JAG_PHONES[i].status === "in") { first = JAG_PHONES[i]; break; }
+      var pick = first || JAG_PHONES[0];
+      jag.phoneId = pick ? pick.id : "";
+    }
+  }
+  function jagStorLabel(m, gb) {
+    if (!m) return "";
+    for (var i = 0; i < m.storages.length; i++) if (Number(m.storages[i].gb) === Number(gb)) return m.storages[i].label;
+    return m.storages[0] ? m.storages[0].label : "";
+  }
+
+  /* ── 알뜰폰 요금제 분류 (매장용과 동일 기준) ── */
+  function jagGbOf(p) {
+    var m = /([\d.]+)\s*GB/i.exec(String(p.data || ""));
+    if (m) return parseFloat(m[1]);
+    if (/무제한/.test(String(p.data || ""))) return 999;
+    return 0;
+  }
+  function jagCatOf(p) {
+    var g = String(p.group || ""), d = String(p.data || ""), nm = String(p.name || ""), vo = String(p.voice || "");
+    var gb = jagGbOf(p);
+    var unlim = /완전\s*무제한/.test(g) || /무제한/.test(d) || gb >= 100;
+    var kids = /키즈|어린이|\uC8FC\uB2C8\uC5B4|junior/i.test(nm + " " + g);
+    var talk = !unlim && /통화|30분|50분|100분|150분|200분|300분|어르신/.test(nm + " " + vo) && p.fee <= 25000;
+    var budget = p.fee <= 15000;
+    var practical = !unlim && gb >= 5 && gb <= 50 && p.fee <= 35000;
+    var out = ["all"];
+    if (unlim) out.push("unlim");
+    if (budget) out.push("budget");
+    if (practical) out.push("practical");
+    if (talk) out.push("talk");
+    if (kids) out.push("kids");
+    return out;
+  }
+  var JAG_CAT_MAP = null;
+  function jagCatsOf(p) {
+    if (!JAG_CAT_MAP) JAG_CAT_MAP = {};
+    var k = String(p.order);
+    if (!JAG_CAT_MAP[k]) JAG_CAT_MAP[k] = jagCatOf(p);
+    return JAG_CAT_MAP[k];
+  }
+  function jagPlansInCat(cat) {
+    if (!cat || cat === "all") return JAG_PLANS.slice();
+    return JAG_PLANS.filter(function (p) { return jagCatsOf(p).indexOf(cat) >= 0; });
+  }
+  function jagCatCount(cat) { return jagPlansInCat(cat).length; }
+
+  /* ── A안 (통신사 개통 · 현금완납) ── */
+  function jagA() {
+    var m = modelBySlug(jag.slug);
+    if (!m) return null;
+    var opts = calcOptions(m, jag.gb);
+    var offer = (opts.offers[jag.carrier] && opts.offers[jag.carrier][jag.type]) ? opts.offers[jag.carrier][jag.type] : { ok: false, price: null, note: "" };
+    var seon = jag.support === "SEON";
+    var basePrice = offer.ok ? offer.price : null;
+    var surcharge = addonSurchargeOf(jag.carrier, m.slug, jag.gb);
+    var watchCut = watchCutOf(jag.carrier, m.slug);
+    var adjPrice = (basePrice !== null) ? (basePrice + surcharge - watchCut) : null;
+    var consult = (adjPrice !== null && adjPrice <= 0);
+    var pubPrice = (adjPrice !== null && !consult) ? adjPrice : null;
+    var principal = seon ? opts.msrp : (pubPrice !== null ? pubPrice : opts.msrp);
+    var plan1 = planDefaultFor(jag.carrier, jag.type, jag.slug);
+    var plan2 = Math.max(0, Number(jag.plan2) || 0);
+    var comm1 = Math.round(seon ? plan1 * 0.75 : plan1);
+    var comm2 = Math.round(seon ? plan2 * 0.75 : plan2);
+    var usim = (jag.type === "MNP") ? JAG_USIM : 0;
+    var sum1 = comm1 * 6, sum2 = comm2 * 18;
+    var total24 = principal + sum1 + sum2 + usim;
+    var avg1_6 = Math.round((comm1 * 6 + usim) / 6);
+    var noteA = "";
+    if (!offer.ok) noteA = "선택한 통신사·유형은 오늘 공시 구매가 정보가 없어 출고가 기준 참고 금액으로 계산했어요.";
+    else if (consult) noteA = "선택한 조건은 오늘 상담 문의 조건이라 출고가 기준 참고 금액으로 계산했어요.";
+    else if (seon) noteA = "선택약정 25%는 요금 25% 할인 적용 · 단말기는 출고가 기준이에요.";
+    return { m: m, opts: opts, offer: offer, seon: seon, surcharge: surcharge, watchCut: watchCut, consult: consult, pubPrice: pubPrice,
+      principal: principal, plan1: plan1, plan2: plan2, comm1: comm1, comm2: comm2, usim: usim, sum1: sum1, sum2: sum2,
+      total24: total24, avg1_6: avg1_6, avg7_24: comm2, carrierName: calcCarrierName(jag.carrier), gbLabel: jagStorLabel(m, jag.gb), noteA: noteA };
+  }
+
+  /* ── B안 (자급제 + 알뜰폰 · 현금완납) ── */
+  function jagB() {
+    var ph = jagFindPhone(jag.phoneId), p = jagFindPlan(jag.planOrder);
+    if (!ph || !p) return null;
+    var price = Number(ph.salePrice) || 0;
+    var fee = Number(p.fee) || 0;
+    var usim = JAG_USIM;
+    var feeSum = fee * 24;
+    var total24 = price + feeSum + usim;
+    return { ph: ph, p: p, price: price, fee: fee, usim: usim, feeSum: feeSum, total24: total24, first: fee + usim,
+      avg1_6: Math.round((fee * 6 + usim) / 6), avg7_24: fee };
+  }
+  function jagCmp() {
+    var A = jagA(), B = jagB();
+    if (!A || !B) return null;
+    var diffTotal = A.total24 - B.total24;
+    var diffDev = A.principal - B.price;
+    return { A: A, B: B, diffTotal: diffTotal, diffDev: diffDev,
+      winTotal: diffTotal === 0 ? "same" : (diffTotal > 0 ? "B" : "A"),
+      winDev: diffDev === 0 ? "same" : (diffDev > 0 ? "B" : "A") };
+  }
+  function jagVerdict(c) {
+    var main;
+    if (c.winTotal === "same") main = "A안과 B안의 24개월 총 예상 비용이 같아요.";
+    else main = (c.winTotal === "B" ? "B안(자급제+알뜰폰)" : "A안(통신사)") + "이 " + ease(Math.abs(c.diffTotal)) + "원 유리!";
+    var sub = "24개월 총액 기준";
+    if (c.winDev === "same") sub += " · 단말가만 보면 두 안이 같아요";
+    else sub += " · 단말가만 보면 " + (c.winDev === "A" ? "A안(통신사)" : "B안(자급제+알뜰폰)") + "이 " + ease(Math.abs(c.diffDev)) + "원 저렴";
+    return { main: main, sub: sub };
+  }
+
+  /* ── 고객 문의용 비교 문구 ── */
+  function jagCopyText() {
+    var c = jagCmp();
+    if (!c) return "";
+    var A = c.A, B = c.B, p = B.p, ph = B.ph;
+    var typeTxt = TYPE_LABEL[jag.type] || jag.type;
+    var supTxt = A.seon ? "선택약정 25%" : "공시지원금";
+    var V = jagVerdict(c);
+    var L = [];
+    L.push("[메카폰 인천갈산점 · 통신사 vs 자급제+알뜰폰 2안 비교]");
+    L.push("기준일 " + (D.meta.built_at || ""));
+    L.push("");
+    L.push("■ A안 · 통신사 개통");
+    L.push("· " + A.m.name + " " + A.gbLabel + " · " + A.carrierName + " " + typeTxt + " · " + supTxt);
+    L.push("· 고객 구매가(현금완납): " + jagAmt(A.principal) + " (할부이자 없음)" + (A.noteA ? " ※ " + A.noteA : ""));
+    L.push("· 월 예상 납부액: 1~6차월 월 " + jagAmt(A.comm1) + " / 7~24차월 월 " + jagAmt(A.comm2));
+    L.push("· 24개월 총 예상 비용: " + jagAmt(A.total24));
+    L.push("");
+    L.push("■ B안 · 자급제 + 알뜰폰");
+    L.push("· " + ph.name + (ph.condition ? " (" + ph.condition + ")" : "") + " · " + p.carrier + " " + p.name);
+    L.push("· 음성 / 문자 / 데이터: " + (p.voice || "-") + " / " + (p.sms || "-") + " / " + (p.data || "-") + (p.speed && p.speed !== "-" ? " (" + p.speed + ")" : ""));
+    L.push("· 자급제 단말가(현금완납): " + jagAmt(B.price) + " (할부이자 없음)");
+    L.push("· 알뜰폰 월 요금: " + jagAmt(B.fee) + (p.group ? " · " + p.group : ""));
+    L.push("· 유심비: " + jagAmt(B.usim) + " (1차월 1회)");
+    L.push("· 월 예상 납부액: 1차월 " + jagAmt(B.first) + " / 2~24차월 월 " + jagAmt(B.fee));
+    L.push("· 24개월 총 예상 비용: " + jagAmt(B.total24));
+    L.push("");
+    L.push("■ 2안 비교 (현금완납 기준)");
+    L.push("· 초기 단말 부담금: A안 " + jagAmt(A.principal) + " / B안 " + jagAmt(B.price) +
+      (c.diffDev === 0 ? " (동일)" : " (" + (c.winDev === "A" ? "A안" : "B안") + "이 " + jagAmt(Math.abs(c.diffDev)) + " 저렴)"));
+    L.push("· 월 평균 납부액 (1~6차월): A안 " + jagAmt(A.avg1_6) + " / B안 " + jagAmt(B.avg1_6));
+    L.push("· 월 평균 납부액 (7~24차월): A안 " + jagAmt(A.avg7_24) + " / B안 " + jagAmt(B.avg7_24));
+    L.push("· 24개월 총 예상 비용: A안 " + jagAmt(A.total24) + " / B안 " + jagAmt(B.total24));
+    L.push("· 결론: " + V.main + " (" + V.sub + ")");
+    L.push("");
+    L.push("■ 주의사항");
+    L.push("※ 참고용 예상 금액이며, 실제 조건은 개통 시 확정됩니다.");
+    L.push("※ A안은 부가서비스 포함 조건의 공시 구매가·기준 요금제(1~6차월) 기준입니다" + (A.usim ? " (번호이동 유심비 " + jagAmt(A.usim) + " 1차월 1회 포함)" : " (기기변경 유심비 없음)") + ". 부가서비스 월 요금·복지·결합 할인은 별도 상담으로 안내합니다.");
+    L.push("※ B안은 자급제 단말가(현금완납) + 알뜰폰 월 요금 24개월 + 유심비 " + jagAmt(JAG_USIM) + "(1차월 1회) 기준입니다. 알뜰폰 요금·약정·프로모션 조건은 통신사 정책과 가입 시점에 따라 달라질 수 있습니다.");
+    L.push("※ " + (JAG_DATA.built_at || D.meta.built_at || "") + " 기준 · 자급제 단말 재고는 변동될 수 있어 방문 전 확인 부탁드려요.");
+    L.push("");
+    L.push("■ 사전승낙서 · 필수 안내");
+    L.push("· 사전승낙서(PRE0000204953): " + JAG_PRECON_URL);
+    L.push("· 요금제·부가서비스·가입조건 필수 안내: " + JAG_GUIDE_URL);
+    L.push("");
+    L.push("■ 메카폰 인천갈산점");
+    L.push("· 영업시간 " + D.meta.hours + " · " + D.meta.parking);
+    L.push("· 전화 010-8177-4544 · " + D.meta.address);
+    return L.join("\n");
+  }
+
+  function jagPlanCard(p, on) {
+    var grp = String(p.group || "");
+    var norm = (p.normalFee && Number(p.normalFee) > Number(p.fee)) ? '<span class="jg-norm">정상 요금 ' + jagEsc(jagAmt(p.normalFee)) + '</span>' : '';
+    return '<button type="button" class="jg-plan' + (on ? ' on' : '') + '" data-jg-plan="' + p.order + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="jg-plan-top"><b class="jg-car">' + jagEsc(p.carrier) + '</b>' + (grp ? '<span class="jg-grp">' + jagEsc(grp) + '</span>' : '') + '</span>' +
+      '<span class="jg-plan-name">' + jagEsc(p.name) + '</span>' +
+      '<span class="jg-plan-fee">월 <b>' + jagEsc(jagAmt(p.fee)) + '</b> ' + norm + '</span>' +
+      '<span class="jg-plan-spec">음성 ' + jagEsc(p.voice || '-') + ' · 문자 ' + jagEsc(p.sms || '-') + ' · 데이터 ' + jagEsc(p.data || '-') + (p.speed && p.speed !== '-' ? ' (' + jagEsc(p.speed) + ')' : '') + '</span>' +
+      '</button>';
+  }
+
+  function renderJag() {
+    if (!jagRoot) return;
+    var m = modelBySlug(jag.slug);
+    if (!m) { m = D.models[0]; jag.slug = m.slug; jag.gb = m.storages[0].gb; }
+    var gbOk = false;
+    for (var i = 0; i < m.storages.length; i++) if (Number(m.storages[i].gb) === Number(jag.gb)) gbOk = true;
+    if (!gbOk) jag.gb = m.storages[0].gb;
+    if (!jag.carrier) jag.carrier = CARRIERS[0].id;
+    if (!jag.type) jag.type = "MNP";
+    if (!jag.phoneId) jagAutoPickPhone();
+    var opts = calcOptions(m, jag.gb);
+    var list = jagPlansInCat(jag.cat);
+    var curPlan = jagFindPlan(jag.planOrder);
+    if (!curPlan || list.indexOf(curPlan) < 0) { curPlan = list.length ? list[0] : null; jag.planOrder = curPlan ? curPlan.order : null; }
+    var hit = jagMatchPhone(m, jag.gb);
+    var ph = jagFindPhone(jag.phoneId);
+    var h = '<div class="jg-panel">';
+
+    /* A안 조건 */
+    h += '<div class="jg-block">';
+    h += '<div class="jg-btitle"><span class="jg-tag a">A안</span>통신사 개통 조건<small>모델 카드를 열면 보고 있는 모델·조건과 자동으로 맞춰져요</small></div>';
+    h += '<div class="jg-row"><label class="jg-lbl" for="jgModel">모델</label><select id="jgModel" class="jg-sel" aria-label="비교할 통신사 모델">' +
+      D.models.map(function (x) { return '<option value="' + jagEsc(x.slug) + '"' + (x.slug === jag.slug ? ' selected' : '') + '>' + jagEsc(x.name) + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="jg-row"><span class="jg-lbl">용량</span><div class="jg-chips">';
+    m.storages.forEach(function (s) {
+      var on = Number(s.gb) === Number(jag.gb);
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" data-jg-gb="' + s.gb + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + jagEsc(s.label) + '</button>';
+    });
+    h += '</div></div>';
+    h += '<div class="jg-row"><span class="jg-lbl">통신사</span><div class="jg-chips">';
+    CARRIERS.forEach(function (c) {
+      var on = c.id === jag.carrier;
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" data-jg-carrier="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + jagEsc(c.name) + '</button>';
+    });
+    h += '</div></div>';
+    h += '<div class="jg-row"><span class="jg-lbl">유형</span><div class="jg-chips">';
+    [["MNP", "번호이동"], ["CHG", "기기변경"]].forEach(function (t) {
+      var oo = opts.offers[jag.carrier] ? opts.offers[jag.carrier][t[0]] : null;
+      var on = t[0] === jag.type;
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" data-jg-type="' + t[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t[1] + (oo && oo.ok ? '' : ' <small>상담</small>') + '</button>';
+    });
+    h += '</div></div>';
+    h += '<div class="jg-row"><span class="jg-lbl">지원 방식</span><div class="jg-chips">';
+    [["PUB", "공시지원금"], ["SEON", "선택약정 25%"]].forEach(function (t) {
+      var on = t[0] === jag.support;
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" data-jg-support="' + t[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t[1] + '</button>';
+    });
+    h += '</div></div>';
+    h += '<div class="jg-row"><span class="jg-lbl">7차월~ 요금제</span><div class="jg-chips">';
+    var p2hit = false;
+    PLAN2_CHIPS.forEach(function (v) {
+      var on = Number(jag.plan2) === v; if (on) p2hit = true;
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" data-jg-plan2="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">월 ' + ease(v) + '원</button>';
+    });
+    if (!p2hit) h += '<button type="button" class="jg-chip on" data-jg-plan2="' + Number(jag.plan2) + '" aria-pressed="true">월 ' + ease(jag.plan2) + '원</button>';
+    h += '</div></div>';
+    h += '<button type="button" class="jg-linkbtn" data-jg-act="calc">이 조건으로 요금 계산기에서 자세히 보기 →</button>';
+    h += '</div>';
+
+    /* B안 자급제폰 */
+    h += '<div class="jg-block">';
+    h += '<div class="jg-btitle"><span class="jg-tag b">B안</span>자급제폰 선택<small>고객 판매가 · 현금완납 · ' + JAG_PHONES.length + '종</small></div>';
+    h += '<div class="jg-row"><label class="jg-lbl" for="jgPhone">자급제폰</label><select id="jgPhone" class="jg-sel" aria-label="자급제폰 선택">' +
+      jagSortedPhones().map(function (x) {
+        return '<option value="' + jagEsc(x.id) + '"' + (x.id === jag.phoneId ? ' selected' : '') + '>' + jagEsc(x.name) +
+          (x.condition && x.condition !== "미개봉" ? ' (' + jagEsc(x.condition) + ')' : '') + ' · ' + jagStockShort(x.status) + ' · ' + ease(x.salePrice) + '원</option>';
+      }).join('') + '</select></div>';
+    if (ph) {
+      h += '<div class="jg-pmeta"><span class="jg-stock ' + jagEsc(ph.status) + '">' + jagEsc(ph.stock_label || jagStockShort(ph.status)) + '</span>' +
+        '<span>' + jagEsc(ph.condition || "") + '</span><b class="num">' + ease(ph.salePrice) + '원</b><span>현금완납</span></div>';
+    }
+    if (!hit) {
+      h += '<p class="jg-warn">선택한 A안 모델(' + jagEsc(m.name) + ' ' + jagEsc(jagStorLabel(m, jag.gb)) + ')과 같은 모델·용량의 자급제폰이 목록에 없어요. 위 목록에서 다른 자급제폰을 골라 비교해 보세요.</p>';
+    } else if (hit.id !== jag.phoneId) {
+      h += '<p class="jg-warn">같은 모델 자급제폰 <b>' + jagEsc(hit.name) + '</b>이 목록에 있어요. <button type="button" class="jg-inlinebtn" data-jg-act="match">이 폰으로 맞추기</button></p>';
+    }
+    if (ph && ph.status !== "in") {
+      h += '<p class="jg-warn">선택한 자급제폰은 ' + (ph.status === "inquiry" ? "재고 문의" : "재고 없음") + ' 상태로 표시되어 있어요. 방문 전 재고를 꼭 확인해 주세요.</p>';
+    }
+    h += '</div>';
+
+    /* B안 알뜰폰 요금제 */
+    h += '<div class="jg-block">';
+    h += '<div class="jg-btitle">알뜰폰 요금제 추천<small>추천 순서 · 월 요금 부가세 포함 · ' + JAG_PLANS.length + '개</small></div>';
+    h += '<div class="jg-chips jg-cats" role="tablist" aria-label="알뜰폰 요금제 분류">';
+    JAG_CATS.forEach(function (ct) {
+      var n = jagCatCount(ct[0]);
+      if (ct[0] !== "all" && n === 0) return;
+      var on = jag.cat === ct[0];
+      h += '<button type="button" class="jg-chip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-jg-cat="' + ct[0] + '">' + jagEsc(ct[1]) + ' <small>' + n + '</small></button>';
+    });
+    h += '</div>';
+    var shown = list.slice(0, jag.limit);
+    h += '<div class="jg-plans">' + shown.map(function (p) { return jagPlanCard(p, curPlan && p.order === curPlan.order); }).join('') + '</div>';
+    if (list.length > shown.length) h += '<button type="button" class="jg-more" data-jg-more="1">더 보기 (남은 ' + (list.length - shown.length) + '개)</button>';
+    h += '<p class="jg-count">' + jagEsc(JAG_CATS.filter(function (x) { return x[0] === jag.cat; })[0][1]) + ' ' + list.length + '개 중 ' + shown.length + '개 표시</p>';
+    h += '</div>';
+
+    /* 결과 */
+    var C = jagCmp();
+    if (C) {
+      var A = C.A, B = C.B, bp = B.p, bph = B.ph;
+      var typeTxt = TYPE_LABEL[jag.type] || jag.type;
+      var supTxt = A.seon ? "선택약정 25%" : "공시지원금";
+      var V = jagVerdict(C);
+      h += '<div class="jg-cards">';
+      h += '<div class="jg-card a' + (C.winTotal === "A" ? " win" : "") + '"><h3><span class="jg-tag a">A안</span>통신사 개통</h3>' +
+        '<div class="jg-kv"><span>단말 부담금 (현금완납)</span><b>' + jagAmt(A.principal) + '</b></div>' +
+        '<div class="jg-kv"><span>월 평균 납부액 (1~6차월)</span><b>' + jagAmt(A.avg1_6) + '</b></div>' +
+        '<div class="jg-kv"><span>월 평균 납부액 (7~24차월)</span><b>' + jagAmt(A.avg7_24) + '</b></div>' +
+        '<div class="jg-kv total"><span>24개월 총 예상 비용</span><b>' + jagAmt(A.total24) + '</b></div>' +
+        '<p class="jg-sub">' + jagEsc(A.m.name) + ' ' + jagEsc(A.gbLabel) + ' · ' + jagEsc(A.carrierName) + ' ' + typeTxt + ' · ' + supTxt + '</p>' +
+        '<p class="jg-sub">1~6차월 요금제 월 ' + ease(A.plan1) + '원' + (A.seon ? ' (선택약정 25% 적용 월 ' + jagAmt(A.comm1) + ')' : '') + ' · 7차월~ 월 ' + ease(A.plan2) + '원' + (A.usim ? ' · 번호이동 유심비 ' + jagAmt(A.usim) + '(1차월 1회)' : '') + '</p>' +
+        (A.noteA ? '<p class="jg-warn">' + jagEsc(A.noteA) + '</p>' : '') +
+        '</div>';
+      h += '<div class="jg-card b' + (C.winTotal === "B" ? " win" : "") + '"><h3><span class="jg-tag b">B안</span>자급제 + 알뜰폰</h3>' +
+        '<div class="jg-kv"><span>단말 부담금 (현금완납)</span><b>' + jagAmt(B.price) + '</b></div>' +
+        '<div class="jg-kv"><span>월 평균 납부액 (1~6차월)</span><b>' + jagAmt(B.avg1_6) + '</b></div>' +
+        '<div class="jg-kv"><span>월 평균 납부액 (7~24차월)</span><b>' + jagAmt(B.avg7_24) + '</b></div>' +
+        '<div class="jg-kv total"><span>24개월 총 예상 비용</span><b>' + jagAmt(B.total24) + '</b></div>' +
+        '<p class="jg-sub">' + jagEsc(bph.name) + (bph.condition ? ' · ' + jagEsc(bph.condition) : '') + ' · ' + jagEsc(bp.carrier) + ' ' + jagEsc(bp.name) + '</p>' +
+        '<p class="jg-sub">음성 ' + jagEsc(bp.voice || '-') + ' · 문자 ' + jagEsc(bp.sms || '-') + ' · 데이터 ' + jagEsc(bp.data || '-') + (bp.speed && bp.speed !== '-' ? ' (' + jagEsc(bp.speed) + ')' : '') + ' · 알뜰폰 월 ' + jagAmt(B.fee) + ' · 유심비 ' + jagAmt(B.usim) + '(1차월 1회)</p>' +
+        '</div>';
+      h += '</div>';
+      h += '<div class="jg-verdict ' + (C.winTotal === "B" ? "b" : (C.winTotal === "A" ? "a" : "same")) + '"><div class="jg-v-main">' + jagEsc(V.main) + '</div><div class="jg-v-sub">' + jagEsc(V.sub) + '</div></div>';
+      h += '<div class="jg-actions">' +
+        '<button type="button" class="jg-btn primary" data-jg-copy="cmp">비교 문의 문구 복사</button>' +
+        '<a class="jg-btn kk" data-kakao href="' + JAG_GUIDE_URL + '" target="_blank" rel="noopener">카카오톡으로 문의하기</a>' +
+        '<a class="jg-btn tel" href="tel:01081774544">전화 문의</a>' +
+        '</div>';
+      h += '<details class="jg-text-wrap" id="jgTextDetails"><summary>문의 문구 보기 (길게 눌러 복사)</summary><textarea id="jgTextTa" class="jg-ta" readonly rows="14">' + jagEsc(jagCopyText()) + '</textarea></details>';
+    } else {
+      h += '<p class="jg-warn">비교할 자급제폰과 알뜰폰 요금제를 선택해 주세요.</p>';
+    }
+    h += '<p class="jg-fine">※ 참고용 예상 금액이며, 실제 조건은 개통 시 확정됩니다. A안은 부가서비스 포함 조건의 공시 구매가와 기준 요금제(1~6차월) 기준으로, 요금 계산기와 같은 계산에 번호이동 유심비 ' + ease(JAG_USIM) + '원(1차월 1회)을 포함했습니다(기기변경은 유심비 없음). 부가서비스 월 요금과 복지·결합 할인은 포함하지 않아 요금 계산기에서 따로 확인해 주세요. B안은 자급제 단말가(현금완납) + 알뜰폰 월 요금 24개월 + 유심비 ' + ease(JAG_USIM) + '원(1차월 1회) 기준이며, 알뜰폰 요금·약정·프로모션 조건은 통신사 정책과 가입 시점에 따라 달라질 수 있습니다. 자급제 단말 재고는 변동될 수 있어 방문 전 확인 부탁드려요.</p>';
+    h += '</div>';
+    jagRoot.innerHTML = h;
+  }
+
+  function jagFixCT() {
+    var m = modelBySlug(jag.slug);
+    if (!m) return;
+    var opts = calcOptions(m, jag.gb);
+    var cur = opts.offers[jag.carrier] ? opts.offers[jag.carrier][jag.type] : null;
+    if (cur && cur.ok) return;
+    var alt = jag.type === "MNP" ? "CHG" : "MNP";
+    var ao = opts.offers[jag.carrier] ? opts.offers[jag.carrier][alt] : null;
+    if (ao && ao.ok) { jag.type = alt; return; }
+    var b = calcBestDefault(opts);
+    if (b && b.carrier && opts.offers[b.carrier] && opts.offers[b.carrier][b.type] && opts.offers[b.carrier][b.type].ok) {
+      jag.carrier = b.carrier; jag.type = b.type;
+    }
+  }
+  function jagPushToCalc() {
+    calc.slug = jag.slug;
+    calc.gb = Number(jag.gb);
+    calc.carrier = jag.carrier;
+    calc.type = jag.type;
+    calc.support = jag.support;
+    calc.plan1 = planDefaultFor(jag.carrier, jag.type, jag.slug);
+    calc.plan2 = Number(jag.plan2) || PLAN2_DEFAULT;
+  }
+  function jagOpenCalc() {
+    if (!jag.slug) return;
+    openCalc(jag.slug, jag.gb);
+    calc.carrier = jag.carrier;
+    calc.type = jag.type;
+    calc.support = jag.support;
+    calc.plan1 = planDefaultFor(jag.carrier, jag.type, jag.slug);
+    calc.plan2 = Number(jag.plan2) || PLAN2_DEFAULT;
+    renderCalc();
+  }
+  function jagGoto() {
+    var sec = document.getElementById("jagup-compare");
+    if (!sec) return;
+    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { sec.scrollIntoView(); }
+  }
+  /* 계산기 상태 → 비교 섹션 동기화 (모델·용량 바뀌면 같은 모델 자급제폰 자동 매칭) */
+  function jagSyncFromCalc() {
+    if (!calc || !calc.slug) return;
+    var changed = (jag.slug !== calc.slug || Number(jag.gb) !== Number(calc.gb));
+    jag.slug = calc.slug;
+    jag.gb = Number(calc.gb);
+    jag.carrier = calc.carrier;
+    jag.type = calc.type;
+    jag.support = calc.support;
+    jag.plan2 = Number(calc.plan2) || PLAN2_DEFAULT;
+    if (changed) {
+      jag.pinned = false;
+      jag.planOrder = null;
+      jag.cat = "all";
+      jag.limit = 12;
+      jagAutoPickPhone();
+    }
+    renderJag();
+  }
+  function jagCopyFallback(txt) {
+    var ta = document.getElementById("jgTextTa");
+    if (!ta) return;
+    ta.focus();
+    if (ta.select) ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+  }
+  function jagCopied(btn) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+    btn.textContent = "복사됐어요 ✓";
+    setTimeout(function () { var lb = btn.getAttribute("data-label"); if (lb) btn.textContent = lb; }, 1600);
+  }
+  function jagCopy(txt, btn) {
+    var dt = document.getElementById("jgTextDetails");
+    if (dt) dt.open = true;
+    var ok = function () { jagCopied(btn); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok, function () { jagCopyFallback(txt); ok(); });
+        return;
+      }
+    } catch (e) {}
+    jagCopyFallback(txt);
+    ok();
+  }
+
+  function jagBind() {
+    if (!jagRoot || jagRoot.__jgb) return;
+    jagRoot.__jgb = true;
+    jagRoot.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var e;
+      if ((e = t.closest("[data-jg-gb]"))) { jag.gb = Number(e.getAttribute("data-jg-gb")); jag.pinned = false; jagAutoPickPhone(); jagPushToCalc(); renderJag(); return; }
+      if ((e = t.closest("[data-jg-carrier]"))) { jag.carrier = e.getAttribute("data-jg-carrier"); jagFixCT(); jagPushToCalc(); renderJag(); return; }
+      if ((e = t.closest("[data-jg-type]"))) { jag.type = e.getAttribute("data-jg-type"); jagPushToCalc(); renderJag(); return; }
+      if ((e = t.closest("[data-jg-support]"))) { jag.support = e.getAttribute("data-jg-support"); jagPushToCalc(); renderJag(); return; }
+      if ((e = t.closest("[data-jg-plan2]"))) { jag.plan2 = Number(e.getAttribute("data-jg-plan2")); jagPushToCalc(); renderJag(); return; }
+      if ((e = t.closest("[data-jg-cat]"))) { jag.cat = e.getAttribute("data-jg-cat"); jag.planOrder = null; jag.limit = 12; renderJag(); return; }
+      if ((e = t.closest("[data-jg-plan]"))) { jag.planOrder = Number(e.getAttribute("data-jg-plan")); renderJag(); return; }
+      if ((e = t.closest("[data-jg-more]"))) { jag.limit += 12; renderJag(); return; }
+      if ((e = t.closest("[data-jg-act]"))) {
+        var act = e.getAttribute("data-jg-act");
+        if (act === "calc") { jagOpenCalc(); return; }
+        if (act === "match") {
+          var m0 = modelBySlug(jag.slug);
+          var hit0 = m0 ? jagMatchPhone(m0, jag.gb) : null;
+          if (hit0) { jag.phoneId = hit0.id; jag.pinned = true; renderJag(); }
+          return;
+        }
+        return;
+      }
+      if ((e = t.closest("[data-jg-copy]"))) { jagCopy(jagCopyText(), e); return; }
+    });
+    jagRoot.addEventListener("change", function (ev) {
+      var el = ev.target;
+      if (!el) return;
+      if (el.id === "jgModel") {
+        jag.slug = el.value;
+        var m = modelBySlug(jag.slug);
+        if (m) jag.gb = m.storages[0].gb;
+        jag.pinned = false;
+        jag.planOrder = null;
+        jag.limit = 12;
+        jagFixCT();
+        jagAutoPickPhone();
+        jagPushToCalc();
+        renderJag();
+        return;
+      }
+      if (el.id === "jgPhone") { jag.phoneId = el.value; jag.pinned = true; renderJag(); return; }
+    });
+  }
+  function jagInit() {
+    if (!jagRoot) return;
+    if (!jag.slug) {
+      var m0 = modelBySlug("galaxy-s26") || D.models[0];
+      jag.slug = m0.slug;
+      jag.gb = m0.storages[0].gb;
+      var opts0 = calcOptions(m0, jag.gb);
+      var b0 = calcBestDefault(opts0);
+      jag.carrier = b0.carrier;
+      jag.type = b0.type;
+      jag.support = "PUB";
+      jag.plan2 = PLAN2_DEFAULT;
+      jagAutoPickPhone();
+    }
+    jagBind();
+    renderJag();
+  }
+  window.__MEKA_JAG__ = {
+    get: function () { return jag; },
+    set: function (patch) {
+      if (!patch) return;
+      var modelChanged = false;
+      for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) {
+        jag[k] = patch[k];
+        if (k === "slug" || k === "gb") modelChanged = true;
+      }
+      if (modelChanged) { jag.pinned = false; jag.planOrder = null; jag.cat = "all"; jag.limit = 12; jagFixCT(); jagAutoPickPhone(); }
+      jagPushToCalc();
+      renderJag();
+    },
+    compare: jagCmp,
+    verdict: function () { var c = jagCmp(); return c ? jagVerdict(c) : null; },
+    text: jagCopyText,
+    phones: function () { return JAG_PHONES; },
+    plans: function () { return JAG_PLANS; },
+    plansInCat: function (cat) { return jagPlansInCat(cat).map(function (p) { return p.order; }); },
+    catOf: function (order) { var p = jagFindPlan(order); return p ? jagCatsOf(p).slice() : []; },
+    match: function (slug, gb) { var m = modelBySlug(slug); var hit = m ? jagMatchPhone(m, gb) : null; return hit ? hit.id : null; },
+    render: renderJag
+  };
+
   /* ── 초기화 ── */
   document.getElementById("search").addEventListener("input", function (e) {
     ui.search = e.target.value || "";
@@ -3587,6 +4251,7 @@ body.calc-open { overflow: hidden; }
   renderChips();
   renderLteKids();
   renderModels();
+  jagInit();
 })();
 </script>
 </body>
