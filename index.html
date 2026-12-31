@@ -4133,31 +4133,22 @@ body.calc-open { overflow: hidden; }
     }
     renderJag();
   }
-  function jagCopyFallback(txt) {
-    var ta = document.getElementById("jgTextTa");
-    if (!ta) return;
-    ta.focus();
-    if (ta.select) ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-  }
-  function jagCopied(btn) {
-    if (!btn) return;
-    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
-    btn.textContent = "복사됐어요 ✓";
-    setTimeout(function () { var lb = btn.getAttribute("data-label"); if (lb) btn.textContent = lb; }, 1600);
-  }
-  function jagCopy(txt, btn) {
+  function jagShowText(btn) {
     var dt = document.getElementById("jgTextDetails");
-    if (dt) dt.open = true;
-    var ok = function () { jagCopied(btn); };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(ok, function () { jagCopyFallback(txt); ok(); });
-        return;
-      }
-    } catch (e) {}
-    jagCopyFallback(txt);
-    ok();
+    if (dt) {
+      dt.open = true;
+      try { dt.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+    var ta = document.getElementById("jgTextTa");
+    if (ta) {
+      try { ta.focus(); } catch (e) {}
+      if (ta.select) ta.select();
+    }
+    if (btn) {
+      if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+      btn.textContent = "문구 선택됨 — 길게 눌러 복사";
+      setTimeout(function () { var lb = btn.getAttribute("data-label"); if (lb) btn.textContent = lb; }, 2200);
+    }
   }
 
   function jagBind() {
@@ -4186,7 +4177,7 @@ body.calc-open { overflow: hidden; }
         }
         return;
       }
-      if ((e = t.closest("[data-jg-copy]"))) { jagCopy(jagCopyText(), e); return; }
+      if ((e = t.closest("[data-jg-copy]"))) { jagShowText(e); return; }
     });
     jagRoot.addEventListener("change", function (ev) {
       var el = ev.target;
