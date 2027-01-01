@@ -2207,15 +2207,21 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   /* ── ZERO_TEXT · PAYBACK_LABEL 산식 (2027-01-02) ──────────────────────────────
      data.js 의 가격은 현재 기준 설정이 반영된 "풀부가(요금제·부가서비스 포함) 기준가"다.
        1) p_full = 기준가 − 워치 동시 개통 할인 (현재 워치 ON/OFF 가 반영된 풀부가 기준가)
-       2) p_full <= 0 인 칸은 "3만 원 추가"를 항상 유지한다 — 부가 미가입으로 바꿔도 유지
-          · 부가 포함(미가입 추가금 0): 화면 ZERO_TEXT, PAYBACK_LABEL = max(0, -p_full - 30000)
-          · 부가 미가입(추가금 v > 0): p_adj = p_full + v + 30000
-                p_adj <= 0 → 화면 ZERO_TEXT + PAYBACK_LABEL (-p_adj)
+       2) p_full <= 0 인 칸은 "3만 원 추가"를 항상 유지하고, 고객에게 표시하는 PAYBACK_LABEL 은
+          최대 150,000원(MAX_PAYBACK)까지다. 3만 원을 뺀 나머지가 150,000원을 넘으면 그 초과분은
+          전부 추가분 쪽에 합산해 흡수한다(extraMargin = 30000 + 초과분).
+          · 부가 포함(미가입 추가금 0):
+                raw = max(0, -p_full - 30000), capped = min(150000, raw), extraMargin = 30000 + (raw - capped)
+                화면 ZERO_TEXT + PAYBACK_LABEL = capped
+          · 부가 미가입(추가금 v > 0):
+                p_adj = p_full + v + extraMargin
+                p_adj <= 0 → 화면 ZERO_TEXT + PAYBACK_LABEL = min(150000, -p_adj)
                 p_adj > 0  → 화면 p_adj
        3) p_full > 0 인 칸은 기존과 같다: p_full + 미가입 추가금
      기준 설정 값 자체는 여기서 정하지 않는다 — data.js 기준가에 이미 반영돼 있어 기준이 바뀌어도
      (예: 전체 12만) 기준가만 바뀌고 같은 규칙이 그대로 동작한다. */
   var ZERO_EXTRA_MARGIN = 30000;
+  var MAX_PAYBACK = 150000;
   var ZERO_TEXT = "0" + "원";
   var PAYBACK_LABEL = "페이백";
   function paybackText(n) { return PAYBACK_LABEL + " " + ease(n) + "원"; }
@@ -2227,17 +2233,23 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
     if (pFull === null || pFull === undefined) return null;
     var pen = Number(vasPenalty) || 0;
     if (pFull <= 0) {
-      var adj = pFull + pen + ZERO_EXTRA_MARGIN;
+      var rawPayback = Math.max(0, -pFull - ZERO_EXTRA_MARGIN);
+      var cappedPayback = Math.min(MAX_PAYBACK, rawPayback);
+      var overflow = rawPayback - cappedPayback;
+      var extraMargin = ZERO_EXTRA_MARGIN + overflow;
       if (pen === 0) {
-        return { zero: true, amount: 0, payback: Math.max(0, -pFull - ZERO_EXTRA_MARGIN), adj: adj, pFull: pFull, extra: true, vas: 0 };
+        return { zero: true, amount: 0, payback: cappedPayback, adj: pFull + extraMargin, pFull: pFull, extra: true, extraMargin: extraMargin, overflow: overflow, vas: 0 };
       }
+      var adj = pFull + pen + extraMargin;
       if (adj <= 0) {
-        return { zero: true, amount: 0, payback: -adj, adj: adj, pFull: pFull, extra: true, vas: pen };
+        var vasPayback = -adj;
+        var vasCapped = Math.min(MAX_PAYBACK, vasPayback);
+        return { zero: true, amount: 0, payback: vasCapped, adj: adj, pFull: pFull, extra: true, extraMargin: extraMargin + (vasPayback - vasCapped), overflow: overflow, vas: pen };
       }
-      return { zero: false, amount: adj, payback: 0, adj: adj, pFull: pFull, extra: true, vas: pen };
+      return { zero: false, amount: adj, payback: 0, adj: adj, pFull: pFull, extra: true, extraMargin: extraMargin, overflow: overflow, vas: pen };
     }
     var p = pFull + pen;
-    return { zero: false, amount: p, payback: 0, adj: p, pFull: pFull, extra: false, vas: pen };
+    return { zero: false, amount: p, payback: 0, adj: p, pFull: pFull, extra: false, extraMargin: 0, overflow: 0, vas: pen };
   }
   function priceState(cid, base, slug, gb) {
     return priceStateFromFull(fullAddonPrice(cid, base, slug), addonSurchargeOf(cid, slug, gb));
@@ -3576,7 +3588,7 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
       model: m, opts: opts, offer: offer, seon: seon,
       basePrice: basePrice, surcharge: surcharge, watchCut: watchCut, adjPrice: adjPrice, consult: consult,
       priceState: pState, zeroPrice: zeroPrice, payback: payback,
-      extraMargin: (pState && pState.extra) ? ZERO_EXTRA_MARGIN : 0,
+      extraMargin: (pState && pState.extra) ? pState.extraMargin : 0,
       noWatch: (basePrice !== null) ? (basePrice + surcharge) : null,
       watchEligible: watchEligible(m.slug, calc.carrier),
       pubPrice: pubPrice, fallback: fallback,
@@ -3989,6 +4001,7 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
     priceStateFromFull: priceStateFromFull,
     fullAddonPrice: fullAddonPrice,
     zeroExtraMargin: ZERO_EXTRA_MARGIN,
+    maxPayback: MAX_PAYBACK,
     paybackText: paybackText,
     addonSurcharge: addonSurchargeOf,
     watchCut: watchCutOf,
